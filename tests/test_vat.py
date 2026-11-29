@@ -40,6 +40,12 @@ class GameTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             game.export()
 
+    def test_demo_starts_ambiguous_and_pool_can_resolve_it(self):
+        game = self.game()
+        self.assertEqual(len(game.consistent_pairs()), 4)
+        game.revealed = game.config.total_trials
+        self.assertEqual(game.consistent_pairs(), [list(game.pair)])
+
     def test_price_and_wording_leave_task_unchanged(self):
         first = self.game(cost=1)
         second = self.game(cost=19, wording='investment', participant='other')

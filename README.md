@@ -30,6 +30,8 @@ The server listens on loopback only. It is a local pilot tool, with no remote ho
 
 Defaults: 6 variables, XOR, 40 total observations, 4 free observations, 2 points per paid trial, 100 for a correct pair, 0 for an incorrect pair, and 25 guaranteed points.
 
+The default demonstration seed, `pilot-002`, was chosen to leave four possible pairs after the free observations, so the opening decision includes useful uncertainty. For experiments, choose a seed list in advance rather than selecting tasks after seeing their outcomes.
+
 ### Configuration
 
 | Setting | Supported values |

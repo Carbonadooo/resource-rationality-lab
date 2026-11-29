@@ -48,7 +48,7 @@ class Config:
     total_trials: int = 40
     initial_trials: int = 4
     function: str = "XOR"
-    seed: str = "pilot-001"
+    seed: str = "pilot-002"
     price_mode: str = "fixed"
     cost: float = 2
     increment: float = 0.5
