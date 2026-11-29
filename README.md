@@ -1,13 +1,13 @@
-# Resource-Rational Information Seeking
+# Resource Rationality Lab
 
-An interactive research prototype for studying when humans and language models pay for more evidence. The first environment extends a **Variable Attribution Task (VAT)** with sequential information purchases, configurable prices, and a guaranteed-payoff stopping option.
+A research project on resource rationality in humans and language models: how information costs, available evidence, and wording affect decisions. The first environment extends a **Variable Attribution Task (VAT)** with sequential information purchases, configurable prices, and a guaranteed-payoff stopping option.
 
 ## Run locally
 
 Requires **Python 3.10+**. No dependencies, model API, or API key required.
 
 ```powershell
-cd D:\Documents\ChatGPT\huml\resource-rational-information-seeking
+cd D:\Documents\ChatGPT\huml\resource-rationality-lab
 python -m vat
 ```
 
@@ -16,6 +16,14 @@ Open **http://127.0.0.1:8766**. Configure a task and start playing. Stop the ser
 ```powershell
 python -m vat --port 9000 --log-dir logs
 ```
+
+On Windows, you can also launch a hidden background server:
+
+```powershell
+.\start-local.ps1
+```
+
+The launcher prints the URL and process ID, reuses an existing server on the same port, and writes runtime logs under `logs/runtime/`. It continues running when the launching terminal closes. Stop it with the printed `Stop-Process` command. Restart it after restarting Windows. For a detailed record of the latest checks, see [verification results](docs/verification-2026-11-29.md), including the browser download restriction observed during testing.
 
 The server listens on loopback only. It is a local pilot tool, with no remote hosting or participant authentication. Hidden answers and unrevealed observations remain on the server during play; they are not sent as hidden HTML or a full client-side dataset.
 

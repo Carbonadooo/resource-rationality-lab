@@ -117,7 +117,7 @@ def main():
     parser.add_argument("--log-dir", default="logs")
     args = parser.parse_args()
     server = ThreadingHTTPServer(("127.0.0.1", args.port), handler_for(Store(args.log_dir)))
-    print(f"VAT Lab: http://127.0.0.1:{server.server_port}", flush=True)
+    print(f"Resource Rationality Lab: http://127.0.0.1:{server.server_port}", flush=True)
     print("Local pilot server. Completed tasks are saved in " + str(Path(args.log_dir).resolve()), flush=True)
     try:
         server.serve_forever()
