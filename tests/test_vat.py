@@ -62,19 +62,21 @@ class GameTests(unittest.TestCase):
         self.assertEqual(state['spent'], 1)
         self.assertEqual(len(state['events']), 10)
 
-    def test_custom_schedule_and_guarantee_net(self):
-        game = self.game(total_trials=4, initial_trials=1, price_mode='custom', custom_prices=[0, 2.25, 70])
+    def test_fixed_cost_and_guarantee_net(self):
+        game = self.game(total_trials=4, initial_trials=1, cost=20.25)
         for _ in range(3):
             game.act({'action':'buy'})
+        self.assertEqual([event['price'] for event in game.events], [20.25] * 3)
         self.assertIsNone(game.public_state()['next_price'])
         with self.assertRaises(ValueError):
             game.act({'action':'buy'})
         result = game.act({'action':'guarantee'})['result']
-        self.assertEqual(result['net_reward'], -47.25)
+        self.assertEqual(result['net_reward'], -35.75)
 
-    def test_linear_schedule(self):
-        game = self.game(total_trials=5, initial_trials=2, price_mode='linear', cost=0.1, increment=0.2)
-        self.assertEqual(game.public_state()['prices'], [0.1, 0.3, 0.5])
+    def test_variable_price_settings_are_rejected(self):
+        for config in ({'price_mode':'fixed'}, {'price_mode':'linear'}, {'custom_prices':[1,2]}, {'increment':1}):
+            with self.subTest(config=config), self.assertRaises(ValueError):
+                Config.parse(config)
 
     def test_correct_and_wrong_guesses(self):
         for correct in (True, False):
@@ -102,14 +104,14 @@ class GameTests(unittest.TestCase):
             self.assertEqual(before, json.dumps(game.public_state(), sort_keys=True))
 
     def test_invalid_configs(self):
-        for data in ({'variables':2}, {'variables':True}, {'initial_trials':41}, {'cost':-1}, {'cost':float('nan')}, {'cost':float('inf')}, {'cost':0.001}, {'total_trials':257}, {'price_mode':'custom','custom_prices':[1]}, {'function':'IDENTITY'}, {'seed':''}, {'surprise':1}, {'correct_reward':0,'wrong_reward':5}, {'price_mode':'linear','cost':9999,'increment':10}):
+        for data in ({'variables':2}, {'variables':True}, {'initial_trials':41}, {'cost':-1}, {'cost':float('nan')}, {'cost':float('inf')}, {'cost':0.001}, {'total_trials':257}, {'function':'IDENTITY'}, {'seed':''}, {'surprise':1}, {'correct_reward':0,'wrong_reward':5}):
             with self.subTest(data=data), self.assertRaises(ValueError): Config.parse(data)
 
     def test_zero_free_or_no_purchasable_trials(self):
         game = self.game(initial_trials=0)
         self.assertEqual(game.public_state()['evidence'], [])
         all_free = self.game(total_trials=3, initial_trials=3)
-        self.assertEqual(all_free.public_state()['prices'], [])
+        self.assertNotIn('prices', all_free.public_state())
         self.assertIsNone(all_free.public_state()['next_price'])
 
     def test_ambiguity_is_reported_after_stopping(self):
@@ -161,11 +163,16 @@ class APITests(unittest.TestCase):
         code,body,headers=self.request('/api/export?id='+task_id)
         record=json.loads(body)
         self.assertEqual(len(record['all_trials']),8)
+        self.assertEqual(record['schema_version'],2)
+        self.assertEqual(record['config']['cost'],1.25)
+        self.assertNotIn('prices',record)
         self.assertEqual(json.loads((Path(self.temp.name)/(task_id+'.json')).read_text()),record)
         self.assertIn('attachment',headers['Content-Disposition'])
         code,body,_=self.request('/api/export?id='+task_id+'&format=csv')
         self.assertEqual(code,200)
         self.assertIn('cumulative_cost',body.decode('utf-8-sig'))
+        self.assertIn(',cost,',body.decode('utf-8-sig'))
+        self.assertNotIn('price_schedule',body.decode('utf-8-sig'))
         self.assertEqual(self.request('/api/action',{'id':task_id,'move':{'action':'buy'}})[0],400)
 
     def test_no_unrevealed_files_and_no_cross_origin_mutation(self):

@@ -1,5 +1,7 @@
 # Verification — November 29, 2026
 
+Historical verification of the initial prototype. Variable price modes described below were subsequently removed; the current task has one fixed price per trial.
+
 Environment: Windows, Python 3.12, Node 24, Chrome. Local HTTP server at `http://127.0.0.1:8766`.
 
 ## Automated checks

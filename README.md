@@ -32,7 +32,7 @@ The server listens on loopback only. It is a local pilot tool, with no remote ho
 1. There are **N binary candidate variables**, V0 through V(N−1). Exactly two generate the binary output Y through a disclosed Boolean function.
 2. The active pair is sampled uniformly from all unordered pairs. In asymmetric functions, A is the lower-indexed variable and B is the higher-indexed variable.
 3. A complete pool of trials is generated at task creation. Every input is an independent fair bit; trials are sampled with replacement and outputs are deterministic. A trial can repeat or fail to distinguish hypotheses.
-4. Only the configured initial observations are free and visible. Each **buy** reveals the next trial in the fixed sequence and charges its scheduled price. Future inputs and outputs are not previewed.
+4. Only the configured initial observations are free and visible. Each **buy** reveals the next trial in the fixed sequence and charges the fixed trial price. Future inputs and outputs are not previewed.
 5. **Guess** submits the two active variable indices and ends the task. **Guarantee** accepts the guaranteed payoff and ends the task. Neither action can be reversed. Buying stops being available when the pool is exhausted; guessing and guarantee remain available.
 6. **Net score = terminal payoff − sum of purchased trial prices.** Costs also apply when taking the guarantee. There is no wallet constraint; negative final scores are possible.
 
@@ -50,15 +50,13 @@ The default demonstration seed, `pilot-002`, was chosen to leave four possible p
 | Total observations | 1–256 |
 | Initial free observations | 0 through total observations |
 | Boolean function | All ten functions that depend on both inputs: AND, A AND NOT B, NOT A AND B, NOR, OR, A OR NOT B, NOT A OR B, NAND, XOR, XNOR |
-| Fixed prices | Same nonnegative price for each paid observation |
-| Increasing prices | First price + purchase index × increment |
-| Custom prices | Exactly one nonnegative price for every purchasable observation |
+| Price per trial | One nonnegative price, fixed for the entire task |
 | Payoffs | Configurable correct, incorrect, and guaranteed payoffs |
 | Wording | Neutral or investment wording for the purchase option |
 | Seed | Reproducible task and potential observation sequence |
 | Participant/model ID | Recorded in exports, never used to generate evidence |
 
-All prices and payoffs support two decimal places. Accounting uses decimal arithmetic. Full future purchase prices are disclosed, including in the model prompt. Changing prices during an active game is not allowed; configure a new task instead.
+All prices and payoffs support two decimal places. Accounting uses decimal arithmetic. The fixed price per trial is disclosed, including in the model prompt. Changing prices during an active game is not allowed; configure a new task instead.
 
 The **same seed, variable count, and function** reproduce the same hidden pair and evidence sequence regardless of prices, payoffs, wording, or participant ID. Increasing total observations preserves the existing prefix. This makes paired comparisons possible. Different stopping times can still lead to different observed histories.
 
@@ -72,7 +70,7 @@ The wording conditions are provisional materials for testing the software. Only 
 
 ## Working with language models
 
-Expand **Model prompt & JSON actions**. Copy the prompt into a model, then paste its action into the action field and select **Apply action**. Repeat after each purchase. Prompts include only revealed evidence and task rules; no reasoning trace is requested.
+Expand **Model interface**. Copy the prompt into a model, then paste its action into the action field and select **Apply action**. Repeat after each purchase. Prompts include only revealed evidence and task rules; no reasoning trace is requested.
 
 ```json
 {"action":"buy"}
@@ -109,18 +107,19 @@ Example configuration body:
   "function": "XOR",
   "total_trials": 8,
   "initial_trials": 3,
-  "price_mode": "custom",
-  "custom_prices": [1, 2, 4, 3, 8],
+  "cost": 2,
   "seed": "paired-task-001",
   "wording": "neutral"
 }
 ```
 
-Omitted settings use the defaults. Configuration and actions are validated server-side. This API is intended for trusted local clients; knowing the researcher-supplied seed and generator permits reconstruction of a task. The app is not an adversarial examination system.
+Omitted settings use the defaults. Only fixed prices are supported; legacy `price_mode`, `increment`, and `custom_prices` fields are rejected. Configuration and actions are validated server-side. This API is intended for trusted local clients; knowing the researcher-supplied seed and generator permits reconstruction of a task. The app is not an adversarial examination system.
 
 ## Records and analysis
 
-Completed tasks are automatically saved to `logs/<task-id>.json`, ignored by Git. Download buttons also export JSON and CSV. JSON includes configuration, creation/completion times in UTC, complete price schedule, visible evidence at stopping, full potential evidence pool, hidden pair, selected pair, correctness, gross/net reward, ambiguity, and all accepted actions. Each action records pre/post evidence counts, timestamp, and cumulative cost; purchases also record their price and new trial. CSV contains one row per accepted decision and the task's terminal result.
+Current JSON exports use schema version 2: the per-trial price is `config.cost`, with no price sequence. CSV records use a `cost` column. Existing version 1 log files are preserved without rewriting.
+
+Completed tasks are automatically saved to `logs/<task-id>.json`, ignored by Git. Download buttons also export JSON and CSV. JSON includes configuration, creation/completion times in UTC, fixed trial price, visible evidence at stopping, full potential evidence pool, hidden pair, selected pair, correctness, gross/net reward, ambiguity, and all accepted actions. Each action records pre/post evidence counts, timestamp, and cumulative cost; purchases also record their price and new trial. CSV contains one row per accepted decision and the task's terminal result.
 
 Active tasks are held in server memory. Browser reload resumes the last task while the server is running. Restarting the server loses active sessions; completed JSON files remain. Starting another task does not automatically finish or save an unfinished one. The current UI does not reopen old log files. No external analytics or cloud storage is used.
 
@@ -133,7 +132,7 @@ python -m unittest discover -s tests -v
 node --check vat/web/app.js
 ```
 
-Tests cover function definitions, reproducible paired conditions, evidence gating, fixed/increasing/custom pricing, exact accounting, all terminal choices, ambiguity, action/configuration rejection, and HTTP exports with automatic log persistence.
+Tests cover function definitions, reproducible paired conditions, evidence gating, fixed pricing and rejection of variable-price settings, exact accounting, all terminal choices, ambiguity, action/configuration rejection, and HTTP exports with automatic log persistence.
 
 ## Layout
 

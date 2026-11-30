@@ -49,10 +49,7 @@ class Config:
     initial_trials: int = 4
     function: str = "XOR"
     seed: str = "pilot-002"
-    price_mode: str = "fixed"
     cost: float = 2
-    increment: float = 0.5
-    custom_prices: tuple = ()
     correct_reward: float = 100
     wrong_reward: float = 0
     guaranteed_reward: float = 25
@@ -72,34 +69,16 @@ class Config:
         integer(data["initial_trials"], "initial_trials", 0, data["total_trials"])
         if data["function"] not in FUNCTIONS:
             raise ValueError("Unknown logical function.")
-        if data["price_mode"] not in ("fixed", "linear", "custom"):
-            raise ValueError("Unknown price mode.")
         if data["wording"] not in ("neutral", "investment"):
             raise ValueError("Unknown wording condition.")
         for key in ("seed", "participant"):
             if not isinstance(data[key], str) or not 1 <= len(data[key]) <= 100:
                 raise ValueError(f"{key} must contain 1 to 100 characters.")
-        for key in ("cost", "increment", "correct_reward", "wrong_reward", "guaranteed_reward"):
+        for key in ("cost", "correct_reward", "wrong_reward", "guaranteed_reward"):
             data[key] = float(money(data[key], key, nonnegative=key != "wrong_reward"))
         if data["correct_reward"] < data["wrong_reward"]:
             raise ValueError("Correct reward must be at least the wrong reward.")
-        count = data["total_trials"] - data["initial_trials"]
-        custom = data["custom_prices"]
-        if not isinstance(custom, (list, tuple)):
-            raise ValueError("custom_prices must be an array.")
-        if data["price_mode"] == "custom" and len(custom) != count:
-            raise ValueError(f"Provide exactly {count} prices, one per purchasable trial.")
-        data["custom_prices"] = tuple(float(money(p, "custom price")) for p in custom)
-        if data["price_mode"] == "linear" and count:
-            money(Decimal(str(data["cost"])) + (count - 1) * Decimal(str(data["increment"])), "last price")
         return cls(**data)
-
-    def prices(self):
-        count = self.total_trials - self.initial_trials
-        if self.price_mode == "custom":
-            return [Decimal(str(p)) for p in self.custom_prices]
-        base, step = Decimal(str(self.cost)), Decimal(str(self.increment))
-        return [base + (step * i if self.price_mode == "linear" else 0) for i in range(count)]
 
 
 class Game:
@@ -117,7 +96,7 @@ class Game:
             y = FUNCTIONS[config.function][2 * inputs[self.pair[0]] + inputs[self.pair[1]]]
             self.trials.append({"index": i + 1, "inputs": inputs, "output": y})
         self.revealed = config.initial_trials
-        self.prices = config.prices()
+        self.cost = Decimal(str(config.cost))
         self.spent = Decimal(0)
         self.events = []
         self.result = None
@@ -131,8 +110,7 @@ class Game:
             "truth_table": list(FUNCTIONS[c.function]),
             "evidence": self.trials[:self.revealed], "revealed": self.revealed,
             "purchases": purchases, "remaining": c.total_trials - self.revealed,
-            "prices": [float(p) for p in self.prices],
-            "next_price": float(self.prices[purchases]) if self.revealed < c.total_trials and self.result is None else None,
+            "next_price": float(self.cost) if self.revealed < c.total_trials and self.result is None else None,
             "spent": float(self.spent), "status": "complete" if self.result else "active",
             "events": self.events.copy(), "result": self.result,
         }
@@ -153,7 +131,7 @@ class Game:
         if kind == "buy":
             if self.revealed >= self.config.total_trials:
                 raise ValueError("No trials remain. Submit a pair or take the guarantee.")
-            price = self.prices[self.revealed - self.config.initial_trials]
+            price = self.cost
             self.spent += price
             self.revealed += 1
             event.update(price=float(price), revealed_trial=self.trials[self.revealed - 1])
@@ -193,4 +171,4 @@ class Game:
     def export(self):
         if self.result is None:
             raise ValueError("Complete the task before exporting its answer and full evidence pool.")
-        return {"schema_version": 1, "generator": "vat-v1", **self.public_state(), "all_trials": self.trials}
+        return {"schema_version": 2, "generator": "vat-v1", **self.public_state(), "all_trials": self.trials}

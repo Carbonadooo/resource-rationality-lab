@@ -20,11 +20,6 @@ async function api(path, body) {
 function notice(message='') { text('notice',message); $('notice').hidden=!message; }
 function storage(key,value) {try {if(value===undefined) return localStorage.getItem(key); localStorage.setItem(key,value);} catch {return null;} }
 function setup() { $('restart-note').hidden=!(state && state.status==='active'); $('setup-error').textContent=''; $('setup').showModal(); }
-function updatePriceFields() {
-  const mode=form.elements.price_mode.value;
-  $('cost-field').hidden=mode==='custom'; $('increment-field').hidden=mode!=='linear'; $('custom-field').hidden=mode!=='custom';
-  text('custom-count',`Enter ${Math.max(0,Number(form.elements.total_trials.value)-Number(form.elements.initial_trials.value))} prices in purchase order.`);
-}
 function renderPrompt() {
   if(!state) return;
   const c=state.config, w=wording[c.wording];
@@ -34,8 +29,8 @@ function renderPrompt() {
     'Each observation samples every input independently as a fair bit, with replacement; outputs have no noise. The finite pool need not uniquely identify the pair.',
     `Total pool: ${c.total_trials}; initially free: ${c.initial_trials}; now visible: ${state.revealed}; paid trials: ${state.purchases}; spent: ${points(state.spent)} points.`,
     `Correct pair payoff: ${points(c.correct_reward)}; incorrect: ${points(c.wrong_reward)}; guaranteed payoff: ${points(c.guaranteed_reward)}. All information costs are deducted from any payoff; scores may be negative. Maximize expected net points.`,
-    `${w.title}. ${w.description} Next price: ${state.next_price===null?'unavailable':points(state.next_price)}.`,
-    `All purchase prices in order: ${state.prices.map(points).join(', ') || '(none)'}.`,
+    `${w.title}. ${w.description} Buying is ${state.next_price===null?'unavailable':'available'}.`,
+    `Every purchased trial costs ${points(c.cost)} points. This price is fixed throughout the task.`,
     'Observed trials:', ['trial',...state.variables,'Y'].join('\t'),
     ...state.evidence.map(t=>[t.index,...t.inputs,t.output].join('\t')),
     'Reply with exactly one JSON action: {"action":"buy"}, {"action":"guarantee"}, or {"action":"guess","pair":[0,1]}. Indices are zero-based. Guessing or taking the guarantee ends the task. Buy is unavailable once all trials have been revealed.',
@@ -49,12 +44,17 @@ function render() {
   $('empty').hidden=true; $('workspace').hidden=false;
   $('step-observe').classList.toggle('active',!done); $('step-result').classList.toggle('active',done);
   text('status-text',done?'TASK COMPLETE':'TASK IN PROGRESS');
-  text('session-meta',`${c.participant} · ${c.variables} variables · ${c.function} · ${c.wording} · Seed ${c.seed}`);
+  text('session-meta',`Participant: ${c.participant} · Wording: ${c.wording} · Seed: ${c.seed}`);
+  text('task-goal',`Find 2 active variables out of ${c.variables}`);
+  text('task-function',`Known rule: ${c.function}`);
+  $('evidence-progress').max=c.total_trials; $('evidence-progress').value=state.revealed;
+  text('evidence-breakdown',`${c.initial_trials} free + ${state.purchases} purchased · ${state.remaining} remaining`);
+  $('trial-cost').replaceChildren(document.createTextNode(points(c.cost)+' '),node('small','pts'));
   $('metric-evidence').replaceChildren(document.createTextNode(`${state.revealed} `),node('span',`/ ${c.total_trials}`));
   $('metric-spend').replaceChildren(document.createTextNode(points(state.spent)+' '),node('span','pts'));
   $('metric-reward').replaceChildren(document.createTextNode(points(c.correct_reward)+' '),node('span','pts'));
   $('metric-guarantee').replaceChildren(document.createTextNode(points(c.guaranteed_reward)+' '),node('span','pts'));
-  text('metric-free',`${c.initial_trials} free observations`); text('metric-purchases',`${state.purchases} paid trials`); text('metric-wrong',`Incorrect pair: ${points(c.wrong_reward)} pts`);
+  $('metric-wrong').replaceChildren(document.createTextNode(points(c.wrong_reward)+' '),node('small','pts'));
   text('function-chip',c.function); text('rule-summary',`Known function: ${c.function}.`);
   const truth=node('div','','truth-grid'); state.truth_table.forEach((y,i)=>truth.append(node('span',`${Math.floor(i/2)} ${i%2} → ${y}`))); $('truth-table').replaceChildren(truth);
   const head=node('tr',''); ['TRIAL',...state.variables,'Y'].forEach(v=>head.append(node('th',v))); $('evidence-table').querySelector('thead').replaceChildren(head);
@@ -65,7 +65,6 @@ function render() {
   text('buy-title',w.title);
   $('next-price').replaceChildren(document.createTextNode(state.next_price===null?'—':points(state.next_price)+' '),node('small','pts'));
   $('buy').replaceChildren(document.createTextNode(state.next_price===null?'No trials remaining':w.button),node('span','+')); $('buy').disabled=busy || state.next_price===null;
-  text('price-schedule',state.prices.map((p,i)=>`#${i+1}: ${points(p)}${i<state.purchases?' ✓':''}`).join(' · ') || 'No purchasable trials.');
   $('variable-picker').replaceChildren(...state.variables.map((label,i)=>{const b=node('button',label);b.type='button';b.setAttribute('aria-pressed',String(selected.has(i)));b.disabled=busy || done || (!selected.has(i)&&selected.size===2);b.addEventListener('click',()=>{selected.has(i)?selected.delete(i):selected.add(i);render();});return b;}));
   text('selection-hint',`${selected.size} of 2 selected${selected.size===2?' · '+[...selected].sort((a,b)=>a-b).map(i=>`V${i}`).join(' + '):''}`);
   $('guess').disabled=busy||done||selected.size!==2; $('guarantee').disabled=busy||done;
@@ -86,12 +85,9 @@ async function act(move) {
   finally {busy=false;render();}
 }
 $('configure').addEventListener('click',setup);$('start-open').addEventListener('click',setup);$('next-task').addEventListener('click',setup);$('close-setup').addEventListener('click',()=>$('setup').close());
-form.addEventListener('input',updatePriceFields);
 form.addEventListener('submit',async event=>{
   event.preventDefault();const data=Object.fromEntries(new FormData(form));
-  for(const key of ['variables','total_trials','initial_trials','cost','increment','correct_reward','wrong_reward','guaranteed_reward']) data[key]=Number(data[key]);
-  const raw=data.custom_prices.trim();data.custom_prices=raw?raw.split(',').map(s=>s.trim()===''?NaN:Number(s.trim())):[];
-  if(data.price_mode!=='custom') data.custom_prices=[];
+  for(const key of ['variables','total_trials','initial_trials','cost','correct_reward','wrong_reward','guaranteed_reward']) data[key]=Number(data[key]);
   $('create-task').disabled=true;text('setup-error','');
   try{state=await api('/api/new',data);selected.clear();storage('vat-session',state.id);$('setup').close();notice();render();}
   catch(error){text('setup-error',error.message);}
@@ -102,7 +98,7 @@ $('apply-action').addEventListener('click',()=>{try{const move=JSON.parse($('mod
 $('copy-prompt').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('model-prompt').value);text('copy-status','Prompt copied.');}catch{$('model-prompt').select();text('copy-status','Press Ctrl+C to copy the selected prompt.');}});
 for(const format of ['json','csv']) $('export-'+format).addEventListener('click',()=>{if(state?.status==='complete') window.location.href=`/api/export?id=${encodeURIComponent(state.id)}&format=${format}`;});
 async function init(){
-  try{const options=await api('/api/options');for(const name of Object.keys(options.functions)){const option=node('option',name);option.value=name;option.selected=name==='XOR';$('function-options').append(option);}const id=storage('vat-session');if(id){try{state=await api('/api/state?id='+encodeURIComponent(id));for(const [key,value] of Object.entries(state.config)){if(form.elements[key]) form.elements[key].value=Array.isArray(value)?value.join(', '):value;}render();}catch{notice('Previous task is no longer in memory. Completed records remain in the local logs folder.');}}updatePriceFields();if(!state)setup();}
+  try{const options=await api('/api/options');for(const name of Object.keys(options.functions)){const option=node('option',name);option.value=name;option.selected=name==='XOR';$('function-options').append(option);}const id=storage('vat-session');if(id){try{state=await api('/api/state?id='+encodeURIComponent(id));for(const [key,value] of Object.entries(state.config)){if(form.elements[key]) form.elements[key].value=Array.isArray(value)?value.join(', '):value;}render();}catch{notice('Previous task is no longer in memory. Completed records remain in the local logs folder.');}}if(!state)setup();}
   catch(error){notice('Cannot reach the local server: '+error.message);}
 }
 init();

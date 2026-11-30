@@ -58,14 +58,14 @@ def handler_for(store):
                         record = game.export()
                         if parse_qs(parsed.query).get("format", [""])[0] == "csv":
                             output = StringIO(newline="")
-                            fields = ["task_id", "participant", "seed", "wording", "function", "variables", "initial_trials", "total_trials", "price_mode", "price_schedule", "correct_reward", "wrong_reward", "guaranteed_reward", "step", "time", "action", "revealed_before", "revealed_after", "price", "cumulative_cost", "pair", "outcome", "correct", "true_pair", "net_reward"]
+                            fields = ["task_id", "participant", "seed", "wording", "function", "variables", "initial_trials", "total_trials", "cost", "correct_reward", "wrong_reward", "guaranteed_reward", "step", "time", "action", "revealed_before", "revealed_after", "price", "cumulative_cost", "pair", "outcome", "correct", "true_pair", "net_reward"]
                             writer = csv.DictWriter(output, fieldnames=fields)
                             writer.writeheader()
                             c, r = record["config"], record["result"]
                             for event in record["events"]:
-                                row = {key: c[key] for key in ("participant", "seed", "wording", "function", "variables", "initial_trials", "total_trials", "price_mode", "correct_reward", "wrong_reward", "guaranteed_reward")}
+                                row = {key: c[key] for key in ("participant", "seed", "wording", "function", "variables", "initial_trials", "total_trials", "cost", "correct_reward", "wrong_reward", "guaranteed_reward")}
                                 row.update({key: event.get(key, "") for key in ("step", "time", "action", "revealed_before", "revealed_after", "price", "cumulative_cost")})
-                                row.update(task_id=game.id, price_schedule=json.dumps(record["prices"]), pair=json.dumps(event.get("pair")), outcome=r["outcome"], correct=r["correct"], true_pair=json.dumps(r["true_pair"]), net_reward=r["net_reward"])
+                                row.update(task_id=game.id, pair=json.dumps(event.get("pair")), outcome=r["outcome"], correct=r["correct"], true_pair=json.dumps(r["true_pair"]), net_reward=r["net_reward"])
                                 writer.writerow(row)
                             return self.reply(output.getvalue().encode("utf-8-sig"), content_type="text/csv; charset=utf-8", filename=f"vat-{game.id}.csv")
                         return self.reply(record, filename=f"vat-{game.id}.json")
