@@ -2,30 +2,116 @@
 
 A research project on resource rationality in humans and language models: how information costs, available evidence, and wording affect decisions. The first environment extends a **Variable Attribution Task (VAT)** with sequential information purchases, configurable prices, and a guaranteed-payoff stopping option.
 
-## Run locally
+## Quick start
 
-Requires **Python 3.10+**. No dependencies, model API, or API key required.
+Run the app on your own computer, then open it in a browser. The same Python application runs on **Windows, Ubuntu, and macOS**.
 
-```powershell
-cd D:\Documents\ChatGPT\huml\resource-rationality-lab
-python -m vat
+### 1. Install the prerequisites
+
+- **Python 3.10 or newer**. The app uses only the Python standard library: no `pip install`, virtual environment, model API key, or Node.js installation is needed to play.
+- **Git** to clone and update this repository. Alternatively, download the ZIP from GitHub's **Code → Download ZIP** menu and extract it.
+- A modern browser.
+
+Check your tools before starting:
+
+| Platform | Python check | Git check |
+| --- | --- | --- |
+| Windows (PowerShell) | `py -3 --version` | `git --version` |
+| Ubuntu / macOS (Terminal) | `python3 --version` | `git --version` |
+
+On Windows or macOS, install a current Python 3 release if needed. On Windows, the commands below use the Python launcher `py`; if your installation provides `python` instead, replace `py -3` with `python`. On macOS, use `python3` rather than assuming `python` is available.
+
+On Ubuntu, Git and Python can be installed using the package manager:
+
+```bash
+sudo apt update
+sudo apt install git python3
+python3 --version
 ```
 
-Open **http://127.0.0.1:8766**. Configure a task and start playing. Stop the server with Ctrl+C. An alternative port or log folder can be supplied:
+Confirm the reported Python version is at least **3.10**. An older Ubuntu release may provide an older Python version; install a supported Python version before continuing.
 
-```powershell
-python -m vat --port 9000 --log-dir logs
+### 2. Get the project
+
+Run these commands in PowerShell on Windows or Terminal on Ubuntu/macOS:
+
+```sh
+git clone https://github.com/Carbonadooo/resource-rationality-lab.git
+cd resource-rationality-lab
 ```
 
-On Windows, you can also launch a hidden background server:
+If you downloaded a ZIP, open a terminal in the extracted folder containing `README.md` and `vat/` instead. All commands below must run from that project folder; no particular drive, username, or directory is required.
+
+### 3. Start the app
+
+**Windows — PowerShell**
 
 ```powershell
-.\start-local.ps1
+py -3 -m vat
 ```
 
-The launcher prints the URL and process ID, reuses an existing server on the same port, and writes runtime logs under `logs/runtime/`. It continues running when the launching terminal closes. Stop it with the printed `Stop-Process` command. Restart it after restarting Windows. For a detailed record of the latest checks, see [verification results](docs/verification-2026-11-29.md), including the browser download restriction observed during testing.
+**Ubuntu / macOS — Terminal**
 
-The server listens on loopback only. It is a local pilot tool, with no remote hosting or participant authentication. Hidden answers and unrevealed observations remain on the server during play; they are not sent as hidden HTML or a full client-side dataset.
+```bash
+python3 -m vat
+```
+
+Keep this terminal open while using the app. Open [http://127.0.0.1:8766](http://127.0.0.1:8766) in a browser on the **same computer**. Select **Task settings**, configure a task, and select **Start task**. Stop the server with **Ctrl+C** when finished.
+
+The URL is local to each computer: sharing `127.0.0.1` does not give a teammate access to your running app. Each teammate should clone the repository and start their own instance. Hidden answers and unrevealed observations stay on that instance's server during play.
+
+### Optional settings
+
+If port 8766 is already in use, select another port. You can also choose a log folder:
+
+```powershell
+# Windows
+py -3 -m vat --port 9000 --log-dir logs
+```
+
+```bash
+# Ubuntu / macOS
+python3 -m vat --port 9000 --log-dir logs
+```
+
+For these examples, open [http://127.0.0.1:9000](http://127.0.0.1:9000). Relative log folders are resolved from the directory where you start the app.
+
+**Windows background launcher:** optionally run `.\start-local.ps1` from PowerShell. This Windows-only helper requires a working `python` command. It starts a hidden server, prints its URL and process ID, and writes runtime logs under `logs/runtime/`. Stop it with the printed `Stop-Process` command. If PowerShell blocks the script, use `py -3 -m vat` in a terminal instead. Ubuntu and macOS users should use `python3 -m vat`; the PowerShell helper is not needed.
+
+**Remote Ubuntu machine:** run `python3 -m vat` on the remote machine, then use a second terminal on your own computer to forward the local port:
+
+```sh
+ssh -L 8766:127.0.0.1:8766 user@server
+```
+
+Replace `user@server` with your SSH destination and keep both sessions open. Open [http://127.0.0.1:8766](http://127.0.0.1:8766) on your own computer. The app itself continues to listen on loopback; this does not set up public hosting or a shared participant service.
+
+### Working as a team
+
+Agree on variable count, function, seed, free/total observations, trial price, payoffs, and wording before comparing runs. Set a distinct **Participant / model ID** for each participant or model. For a paired price comparison, reuse the same task settings and seed while changing only the fixed trial price.
+
+Complete each task to save its JSON record in `logs/`, or use the JSON/CSV download buttons. Logs are local and ignored by Git, so teammates must share the exported records separately. There is no shared database or automatic model API runner yet.
+
+To update a Git checkout, stop the server and run this from the project folder:
+
+```sh
+git pull --ff-only
+```
+
+Then restart with the command for your platform and refresh the page. A running server must be restarted to load Python changes. The Windows background helper reuses an existing server, so stop the old process before relaunching it after an update. Restarting loses unfinished games; complete and export them first.
+
+### Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| Python command not found | Verify your Python installation; on Windows try `python --version` if `py` is unavailable. On Ubuntu/macOS use `python3`. |
+| `No module named vat` | Change into the extracted/cloned project folder containing `vat/`, then run the command again. |
+| Browser cannot connect / `Failed to fetch` | Confirm the server terminal is still running and the browser URL uses the printed port. Reload after restarting the server. |
+| Address/port already in use | Use `--port 9000` and open port 9000 in the browser. |
+| Previous task is no longer in memory | The server restarted. Start a new task; completed files remain in `logs/`. |
+| Browser blocks a download | Completed records are also saved as JSON in `logs/`. A browser attachment restriction was observed during manual testing. |
+
+The implementation uses cross-platform Python APIs. Manual browser verification was performed on Windows; Ubuntu and macOS desktop/browser sessions have not been manually verified. The repository's automated CI runs on Ubuntu. The [historical verification record](docs/verification-2026-11-29.md) documents earlier checks and their limits.
 
 ## The game
 
@@ -70,7 +156,7 @@ The wording conditions are provisional materials for testing the software. Only 
 
 ## Working with language models
 
-Expand **Model interface**. Copy the prompt into a model, then paste its action into the action field and select **Apply action**. Repeat after each purchase. Prompts include only revealed evidence and task rules; no reasoning trace is requested.
+**Model interface** opens by default. Copy the prompt into a model, then paste its action into the action field and select **Apply action**. Repeat after each purchase. Prompts include only revealed evidence and task rules; no reasoning trace is requested.
 
 ```json
 {"action":"buy"}
@@ -127,8 +213,23 @@ Active tasks are held in server memory. Browser reload resumes the last task whi
 
 ## Tests
 
+From the project folder:
+
+**Windows**
+
 ```powershell
-python -m unittest discover -s tests -v
+py -3 -m unittest discover -s tests -v
+```
+
+**Ubuntu / macOS**
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+Contributors with Node.js installed can also check browser JavaScript syntax:
+
+```sh
 node --check vat/web/app.js
 ```
 
