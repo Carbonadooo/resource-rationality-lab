@@ -36,6 +36,8 @@ The server listens on loopback only. It is a local pilot tool, with no remote ho
 5. **Guess** submits the two active variable indices and ends the task. **Guarantee** accepts the guaranteed payoff and ends the task. Neither action can be reversed. Buying stops being available when the pool is exhausted; guessing and guarantee remain available.
 6. **Net score = terminal payoff − sum of purchased trial prices.** Costs also apply when taking the guarantee. There is no wallet constraint; negative final scores are possible.
 
+The UI labels the guaranteed option **Stop payoff (points)** and its action **Stop & take … pts**, showing the net amount after costs. It is a terminal reward for stopping without a guess, not an initial balance. API fields and the model prompt retain the existing guaranteed-payoff terminology.
+
 Defaults: 6 variables, XOR, 40 total observations, 4 free observations, 2 points per paid trial, 100 for a correct pair, 0 for an incorrect pair, and 25 guaranteed points.
 
 The default demonstration seed, `pilot-002`, was chosen to leave four possible pairs after the free observations, so the opening decision includes useful uncertainty. For experiments, choose a seed list in advance rather than selecting tasks after seeing their outcomes.

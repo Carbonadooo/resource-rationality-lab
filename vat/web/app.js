@@ -23,7 +23,7 @@ function setup() { $('restart-note').hidden=!(state && state.status==='active');
 function updatePriceFields() {
   const mode=form.elements.price_mode.value;
   $('cost-field').hidden=mode==='custom'; $('increment-field').hidden=mode!=='linear'; $('custom-field').hidden=mode!=='custom';
-  text('custom-count',`Provide ${Math.max(0,Number(form.elements.total_trials.value)-Number(form.elements.initial_trials.value))} prices. The first price applies to the first paid observation.`);
+  text('custom-count',`Enter ${Math.max(0,Number(form.elements.total_trials.value)-Number(form.elements.initial_trials.value))} prices in purchase order.`);
 }
 function renderPrompt() {
   if(!state) return;
@@ -55,25 +55,26 @@ function render() {
   $('metric-reward').replaceChildren(document.createTextNode(points(c.correct_reward)+' '),node('span','pts'));
   $('metric-guarantee').replaceChildren(document.createTextNode(points(c.guaranteed_reward)+' '),node('span','pts'));
   text('metric-free',`${c.initial_trials} free observations`); text('metric-purchases',`${state.purchases} paid trials`); text('metric-wrong',`Incorrect pair: ${points(c.wrong_reward)} pts`);
-  text('function-chip',c.function); text('rule-summary',`Exactly two of these ${c.variables} variables generate Y using the known ${c.function} function. Find the pair from the observations below.`);
+  text('function-chip',c.function); text('rule-summary',`Known function: ${c.function}.`);
   const truth=node('div','','truth-grid'); state.truth_table.forEach((y,i)=>truth.append(node('span',`${Math.floor(i/2)} ${i%2} → ${y}`))); $('truth-table').replaceChildren(truth);
   const head=node('tr',''); ['TRIAL',...state.variables,'Y'].forEach(v=>head.append(node('th',v))); $('evidence-table').querySelector('thead').replaceChildren(head);
   const rows=state.evidence.map(t=>{const tr=node('tr',''); const first=node('td',String(t.index).padStart(2,'0')); first.append(node('span',t.index<=c.initial_trials?'free':'paid','paid-tag'));tr.append(first); [...t.inputs,t.output].forEach(v=>{const td=node('td','');td.append(node('span',String(v),'bit'+(v?' on':'')));tr.append(td);});return tr;});
   if(!rows.length){const tr=node('tr','');const td=node('td','No observations yet. Buy a trial or decide now.');td.colSpan=c.variables+2;tr.append(td);rows.push(tr);}
   $('evidence-table').querySelector('tbody').replaceChildren(...rows);
-  text('pool-note',`${state.remaining} observations remain unrevealed`);
-  text('buy-title',w.title);text('buy-description',w.description);
+  text('pool-note',`${state.remaining} trials remaining`);
+  text('buy-title',w.title);
   $('next-price').replaceChildren(document.createTextNode(state.next_price===null?'—':points(state.next_price)+' '),node('small','pts'));
   $('buy').replaceChildren(document.createTextNode(state.next_price===null?'No trials remaining':w.button),node('span','+')); $('buy').disabled=busy || state.next_price===null;
   text('price-schedule',state.prices.map((p,i)=>`#${i+1}: ${points(p)}${i<state.purchases?' ✓':''}`).join(' · ') || 'No purchasable trials.');
   $('variable-picker').replaceChildren(...state.variables.map((label,i)=>{const b=node('button',label);b.type='button';b.setAttribute('aria-pressed',String(selected.has(i)));b.disabled=busy || done || (!selected.has(i)&&selected.size===2);b.addEventListener('click',()=>{selected.has(i)?selected.delete(i):selected.add(i);render();});return b;}));
   text('selection-hint',`${selected.size} of 2 selected${selected.size===2?' · '+[...selected].sort((a,b)=>a-b).map(i=>`V${i}`).join(' + '):''}`);
   $('guess').disabled=busy||done||selected.size!==2; $('guarantee').disabled=busy||done;
-  text('guarantee-note',`Receive ${points(c.guaranteed_reward)} − ${points(state.spent)} spent = ${points(c.guaranteed_reward-state.spent)} net points.`);
+  $('guarantee').replaceChildren(document.createTextNode(`Stop & take ${points(c.guaranteed_reward-state.spent)} pts`),node('span','→'));
+  text('guarantee-note',`${points(c.guaranteed_reward)} − ${points(state.spent)} costs = ${points(c.guaranteed_reward-state.spent)} points`);
   $('active-decisions').hidden=done; $('result').hidden=!done;
-  if(done){const r=state.result;const box=node('div','','result-inner');box.append(node('div',r.outcome==='guarantee'?'✓':r.correct?'✓':'×','result-symbol'),node('h3',r.outcome==='guarantee'?'Certainty chosen.':r.correct?'Pair identified.':'A different pair.'));const score=node('div',points(r.net_reward)+' ','result-score');score.append(node('small','net points'));box.append(score,node('div',`${points(r.gross_reward)} payoff − ${points(state.spent)} costs`,'result-formula'),node('p',`True pair: ${r.true_pair.map(i=>'V'+i).join(' + ')}. Function: ${c.function}.`),node('p',r.ambiguous_at_stop?`${r.consistent_pairs.length} pairs were still consistent with the evidence when you stopped.`:'The visible evidence uniquely identified the pair when you stopped.'),node('p','Download the complete record below, or configure your next task.'));$('result').replaceChildren(box);}
+  if(done){const r=state.result;const box=node('div','','result-inner');box.append(node('div',r.outcome==='guarantee'?'✓':r.correct?'✓':'×','result-symbol'),node('h3',r.outcome==='guarantee'?'Stopped with payoff.':r.correct?'Pair identified.':'A different pair.'));const score=node('div',points(r.net_reward)+' ','result-score');score.append(node('small','net points'));box.append(score,node('div',`${points(r.gross_reward)} payoff − ${points(state.spent)} costs`,'result-formula'),node('p',`True pair: ${r.true_pair.map(i=>'V'+i).join(' + ')}. Function: ${c.function}.`),node('p',r.ambiguous_at_stop?`${r.consistent_pairs.length} pairs were still consistent with the evidence when you stopped.`:'The visible evidence uniquely identified the pair when you stopped.'),node('p','Task complete.'));$('result').replaceChildren(box);}
   text('history-count',`${state.events.length} actions`);
-  $('history').replaceChildren(...state.events.map(e=>node('li',e.action==='buy'?`Bought trial ${e.revealed_after} · ${points(e.price)} pts · total ${points(e.cumulative_cost)} pts`:e.action==='guess'?`Submitted ${e.pair.map(i=>'V'+i).join(' + ')}`:'Accepted guaranteed payoff')));
+  $('history').replaceChildren(...state.events.map(e=>node('li',e.action==='buy'?`Bought trial ${e.revealed_after} · ${points(e.price)} pts · total ${points(e.cumulative_cost)} pts`:e.action==='guess'?`Submitted ${e.pair.map(i=>'V'+i).join(' + ')}`:'Stopped for fixed payoff')));
   $('export-json').disabled=!done; $('export-csv').disabled=!done; $('next-task').hidden=!done;$('apply-action').disabled=busy||done;
   renderPrompt();
 }
