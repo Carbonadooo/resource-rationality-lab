@@ -1,6 +1,6 @@
 # Resource Rationality Lab
 
-A **Human and Machine Learning** course project on how people and language models decide whether more evidence is worth its price. In this browser game, you use observations to identify which two variables determine the output, Y.
+This **Human and Machine Learning** course project studies how the price of evidence affects a large language model’s decision to buy another observation, guess which two variables determine the output, or stop for a fixed payoff. We also test whether changes in prompt wording or task-irrelevant context affect that choice when the evidence, price, and payoffs stay the same.
 
 ## Run locally
 
@@ -27,3 +27,8 @@ Keep the terminal open and visit [http://127.0.0.1:8766](http://127.0.0.1:8766) 
 **Final score** = payoff for a correct guess, incorrect guess, or stopping − total spent on evidence.
 
 To play with a language model, use **Copy prompt** in **Model interface**, send the prompt to the model, then paste its JSON reply and click **Apply action**. Repeat if the model buys evidence.
+
+## TODO
+
+- [ ] Implement a Bayesian policy that maximizes expected net score and use it as a baseline for comparing model decisions.
+- [ ] Automate LLM API calls so a model can play a full game from the initial observations to its final decision.
