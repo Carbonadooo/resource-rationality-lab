@@ -28,6 +28,12 @@ Keep the terminal open and visit [http://127.0.0.1:8766](http://127.0.0.1:8766) 
 
 To play with a language model, use **Copy prompt** in **Model interface**, send the prompt to the model, then paste its JSON reply and click **Apply action**. Repeat if the model buys evidence.
 
+## Sequential VAT notebook
+
+`notebooks/VAT-sequencing.ipynb` generates 100 distinct orderings of all 16 binary inputs for four variables using seed 42. Each ordering contains each input once. The seed and generation parameters determine the sequences independently of payoffs, wording, and participant IDs.
+
+The analysis uses a noiseless AND circuit with a uniform prior over the six hidden pairs. It reports posterior confidence, entropy in bits, and expected entropy reduction averaged uniformly over the unused inputs. The notebook analyzes the full sequence without observation costs, game scoring, or a stopping policy.
+
 ## TODO
 
 - [ ] Implement a Bayesian policy that maximizes expected net score and use it as a baseline for comparing model decisions.
