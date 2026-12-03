@@ -34,6 +34,12 @@ To play with a language model, use **Copy prompt** in **Model interface**, send 
 
 The analysis uses a noiseless AND circuit with a uniform prior over the six hidden pairs. It reports posterior confidence, entropy in bits, and expected entropy reduction averaged uniformly over the unused inputs. The notebook analyzes the full sequence without observation costs, game scoring, or a stopping policy.
 
+## DQN example notebook
+
+`notebooks/mlp-example.ipynb` uses PyTorch to train a small DQN on 600 unique orderings of the four-variable AND task and evaluates it on 200 disjoint orderings. The seeded generator creates orderings independently of the bank and observation cost. A separate seeded draw assigns a hidden pair to each ordering.
+
+The example starts with a bank of 16 and charges 1 per observation. Purchases reduce the bank and give zero immediate reward. A guess ends the experiment and pays the remaining bank if correct or zero otherwise. Training uses a discount factor of 1 and excludes unavailable purchases from action selection and next-state targets.
+
 ## TODO
 
 - [ ] Implement a Bayesian policy that maximizes expected net score and use it as a baseline for comparing model decisions.
