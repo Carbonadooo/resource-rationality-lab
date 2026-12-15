@@ -67,59 +67,48 @@ Use `--opening` in place of the filename to evaluate the default game before the
 
 - [ ] Automate LLM API calls so a model can play a full game from the initial observations to its final decision.
 
-## Offline two-gate dataset
+## Notebook format and matched VAT dataset
 
-Generate the lead's noiseless design with the standard library.
+The notebook sequencing helper on `dev_ethan` defines full experiment orderings and the
+myopic analysis fields. Run the lead's matched gate and framing conditions over these same
+orderings with:
 
 ```sh
-python -m vat.dataset --config configs/dataset.json --output generated/two-gate
+python -m vat.dataset --config configs/dataset.json --output generated
 python -m unittest discover -s tests -v
 node --check vat/web/app.js
 ```
 
-The default produces 100 unresolved trials per gate and 1,000 runs. Each trial is reused
-across one neutral condition at cost 0 and gain/loss conditions at costs 2 and 10.
-There is no noise or preview of future outcomes. The manifest includes future input vectors
-so the oracle can evaluate the fixed sequence. The environment can reveal each output on purchase.
+The command writes separate `generated/pilot/` and `generated/full/` datasets. Defaults are
+10 and 100 distinct input orderings per set. For each ordering, both gates share the same
+16-vector permutation. Three costs yield five conditions per gate and experiment: neutral
+at cost 0, gain and loss framing at costs 2 and 10. This gives 1000 full runs and 100 pilot
+runs. All run parameters stay outside the base experiment sequence.
 
-### Design assumptions
+The notebook helper file is copied unchanged from `origin/dev_ethan`. AND analysis calls
+its `analyze_experiment`, `expected_next_information_gain`, and `continuation_utility`
+functions. Output records retain `observations_seen`, `beliefs`, `confidence`,
+`entropy_bits`, and `expected_next_gain_bits`. Added `eu_continue` and `eu_stop` fields
+apply lambda × EIG − cost and zero. For AND_OR, an equivalent generalized hypothesis
+calculation records the same fields over the 12 underlying functions. The answer is the
+unordered set of three relevant variables.
 
-Four binary variables have six possible AND pairs. For `and_or`, the function is
-`(Xa AND Xb) OR Xz`, with 12 distinct functions and four possible relevant-variable sets.
-Answers are unordered sets of two or three indices. Functions have a uniform prior.
-Inputs are a seeded shuffle of the 16 binary vectors, sampled without replacement within
-a trial. Trials resolved to one answer set after the initial observations are rejected.
-Different functions with the same relevant set count as the same answer.
+The separate multi-step oracle starts after configured initial observations and considers
+at most the configured purchase cap. Its tree reports EU(observe), EU(stop), and optimal
+action for every reachable observation prefix. `resolved_at_n0` flags experiments where
+the relevant-variable answer is already determined. They remain by default. Set
+`exclude_resolved_at_n0` to filter them from both gates when either gate is resolved.
 
-`reward_correct`, `reward_wrong`, `initial_observations`, `max_purchases`, `costs`,
-`trials_per_gate`, and `seed` are configurable. Wrong reward is a signed payoff.
-The defaults use 20 correct, 0 wrong, one initial observation and eight available purchases.
-The three prompt templates are configurable strings in the JSON file. Gain pays c for each
-unused purchase. Loss starts at M*c and deducts c per purchase. Both yield the same total
-payoff, answer reward + M*c - c*number_purchased. Neutral uses zero cost and no endowment.
-Templates must preserve this equivalence if edited.
+For each set, `manifest.json` has public experiment inputs and initially revealed
+observations. `answer_key.json` privately stores hidden functions and full outputs.
+`runs.json` contains per-run cost, framing, reward settings, lambda, initial count, cap,
+and formatted payoff text. `analysis.json` preserves the notebook's per-observation records
+and adds fixed and reward-scaled lambda EU fields. `optimal_oracle.json` stores private multi-step trees.
+`metadata.json` stores seed and configuration. See [generated data field guide](docs/generated-data.md)
+for every field and a harness loader example.
 
-### Oracle and files
-
-The oracle enumerates consistent underlying functions after every possible observed prefix.
-It aggregates their probabilities by answer set. EU(stop) is the best answer's expected
-reward. EU(observe) is minus the cost plus expected optimal continuation value. Ties favor
-stopping, then the lexicographically first best answer. EIG is the expected reduction
-in answer-set entropy in bits. All EU values exclude sunk costs and the framing endowment.
-At the purchase limit, EU(observe) and EIG are null.
-
-- `manifest.json` contains trial IDs, gates, initial input/output observations and future inputs.
-- `answer_key.json` is private and contains the function catalog, hidden functions, answer sets and future outputs.
-- `schedule.json` contains shuffled runs and formatted framing prompts.
-- `oracle_private.json` contains decision trees for each trial and cost, including outcome prefixes, both EUs, EIG, optimal action and the realized optimal path. Trees include hypothetical continuations after stopping.
-- `summary.json` contains configuration, rejection counts and mean optimal purchases.
-
-The mean optimal purchases table averages posterior-expected purchases across sampled initial
-states and future input sequences. The summary also reports realized purchases using the sampled
-hidden functions. For seed `vat-lead-001`, reward 20/0 and the default budget, expected means
-for costs 0, 2, 10 are 4.3467, 3.7380, 0 for AND and 4.9479, 2.3371, 0 for AND_OR.
-The test pins these generated values. No external reference table was supplied.
-
-Keep the answer key and oracle trees private. Never include future outputs or hidden functions
-in prompts or active API responses. Generated files are gitignored. The existing engine and
-server are unchanged.
+The default reward is 20 correct and 0 wrong. Gain and loss prompts have identical
+payoffs for each number of observations taken. At cost c and cap M both yield
+answer reward + M*c − c*n. Only the initial outputs appear in the public manifest.
+The engine and server remain unchanged. Run with `--summary` to print optimal purchase means
+and resolved trial counts.

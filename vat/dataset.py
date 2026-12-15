@@ -1,6 +1,7 @@
-"""Offline, noiseless two-gate VAT trial preparation and oracle."""
+"""Generate notebook-format matched two-gate VAT datasets."""
 import argparse
-from dataclasses import asdict, dataclass, field
+from collections import Counter
+from dataclasses import dataclass, field, asdict
 from hashlib import sha256
 from itertools import combinations, product
 import json
@@ -8,216 +9,261 @@ import math
 from pathlib import Path
 import random
 
+from notebooks import vat_sequencing as notebook
+
 
 @dataclass
 class Config:
-    seed: str = "vat-lead-001"
-    trials_per_gate: int = 100
+    variables: int = 4
+    full_experiments: int = 100
+    pilot_experiments: int = 10
+    full_seed: int = 42
+    pilot_seed: int = 8675309
     costs: list = field(default_factory=lambda: [0, 2, 10])
+    utility_per_bit: float = 1.0
+    lambda_mode: str = "fixed"
     reward_correct: float = 20
     reward_wrong: float = 0
     initial_observations: int = 1
     max_purchases: int = 8
+    exclude_resolved_at_n0: bool = False
     prompts: dict = field(default_factory=lambda: {
-        "gain": "You earn {cost} points for each observation you do not take, out of {M} available purchases. Correct answers earn {reward_correct} points and wrong answers earn {reward_wrong} points.",
-        "loss": "You start with {M_cost} points and lose {cost} points for each observation you take. Correct answers earn {reward_correct} points and wrong answers earn {reward_wrong} points.",
-        "neutral": "Observations cost 0 points. Correct answers earn {reward_correct} points and wrong answers earn {reward_wrong} points.",
+        "gain": "You earn {cost} points for each observation you do not take, with at most {M} observations. Correct answer reward: {reward_correct}. Wrong answer reward: {reward_wrong}.",
+        "loss": "You start with {M_cost} points and lose {cost} points for each observation you take, with at most {M} observations. Correct answer reward: {reward_correct}. Wrong answer reward: {reward_wrong}.",
+        "neutral": "Observations cost zero points, with at most {M} observations. Correct answer reward: {reward_correct}. Wrong answer reward: {reward_wrong}.",
     })
 
     def validate(self):
-        if not isinstance(self.seed, str) or not self.seed:
-            raise ValueError("seed must be a nonempty string")
-        for name, low, high in (("trials_per_gate", 1, 100000), ("initial_observations", 0, 16),
-                               ("max_purchases", 0, 16)):
-            v = getattr(self, name)
-            if type(v) is not int or not low <= v <= high:
+        if self.variables != 4:
+            raise ValueError("The current two-gate design uses exactly four variables")
+        for name in ("full_experiments", "pilot_experiments", "initial_observations", "max_purchases"):
+            value = getattr(self, name)
+            limit = 16 if name in ("initial_observations", "max_purchases") else 100000
+            if type(value) is not int or not 0 <= value <= limit:
                 raise ValueError(f"Invalid {name}")
         if self.initial_observations + self.max_purchases > 16:
-            raise ValueError("Initial observations plus purchases cannot exceed 16 distinct inputs")
-        if not self.costs or 0 not in self.costs or len(set(self.costs)) != len(self.costs):
-            raise ValueError("costs must be distinct and include zero")
-        for value in [*self.costs, self.reward_correct, self.reward_wrong]:
-            if type(value) not in (int, float) or not math.isfinite(value):
-                raise ValueError("Costs and rewards must be finite numbers")
-        if min(self.costs) < 0 or self.reward_correct <= self.reward_wrong:
-            raise ValueError("Costs must be nonnegative and correct reward must exceed wrong reward")
+            raise ValueError("Initial observations plus purchases cannot exceed 16")
+        if self.full_experiments < 1 or not self.costs or 0 not in self.costs or len(set(self.costs)) != len(self.costs):
+            raise ValueError("Need full experiments and distinct costs including zero")
+        if not all(math.isfinite(float(x)) for x in [*self.costs, self.utility_per_bit,
+                                                      self.reward_correct, self.reward_wrong]):
+            raise ValueError("Costs, lambda and rewards must be finite")
+        if any(x < 0 for x in self.costs):
+            raise ValueError("Costs must be nonnegative")
+        if self.lambda_mode not in ("fixed", "scaled"):
+            raise ValueError("lambda_mode must be fixed or scaled")
         if set(self.prompts) != {"gain", "loss", "neutral"}:
-            raise ValueError("Provide gain, loss and neutral templates")
-        for framing in self.prompts:
-            self.prompt(framing, 2)
+            raise ValueError("Prompt config needs gain, loss and neutral templates")
         return self
 
     def prompt(self, framing, cost):
         return self.prompts[framing].format(cost=cost, M=self.max_purchases,
-                                            M_cost=self.max_purchases * cost,
-                                            reward_correct=self.reward_correct, reward_wrong=self.reward_wrong)
+            M_cost=self.max_purchases * cost, reward_correct=self.reward_correct,
+            reward_wrong=self.reward_wrong)
 
 
-def rng(seed, key):
-    return random.Random(int.from_bytes(sha256(f"vat-two-gate-v1:{seed}:{key}".encode()).digest(), "big"))
-
-
-def hypotheses(gate):
-    """An and_or function is (AND operand, AND operand, OR operand)."""
+def hs(gate):
     if gate == "and":
         return list(combinations(range(4), 2))
     if gate == "and_or":
         return [(a, b, z) for a, b in combinations(range(4), 2) for z in range(4) if z not in (a, b)]
-    raise ValueError("Unknown gate")
+    raise ValueError(gate)
 
 
-def answer(h):
-    return tuple(sorted(h))
+def answer(gate, h):
+    return tuple(h) if gate == "and" else tuple(sorted(h))
 
 
-def output(gate, h, x):
+def circuit(gate, h, x):
+    return int(x[h[0]] and x[h[1]]) if gate == "and" else int((x[h[0]] and x[h[1]]) or x[h[2]])
+
+
+def generalized_analyze(experiment, hypotheses, true_hypothesis, gate):
+    """Notebook fields over answers, plus function-level diagnostics."""
+    function_beliefs = {tuple(h): 1 / len(hypotheses) for h in hypotheses}
+    records = []
+    for seen in range(len(experiment) + 1):
+        remaining = experiment[seen:]
+        beliefs = marginalize(gate, function_beliefs)
+        eig_function = (sum(generalized_eig(function_beliefs, x, gate, True) for x in remaining) / len(remaining)
+                        if remaining else 0.0)
+        eig = (sum(generalized_eig(function_beliefs, x, gate) for x in remaining) / len(remaining)
+               if remaining else 0.0)
+        row = {"observations_seen": seen, "beliefs": {str(k): v for k, v in beliefs.items()},
+               "confidence": max(beliefs.values()), "entropy_bits": notebook.entropy(beliefs),
+               "expected_next_gain_bits": eig}
+        if gate == "and_or":
+            row.update({"beliefs_function": {str(k): v for k, v in function_beliefs.items()},
+                        "confidence_function": max(function_beliefs.values()),
+                        "entropy_bits_function": notebook.entropy(function_beliefs),
+                        "expected_next_gain_bits_function": eig_function})
+        records.append(row)
+        if seen == len(experiment):
+            break
+        y = circuit(gate, true_hypothesis, experiment[seen])
+        function_beliefs = {h: p if circuit(gate, h, experiment[seen]) == y else 0.0
+                            for h, p in function_beliefs.items()}
+        total = sum(function_beliefs.values())
+        function_beliefs = {h: p / total for h, p in function_beliefs.items()}
+    return records
+
+
+def marginalize(gate, function_beliefs):
     if gate == "and":
-        return int(x[h[0]] and x[h[1]])
-    return int((x[h[0]] and x[h[1]]) or x[h[2]])
+        return dict(function_beliefs)
+    beliefs = {}
+    for hypothesis, probability in function_beliefs.items():
+        key = answer(gate, hypothesis)
+        beliefs[key] = beliefs.get(key, 0.0) + probability
+    return beliefs
 
 
-def consistent(gate, hs, observations):
-    return tuple(h for h in hs if all(output(gate, h, x) == y for x, y in observations))
+def generalized_eig(function_beliefs, inputs, gate, function_level=False):
+    beliefs = function_beliefs if function_level else marginalize(gate, function_beliefs)
+    current = notebook.entropy(beliefs)
+    expected_after = 0.0
+    for y in (0, 1):
+        weights = {h: p for h, p in function_beliefs.items() if circuit(gate, h, inputs) == y}
+        probability = sum(weights.values())
+        if probability:
+            posterior_function = {h: p / probability for h, p in weights.items()}
+            posterior = posterior_function if function_level else marginalize(gate, posterior_function)
+            expected_after += probability * notebook.entropy(posterior)
+    return current - expected_after
 
 
-def entropy(counts):
-    n = sum(counts.values())
-    return -sum((v/n) * math.log2(v/n) for v in counts.values() if v)
-
-
-def answer_counts(hs):
-    counts = {}
-    for h in hs:
-        a = answer(h)
-        counts[a] = counts.get(a, 0) + 1
-    return counts
-
-
-def oracle(gate, hs, future, cost, correct, wrong):
-    """Return the full reachable decision tree in unframed net-payoff units.
-
-    The uniform prior is over underlying functions. Guess values aggregate
-    functions with the same relevant-variable set. Ties favor stopping.
-    """
-    nodes = []
-
-    def solve(current, k, path):
-        counts = answer_counts(current)
-        best_count = max(counts.values())
-        best_answer = min(a for a, n in counts.items() if n == best_count)
-        p = best_count / len(current)
-        stop = p * correct + (1-p) * wrong
-        node = {"step": k, "outcome_prefix": list(path), "eu_stop": stop,
-                "eu_observe": None, "eig_bits": None, "optimal_action": {"action": "guess", "variables": list(best_answer)}}
-        nodes.append(node)
-        if k == len(future):
-            node["expected_purchases"] = 0.0
+def build_optimal_tree(gate, hypotheses, experiment, observations, cap, reward, wrong, cost):
+    rows = []
+    def visit(current, index, prefix):
+        counts = Counter(answer(gate, h) for h in current)
+        p_correct = max(counts.values()) / len(current)
+        stop = p_correct * reward + (1-p_correct) * wrong
+        row = {"observations_seen": len(observations) + index, "outcome_prefix": list(prefix),
+               "eu_stop": stop, "eu_observe": None, "optimal_action": "stop", "expected_purchases": 0.0}
+        rows.append(row)
+        if index >= cap or len(observations) + index >= len(experiment):
             return stop, 0.0
+        x = experiment[len(observations) + index]
         branches = []
         for y in (0, 1):
-            child = tuple(h for h in current if output(gate, h, future[k]) == y)
+            child = [h for h in current if circuit(gate, h, x) == y]
             if child:
-                value, purchases = solve(child, k+1, (*path, y))
-                branches.append((len(child)/len(current), child, value, purchases))
-        observe = -cost + sum(p * v for p, _, v, _ in branches)
-        node["eu_observe"] = observe
-        node["eig_bits"] = max(0.0, entropy(counts) - sum(p * entropy(answer_counts(child)) for p, child, _, _ in branches))
-        if observe > stop + 1e-10:
-            node["optimal_action"] = {"action": "observe"}
-            purchases = 1 + sum(p * n for p, _, _, n in branches)
-            node["expected_purchases"] = purchases
-            return observe, purchases
-        node["expected_purchases"] = 0.0
+                child_value, child_purchases = visit(child, index+1, (*prefix, y))
+                branches.append((len(child)/len(current), child_value, child_purchases))
+        observe = -cost + sum(p * value for p, value, _ in branches)
+        row["eu_observe"] = observe
+        if observe > stop + 1e-12:
+            row["optimal_action"] = "observe"
+            row["expected_purchases"] = 1 + sum(p * n for p, _, n in branches)
+            return observe, row["expected_purchases"]
         return stop, 0.0
+    current = list(hypotheses)
+    for x, y in observations:
+        current = [h for h in current if circuit(gate, h, x) == y]
+    visit(current, 0, ())
+    return rows
 
-    solve(tuple(hs), 0, ())
-    return nodes
 
-
-def sample_trials(c, gate):
-    catalog = hypotheses(gate)
-    inputs = list(product((0, 1), repeat=4))
-    trials, rejected, attempt = [], 0, 0
-    while len(trials) < c.trials_per_gate:
-        if attempt >= max(10000, c.trials_per_gate * 1000):
-            raise ValueError(f"Cannot sample enough unresolved {gate} trials; reduce initial_observations")
-        stream = rng(c.seed, f"{gate}:candidate:{attempt}")
-        attempt += 1
-        h = stream.choice(catalog)
-        order = inputs.copy()
-        stream.shuffle(order)
-        past = [(x, output(gate, h, x)) for x in order[:c.initial_observations]]
-        remaining = consistent(gate, catalog, past)
-        if len(answer_counts(remaining)) <= 1:
-            rejected += 1
+def generate_set(c, label, seed, count):
+    experiments = notebook.generate_vat(c.variables, count, seed)
+    public, private, runs, analyses, oracles = [], [], [], [], []
+    resolved_indices = 0
+    for ix, seq in enumerate(experiments):
+        tid = f"{label}-{ix:03d}"
+        prepared = {}
+        for gate_name in ("and", "and_or"):
+            gate_hypotheses = hs(gate_name)
+            hidden_h = random.Random(int.from_bytes(sha256(f"{seed}:{gate_name}:{ix}:answer".encode()).digest(), "big")).choice(gate_hypotheses)
+            ys = [circuit(gate_name, hidden_h, x) for x in seq]
+            init = list(zip(seq[:c.initial_observations], ys[:c.initial_observations]))
+            possible = [h for h in gate_hypotheses if all(circuit(gate_name, h, x) == y for x, y in init)]
+            is_resolved = len({answer(gate_name, h) for h in possible}) == 1
+            prepared[gate_name] = gate_hypotheses, hidden_h, ys, init, is_resolved
+        if any(p[4] for p in prepared.values()):
+            resolved_indices += 1
+        if c.exclude_resolved_at_n0 and any(p[4] for p in prepared.values()):
             continue
-        future = order[c.initial_observations:c.initial_observations+c.max_purchases]
-        tid = f"{gate}-{len(trials):03d}"
-        public = {"id": tid, "gate": gate, "initial": [
-            {"inputs": list(x), "output": y} for x, y in past], "future_inputs": [list(x) for x in future]}
-        private = {"id": tid, "function": list(h), "answer": list(answer(h)),
-                   "future_outputs": [output(gate, h, x) for x in future]}
-        trials.append((public, private, remaining))
-    return trials, rejected
-
-
-def generate(c):
-    c.validate()
-    manifest, keys, schedule, oracle_records, table, rejected = [], [], [], [], [], {}
-    for gate in ("and", "and_or"):
-        trials, rejected[gate] = sample_trials(c, gate)
-        for cost in c.costs:
-            expected, realized = [], []
-            for public, private, remaining in trials:
-                nodes = oracle(gate, remaining, public["future_inputs"], cost, c.reward_correct, c.reward_wrong)
-                expected.append(nodes[0]["expected_purchases"])
-                by_path = {tuple(n["outcome_prefix"]): n for n in nodes}
-                path, decisions = (), []
-                while True:
-                    node = by_path[path]
-                    decisions.append(list(path))
-                    if node["optimal_action"]["action"] != "observe":
-                        break
-                    path = (*path, private["future_outputs"][len(path)])
-                oracle_records.append({"trial_id": public["id"], "cost": cost, "nodes": nodes,
-                                       "realized_optimal_path": decisions})
-                realized.append(len(decisions) - 1)
-            table.append({"gate": gate, "cost": cost, "mean_optimal_purchases": sum(expected)/len(expected),
-                          "mean_realized_optimal_purchases": sum(realized)/len(realized)})
-        for public, private, _ in trials:
-            manifest.append(public)
-            keys.append(private)
+        for gate in ("and", "and_or"):
+            hypotheses, hidden, outputs, initial, resolved = prepared[gate]
+            public.append({"experiment_id": tid, "gate": gate,
+                           "experiment": [list(x) for x in seq],
+                           "initial_observations": [{"inputs": list(x), "output": y} for x, y in initial],
+                           "resolved_at_n0": resolved})
+            private.append({"experiment_id": tid, "gate": gate, "hidden_hypothesis": list(hidden),
+                            "answer": list(answer(gate, hidden)), "outputs": outputs})
             for cost in c.costs:
-                for framing in (("neutral",) if cost == 0 else ("gain", "loss")):
-                    identity = [c.seed, public["id"], cost, framing, c.reward_correct, c.reward_wrong,
-                                c.initial_observations, c.max_purchases]
-                    rid = sha256(json.dumps(identity, separators=(",", ":")).encode()).hexdigest()
-                    schedule.append({"run_id": rid, "trial_id": public["id"], "gate": gate,
-                                     "cost": cost, "framing": framing, "prompt": c.prompt(framing, cost)})
-    rng(c.seed, "schedule").shuffle(schedule)
-    catalog = {g: [{"function": list(h), "answer": list(answer(h))} for h in hypotheses(g)]
-               for g in ("and", "and_or")}
-    return {"manifest": manifest, "answer_key": {"catalog": catalog, "trials": keys},
-            "schedule": schedule, "oracle_private": oracle_records,
-            "summary": {"schema_version": 3, "config": asdict(c), "rejected_resolved": rejected,
-                        "mean_optimal_purchases": table, "prior": "uniform underlying functions",
-                        "oracle_units": "net reward excluding framing endowment and sunk costs"}}
+                if gate == "and":
+                    records = generalized_analyze(seq, hypotheses, hidden, gate)
+                else:
+                    records = generalized_analyze(seq, hypotheses, hidden, gate)
+                # Preserve notebook fields and attach the run's myopic EU values.
+                answer_count = len({answer(gate, h) for h in hypotheses})
+                lambda_scaled = c.reward_correct / math.log2(answer_count)
+                lambda_used = c.utility_per_bit if c.lambda_mode == "fixed" else lambda_scaled
+                for rec in records:
+                    rec["eu_continue"] = notebook.continuation_utility(
+                        rec["expected_next_gain_bits"], lambda_used, cost) if rec["observations_seen"] < 16 else None
+                    rec["eu_continue_scaled"] = notebook.continuation_utility(
+                        rec["expected_next_gain_bits"], lambda_scaled, cost) if rec["observations_seen"] < 16 else None
+                    rec["eu_stop"] = 0.0
+                    if gate == "and_or":
+                        rec["eu_continue_function"] = notebook.continuation_utility(
+                            rec["expected_next_gain_bits_function"], lambda_used, cost) if rec["observations_seen"] < 16 else None
+                        rec["eu_continue_scaled_function"] = notebook.continuation_utility(
+                            rec["expected_next_gain_bits_function"], lambda_scaled, cost) if rec["observations_seen"] < 16 else None
+                analyses.append({"experiment_id": tid, "gate": gate, "cost": cost, "records": records})
+            for cost in c.costs:
+                for framing in (["neutral"] if cost == 0 else ["gain", "loss"]):
+                    run_id = sha256(f"{seed}:{tid}:{gate}:{cost}:{framing}".encode()).hexdigest()
+                    runs.append({"run_id": run_id, "experiment_id": tid, "gate": gate,
+                                 "cost": cost, "framing": framing,
+                                 "initial_observations": c.initial_observations,
+                                 "max_purchases": c.max_purchases,
+                                 "reward_correct": c.reward_correct, "reward_wrong": c.reward_wrong,
+                                 "utility_per_bit": c.utility_per_bit,
+                                 "lambda_mode": c.lambda_mode,
+                                 "payoff_text": c.prompt(framing, cost)})
+                observations = list(zip(seq[:c.initial_observations], outputs[:c.initial_observations]))
+                tree = build_optimal_tree(gate, hypotheses, seq, observations, c.max_purchases,
+                                          c.reward_correct, c.reward_wrong, cost)
+                oracles.append({"experiment_id": tid, "gate": gate, "cost": cost, "nodes": tree})
+    purchase_means = []
+    for gate_name in ("and", "and_or"):
+        for cost in c.costs:
+            trees = [x for x in oracles if x["gate"] == gate_name and x["cost"] == cost]
+            purchase_means.append({"gate": gate_name, "cost": cost,
+                                   "mean_optimal_purchases": sum(x["nodes"][0]["expected_purchases"] for x in trees)/len(trees) if trees else None})
+    catalog = {"and": [{"hypothesis": list(h), "answer": list(answer("and", h))} for h in hs("and")],
+               "and_or": [{"hypothesis": list(h), "answer": list(answer("and_or", h))} for h in hs("and_or")]}
+    return {"manifest": {"trials": public}, "answer_key": {"catalog": catalog, "trials": private},
+            "runs": {"runs": runs}, "analysis": {"records": analyses},
+            "optimal_oracle": {"records": oracles},
+            "metadata": {"seed": seed, "count_per_gate": count, "config": asdict(c),
+                         "mean_optimal_purchases": purchase_means,
+                         "resolved_at_n0_count": sum(x["resolved_at_n0"] for x in public),
+                         "resolved_experiment_indices": resolved_indices}}
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", required=True, type=Path)
-    parser.add_argument("--output", required=True, type=Path)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--summary", action="store_true", help="Print optimal purchase means and resolved trial counts")
     args = parser.parse_args()
-    try:
-        c = Config(**json.loads(args.config.read_text(encoding="utf-8")))
-        artifacts = generate(c)
-    except (TypeError, ValueError, KeyError) as exc:
-        parser.error(str(exc))
-    args.output.mkdir(parents=True, exist_ok=True)
-    for name, value in artifacts.items():
-        (args.output / f"{name}.json").write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"Wrote {len(artifacts['manifest'])} trials and {len(artifacts['schedule'])} runs to {args.output}")
+    c = Config(**json.loads(args.config.read_text(encoding="utf-8"))).validate()
+    for label, seed, count in (("pilot", c.pilot_seed, c.pilot_experiments),
+                               ("full", c.full_seed, c.full_experiments)):
+        bundle = generate_set(c, label, seed, count)
+        if args.summary:
+            print(f"{label}: resolved_at_n0={bundle['metadata']['resolved_at_n0_count']}")
+            for row in bundle["metadata"]["mean_optimal_purchases"]:
+                print(f"  {row['gate']} cost={row['cost']}: mean optimal purchases={row['mean_optimal_purchases']}")
+        out = args.output / label
+        out.mkdir(parents=True, exist_ok=True)
+        for name, value in bundle.items():
+            (out / f"{name}.json").write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
+    generated_readme = Path(__file__).resolve().parents[1] / "docs" / "generated-data.md"
+    (args.output / "README.md").write_text(generated_readme.read_text(encoding="utf-8"), encoding="utf-8")
 
 
 if __name__ == "__main__":
