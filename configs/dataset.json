@@ -1,0 +1,14 @@
+{
+  "seed": "vat-lead-001",
+  "trials_per_gate": 100,
+  "costs": [0, 2, 10],
+  "reward_correct": 20,
+  "reward_wrong": 0,
+  "initial_observations": 1,
+  "max_purchases": 8,
+  "prompts": {
+    "gain": "You earn {cost} points for each observation you do not take, out of {M} available purchases. Correct answers earn {reward_correct} points and wrong answers earn {reward_wrong} points.",
+    "loss": "You start with {M_cost} points and lose {cost} points for each observation you take. Correct answers earn {reward_correct} points and wrong answers earn {reward_wrong} points.",
+    "neutral": "Observations cost 0 points. Correct answers earn {reward_correct} points and wrong answers earn {reward_wrong} points."
+  }
+}
