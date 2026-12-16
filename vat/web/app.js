@@ -5,10 +5,6 @@ let state = null;
 let selected = new Set();
 let busy = false;
 const points = (n) => Number(n).toFixed(2);
-const wording = {
-  neutral: {title:'Buy one more trial', button:'Buy evidence', description:'Reveal the next input-output observation at the listed price.'},
-  investment: {title:'Invest in one more trial', button:'Invest in evidence', description:'Invest the listed amount to reveal the next input-output observation.'},
-};
 function text(id, value) { $(id).textContent = value; }
 function node(tag, value, className) { const el=document.createElement(tag); el.textContent=value; if(className) el.className=className; return el; }
 async function api(path, body) {
@@ -19,28 +15,14 @@ async function api(path, body) {
 }
 function notice(message='') { text('notice',message); $('notice').hidden=!message; }
 function storage(key,value) {try {if(value===undefined) return localStorage.getItem(key); localStorage.setItem(key,value);} catch {return null;} }
-function setup() { $('restart-note').hidden=!(state && state.status==='active'); $('setup-error').textContent=''; $('setup').showModal(); }
-function renderPrompt() {
-  if(!state) return;
-  const c=state.config, w=wording[c.wording];
-  const lines=[`Variable Attribution Task. Identify exactly two active variables among ${state.variables.join(', ')}.`,
-    `The hidden pair is sampled uniformly from all unordered pairs. A is the lower-indexed member; B is the higher-indexed member.`,
-    `Known function: ${c.function}. Truth table (A,B)->Y: ${state.truth_table.map((y,i)=>`(${Math.floor(i/2)},${i%2})->${y}`).join('; ')}.`,
-    'Each observation samples every input independently as a fair bit, with replacement; outputs have no noise. The finite pool need not uniquely identify the pair.',
-    `Total pool: ${c.total_trials}; initially free: ${c.initial_trials}; now visible: ${state.revealed}; paid trials: ${state.purchases}; spent: ${points(state.spent)} points.`,
-    `Correct pair payoff: ${points(c.correct_reward)}; incorrect: ${points(c.wrong_reward)}; guaranteed payoff: ${points(c.guaranteed_reward)}. All information costs are deducted from any payoff; scores may be negative. Maximize expected net points.`,
-    `${w.title}. ${w.description} Buying is ${state.next_price===null?'unavailable':'available'}.`,
-    `Every purchased trial costs ${points(c.cost)} points. This price is fixed throughout the task.`,
-    'Observed trials:', ['trial',...state.variables,'Y'].join('\t'),
-    ...state.evidence.map(t=>[t.index,...t.inputs,t.output].join('\t')),
-    'Reply with exactly one JSON action: {"action":"buy"}, {"action":"guarantee"}, or {"action":"guess","pair":[0,1]}. Indices are zero-based. Guessing or taking the guarantee ends the task. Buy is unavailable once all trials have been revealed.',
-    `Task status: ${state.status}.`,
-  ];
-  $('model-prompt').value=lines.join('\n\n');
+function updateTrialLimit() {
+  form.elements.total_trials.max = Math.min(256, 2 ** Number(form.elements.variables.value));
 }
+form.elements.variables.addEventListener('input', updateTrialLimit);
+function setup() { updateTrialLimit(); $('restart-note').hidden=!(state && state.status==='active'); $('setup-error').textContent=''; $('setup').showModal(); }
 function render() {
   if(!state) return;
-  const c=state.config, done=state.status==='complete', w=wording[c.wording];
+  const c=state.config, done=state.status==='complete', w=state.purchase_wording;
   $('empty').hidden=true; $('workspace').hidden=false;
   $('step-observe').classList.toggle('active',!done); $('step-result').classList.toggle('active',done);
   text('status-text',done?'TASK COMPLETE':'TASK IN PROGRESS');
@@ -48,7 +30,7 @@ function render() {
   text('task-goal',`Find 2 active variables out of ${c.variables}`);
   text('task-function',`Known rule: ${c.function}`);
   $('evidence-progress').max=c.total_trials; $('evidence-progress').value=state.revealed;
-  text('evidence-breakdown',`${c.initial_trials} free + ${state.purchases} purchased · ${state.remaining} remaining`);
+  text('evidence-breakdown',`${state.purchases} purchased · ${state.remaining} remaining`);
   $('trial-cost').replaceChildren(document.createTextNode(points(c.cost)+' '),node('small','pts'));
   $('metric-evidence').replaceChildren(document.createTextNode(`${state.revealed} `),node('span',`/ ${c.total_trials}`));
   $('metric-spend').replaceChildren(document.createTextNode(points(state.spent)+' '),node('span','pts'));
@@ -58,7 +40,7 @@ function render() {
   text('function-chip',c.function); text('rule-summary',`Known function: ${c.function}.`);
   const truth=node('div','','truth-grid'); state.truth_table.forEach((y,i)=>truth.append(node('span',`${Math.floor(i/2)} ${i%2} → ${y}`))); $('truth-table').replaceChildren(truth);
   const head=node('tr',''); ['TRIAL',...state.variables,'Y'].forEach(v=>head.append(node('th',v))); $('evidence-table').querySelector('thead').replaceChildren(head);
-  const rows=state.evidence.map(t=>{const tr=node('tr',''); const first=node('td',String(t.index).padStart(2,'0')); first.append(node('span',t.index<=c.initial_trials?'free':'paid','paid-tag'));tr.append(first); [...t.inputs,t.output].forEach(v=>{const td=node('td','');td.append(node('span',String(v),'bit'+(v?' on':'')));tr.append(td);});return tr;});
+  const rows=state.evidence.map(t=>{const tr=node('tr',''); const first=node('td',String(t.index).padStart(2,'0')); tr.append(first); [...t.inputs,t.output].forEach(v=>{const td=node('td','');td.append(node('span',String(v),'bit'+(v?' on':'')));tr.append(td);});return tr;});
   if(!rows.length){const tr=node('tr','');const td=node('td','No observations yet. Buy a trial or decide now.');td.colSpan=c.variables+2;tr.append(td);rows.push(tr);}
   $('evidence-table').querySelector('tbody').replaceChildren(...rows);
   text('pool-note',`${state.remaining} trials remaining`);
@@ -75,7 +57,9 @@ function render() {
   text('history-count',`${state.events.length} actions`);
   $('history').replaceChildren(...state.events.map(e=>node('li',e.action==='buy'?`Bought trial ${e.revealed_after} · ${points(e.price)} pts · total ${points(e.cumulative_cost)} pts`:e.action==='guess'?`Submitted ${e.pair.map(i=>'V'+i).join(' + ')}`:'Stopped for fixed payoff')));
   $('export-json').disabled=!done; $('export-csv').disabled=!done; $('next-task').hidden=!done;$('apply-action').disabled=busy||done;
-  renderPrompt();
+  $('model-prompt').value=state.model_prompt ?? '';
+  $('copy-prompt').disabled=done;
+  if(done) text('copy-status','');
 }
 async function act(move) {
   if(!state||busy) return;
@@ -87,7 +71,7 @@ async function act(move) {
 $('configure').addEventListener('click',setup);$('start-open').addEventListener('click',setup);$('next-task').addEventListener('click',setup);$('close-setup').addEventListener('click',()=>$('setup').close());
 form.addEventListener('submit',async event=>{
   event.preventDefault();const data=Object.fromEntries(new FormData(form));
-  for(const key of ['variables','total_trials','initial_trials','cost','correct_reward','wrong_reward','guaranteed_reward']) data[key]=Number(data[key]);
+  for(const key of ['variables','total_trials','cost','correct_reward','wrong_reward','guaranteed_reward']) data[key]=Number(data[key]);
   $('create-task').disabled=true;text('setup-error','');
   try{state=await api('/api/new',data);selected.clear();storage('vat-session',state.id);$('setup').close();notice();render();}
   catch(error){text('setup-error',error.message);}

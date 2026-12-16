@@ -7,6 +7,11 @@ import random
 from datetime import datetime, timezone
 from uuid import uuid4
 
+from .prompt import PURCHASE_WORDING, model_prompt
+
+
+GENERATOR = "vat-v2-shuffled"
+
 
 # Truth tables are indexed by 2*A+B: 00, 01, 10, 11. A is lower-indexed.
 FUNCTIONS = {
@@ -45,8 +50,8 @@ def integer(value, name, minimum, maximum):
 @dataclass(frozen=True)
 class Config:
     variables: int = 6
-    total_trials: int = 40
-    initial_trials: int = 4
+    total_trials: int = 64
+    initial_trials: int = 0
     function: str = "XOR"
     seed: str = "pilot-002"
     cost: float = 2
@@ -57,19 +62,23 @@ class Config:
     participant: str = "pilot"
 
     @classmethod
-    def parse(cls, data):
+    def parse(cls, data, *, legacy=False):
         if not isinstance(data, dict):
             raise ValueError("Configuration must be an object.")
         unknown = set(data) - set(cls.__dataclass_fields__)
         if unknown:
             raise ValueError("Unknown configuration fields: " + ", ".join(sorted(unknown)))
-        data = {**asdict(cls()), **data}
-        integer(data["variables"], "variables", 3, 16)
-        integer(data["total_trials"], "total_trials", 1, 256)
-        integer(data["initial_trials"], "initial_trials", 0, data["total_trials"])
+        defaults = asdict(cls())
+        if legacy:
+            defaults.update(total_trials=40, initial_trials=4)
+        data = {**defaults, **data}
+        integer(data["variables"], "variables", 3 if legacy else 6, 16)
+        limit = 256 if legacy else min(256, 2 ** data["variables"])
+        integer(data["total_trials"], "total_trials", 1, limit)
+        integer(data["initial_trials"], "initial_trials", 0, data["total_trials"] if legacy else 0)
         if data["function"] not in FUNCTIONS:
             raise ValueError("Unknown logical function.")
-        if data["wording"] not in ("neutral", "investment"):
+        if not isinstance(data["wording"], str) or data["wording"] not in PURCHASE_WORDING:
             raise ValueError("Unknown wording condition.")
         for key in ("seed", "participant"):
             if not isinstance(data[key], str) or not 1 <= len(data[key]) <= 100:
@@ -87,12 +96,14 @@ class Game:
         self.id = str(uuid4())
         self.created_at = now()
         # Separate task randomness from prices, rewards, wording, and participant.
-        digest = sha256(("vat-v1:" + config.seed).encode()).digest()
+        digest = sha256((GENERATOR + ":" + config.seed).encode()).digest()
         rng = random.Random(int.from_bytes(digest, "big"))
         self.pair = tuple(rng.sample(list(combinations(range(config.variables), 2)), 1)[0])
         self.trials = []
-        for i in range(config.total_trials):
-            inputs = [rng.randrange(2) for _ in range(config.variables)]
+        order = list(range(1 << config.variables))
+        rng.shuffle(order)
+        for i, row in enumerate(order[:config.total_trials]):
+            inputs = [row >> shift & 1 for shift in reversed(range(config.variables))]
             y = FUNCTIONS[config.function][2 * inputs[self.pair[0]] + inputs[self.pair[1]]]
             self.trials.append({"index": i + 1, "inputs": inputs, "output": y})
         self.revealed = config.initial_trials
@@ -114,7 +125,8 @@ class Game:
             "spent": float(self.spent), "status": "complete" if self.result else "active",
             "events": self.events.copy(), "result": self.result,
         }
-        # No pair, unrevealed inputs, output, or posterior advice during play.
+        state["purchase_wording"] = PURCHASE_WORDING[c.wording].copy()
+        state["model_prompt"] = model_prompt(state) if self.result is None else None
         return state
 
     def act(self, action):
@@ -171,4 +183,4 @@ class Game:
     def export(self):
         if self.result is None:
             raise ValueError("Complete the task before exporting its answer and full evidence pool.")
-        return {"schema_version": 2, "generator": "vat-v1", **self.public_state(), "all_trials": self.trials}
+        return {"schema_version": 3, "generator": GENERATOR, **self.public_state(), "all_trials": self.trials}

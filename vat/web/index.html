@@ -17,7 +17,7 @@
       <section class="task-overview" aria-label="Task overview">
         <div class="task-goal"><div><p class="section-label">YOUR GOAL</p><h2 id="task-goal">Find 2 active variables</h2></div><span class="rule-badge" id="task-function">Known rule: XOR</span></div>
         <div class="progress-summary">
-          <div class="evidence-progress"><div class="progress-heading"><span>Trials revealed</span><strong id="metric-evidence">4 / 40</strong></div><progress id="evidence-progress" max="40" value="4" aria-label="Trials revealed"></progress><p id="evidence-breakdown">4 free · 0 purchased</p></div>
+          <div class="evidence-progress"><div class="progress-heading"><span>Trials revealed</span><strong id="metric-evidence">0 / 64</strong></div><progress id="evidence-progress" max="64" value="0" aria-label="Trials revealed"></progress><p id="evidence-breakdown">0 purchased</p></div>
           <div class="cost-summary"><div><span>Price per trial</span><strong id="trial-cost">2.00 <small>pts</small></strong></div><div><span>Total spent</span><strong id="metric-spend">0.00 <small>pts</small></strong></div></div>
         </div>
         <div class="payoff-summary"><h3>Payoffs</h3><div class="payoff-options">
@@ -33,12 +33,12 @@
     </section>
     <footer>Resource Rationality Lab</footer>
   </main>
-  <dialog id="setup"><form id="setup-form"><div class="dialog-top"><div><h2>Task settings</h2></div><button type="button" class="icon-button" id="close-setup" aria-label="Close setup">×</button></div><p class="setup-copy">Only the initial observations are free. Settings apply to a new task.</p><div class="form-grid">
-    <label>Candidate variables<input name="variables" type="number" min="3" max="16" step="1" value="6" required></label><label>Logical function<select name="function" id="function-options"></select></label>
-    <label>Total observations<input name="total_trials" type="number" min="1" max="256" step="1" value="40" required></label><label>Initially visible (free)<input name="initial_trials" type="number" min="0" max="256" step="1" value="4" required></label>
+  <dialog id="setup"><form id="setup-form"><div class="dialog-top"><div><h2>Task settings</h2></div><button type="button" class="icon-button" id="close-setup" aria-label="Close setup">×</button></div><p class="setup-copy">Each trial costs the listed price, starting with the first.</p><div class="form-grid">
+    <label>Candidate variables<input name="variables" type="number" min="6" max="16" step="1" value="6" required></label><label>Logical function<select name="function" id="function-options"></select></label>
+    <label>Total observations<input name="total_trials" type="number" min="1" max="64" step="1" value="64" required></label>
     <label>Task seed<input name="seed" value="pilot-002" maxlength="100" required></label><label>Participant / model ID<input name="participant" value="pilot" maxlength="100" required></label>
     <label>Wording condition<select name="wording"><option value="neutral">Neutral · buy evidence</option><option value="investment">Investment · invest in evidence</option></select></label>
     <label>Price per trial (points)<input name="cost" type="number" min="0" max="10000" step="0.01" value="2" required></label>
     <label>Correct guess (pts)<input name="correct_reward" type="number" min="0" max="10000" step="0.01" value="100" required></label><label>Incorrect guess (pts)<input name="wrong_reward" type="number" min="-10000" max="10000" step="0.01" value="0" required></label><label>Stop payoff (points)<input name="guaranteed_reward" type="number" min="0" max="10000" step="0.01" value="25" required></label>
-  </div><div class="setup-notes"><p><strong>Final score = payoff − information costs.</strong></p><p>Stop payoff is the fixed reward for ending without a guess, before costs. It is not a starting balance.</p><details><summary>Task rules</summary><p>Inputs are independent fair bits, sampled with replacement. Outputs have no noise. Repeated trials and ambiguous evidence are possible. Scores may be negative. The function is disclosed. The price per trial stays fixed for the whole task.</p></details><p id="restart-note" hidden>Finish this task before starting another if you need a complete record.</p></div><p id="setup-error" role="alert"></p><button type="submit" class="button primary" id="create-task">Start task <span>→</span></button></form></dialog>
+  </div><div class="setup-notes"><p><strong>Final score = payoff − information costs.</strong></p><p>Stop payoff is the fixed reward for ending without a guess, before costs. It is not a starting balance.</p><details><summary>Task rules</summary><p>Input rows are drawn uniformly without replacement. Each purchase reveals the next row and its output. Scores may be negative. The function is disclosed. The price per trial stays fixed for the whole task.</p></details><p id="restart-note" hidden>Finish this task before starting another if you need a complete record.</p></div><p id="setup-error" role="alert"></p><button type="submit" class="button primary" id="create-task">Start task <span>→</span></button></form></dialog>
 </body></html>

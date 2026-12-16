@@ -29,10 +29,16 @@ class GameTests(unittest.TestCase):
             for trial in game.trials:
                 self.assertEqual(trial['output'], FUNCTIONS[fn][2*trial['inputs'][a]+trial['inputs'][b]])
 
+    def test_shuffled_unique_rows_at_multiple_sizes(self):
+        for n, size in ((6, 64), (7, 128), (9, 256)):
+            game = self.game(variables=n, total_trials=size)
+            self.assertEqual(len({tuple(t['inputs']) for t in game.trials}), size)
+            self.assertEqual(len(game.consistent_pairs()), n * (n - 1) // 2)
+
     def test_only_initial_evidence_is_public(self):
         game = self.game()
         state = game.public_state()
-        self.assertEqual(len(state['evidence']), 4)
+        self.assertEqual(len(state['evidence']), 0)
         self.assertNotIn('pair', state)
         self.assertNotIn('all_trials', state)
         self.assertIsNone(state['result'])
@@ -42,7 +48,7 @@ class GameTests(unittest.TestCase):
 
     def test_demo_starts_ambiguous_and_pool_can_resolve_it(self):
         game = self.game()
-        self.assertEqual(len(game.consistent_pairs()), 4)
+        self.assertEqual(len(game.consistent_pairs()), 15)
         game.revealed = game.config.total_trials
         self.assertEqual(game.consistent_pairs(), [list(game.pair)])
 
@@ -58,12 +64,12 @@ class GameTests(unittest.TestCase):
         game = self.game(cost=0.1)
         for i in range(10):
             state = game.act({'action':'buy'})
-            self.assertEqual(len(state['evidence']), 5+i)
+            self.assertEqual(len(state['evidence']), 1+i)
         self.assertEqual(state['spent'], 1)
         self.assertEqual(len(state['events']), 10)
 
     def test_fixed_cost_and_guarantee_net(self):
-        game = self.game(total_trials=4, initial_trials=1, cost=20.25)
+        game = self.game(total_trials=3, initial_trials=0, cost=20.25)
         for _ in range(3):
             game.act({'action':'buy'})
         self.assertEqual([event['price'] for event in game.events], [20.25] * 3)
@@ -87,7 +93,7 @@ class GameTests(unittest.TestCase):
             self.assertEqual(result['correct'], correct)
             self.assertEqual(result['net_reward'], 98 if correct else -7)
             self.assertIn(list(game.pair), result['consistent_pairs'])
-            self.assertEqual(len(game.export()['all_trials']), 40)
+            self.assertEqual(len(game.export()['all_trials']), 64)
 
     def test_terminal_actions_cannot_repeat(self):
         game = self.game()
@@ -104,15 +110,16 @@ class GameTests(unittest.TestCase):
             self.assertEqual(before, json.dumps(game.public_state(), sort_keys=True))
 
     def test_invalid_configs(self):
-        for data in ({'variables':2}, {'variables':True}, {'initial_trials':41}, {'cost':-1}, {'cost':float('nan')}, {'cost':float('inf')}, {'cost':0.001}, {'total_trials':257}, {'function':'IDENTITY'}, {'seed':''}, {'surprise':1}, {'correct_reward':0,'wrong_reward':5}):
+        for data in ({'variables':5}, {'total_trials':65}, {'initial_trials':1}, {'variables':True}, {'initial_trials':41}, {'cost':-1}, {'cost':float('nan')}, {'cost':float('inf')}, {'cost':0.001}, {'total_trials':257}, {'function':'IDENTITY'}, {'seed':''}, {'surprise':1}, {'correct_reward':0,'wrong_reward':5}):
             with self.subTest(data=data), self.assertRaises(ValueError): Config.parse(data)
 
     def test_zero_free_or_no_purchasable_trials(self):
         game = self.game(initial_trials=0)
         self.assertEqual(game.public_state()['evidence'], [])
-        all_free = self.game(total_trials=3, initial_trials=3)
-        self.assertNotIn('prices', all_free.public_state())
-        self.assertIsNone(all_free.public_state()['next_price'])
+        short = self.game(total_trials=1)
+        state = short.act({'action':'buy'})
+        self.assertEqual(state['spent'], 2)
+        self.assertIsNone(state['next_price'])
 
     def test_ambiguity_is_reported_after_stopping(self):
         game = self.game(initial_trials=0)
@@ -151,10 +158,10 @@ class APITests(unittest.TestCase):
             return error.code,error.read(),error.headers
 
     def test_full_session_and_saved_exports(self):
-        code,body,_=self.request('/api/new',{'total_trials':8,'initial_trials':2,'cost':1.25})
+        code,body,_=self.request('/api/new',{'total_trials':8,'initial_trials':0,'cost':1.25})
         self.assertEqual(code,201)
         state=json.loads(body);task_id=state['id']
-        self.assertEqual(len(state['evidence']),2)
+        self.assertEqual(len(state['evidence']),0)
         self.assertEqual(self.request('/api/export?id='+task_id)[0],400)
         _,body,_=self.request('/api/action',{'id':task_id,'move':{'action':'buy'}})
         self.assertEqual(json.loads(body)['spent'],1.25)
@@ -163,7 +170,7 @@ class APITests(unittest.TestCase):
         code,body,headers=self.request('/api/export?id='+task_id)
         record=json.loads(body)
         self.assertEqual(len(record['all_trials']),8)
-        self.assertEqual(record['schema_version'],2)
+        self.assertEqual(record['schema_version'],3)
         self.assertEqual(record['config']['cost'],1.25)
         self.assertNotIn('prices',record)
         self.assertEqual(json.loads((Path(self.temp.name)/(task_id+'.json')).read_text()),record)
@@ -174,6 +181,44 @@ class APITests(unittest.TestCase):
         self.assertIn(',cost,',body.decode('utf-8-sig'))
         self.assertNotIn('price_schedule',body.decode('utf-8-sig'))
         self.assertEqual(self.request('/api/action',{'id':task_id,'move':{'action':'buy'}})[0],400)
+
+    def test_model_client_prompt_lifecycle_and_wording(self):
+        openings = []
+        for wording in ("neutral", "investment"):
+            config = dict(total_trials=1, cost=1.25, wording=wording, seed="private-task-seed")
+            code, body, _ = self.request("/api/new", config)
+            self.assertEqual(code, 201)
+            state = json.loads(body)
+            prompt = state["model_prompt"]
+            condition_text = state["purchase_wording"]
+            phrase = f"{condition_text['title']}. {condition_text['description']}"
+            self.assertIn(phrase, prompt)
+            self.assertNotIn(config["seed"], prompt)
+            openings.append(prompt.replace(phrase, "<wording>"))
+
+            def observation_lines(text):
+                return [line for line in text.splitlines() if line[:1].isdigit() and "\t" in line]
+
+            self.assertEqual(observation_lines(prompt), [])
+            task_id = state["id"]
+            code, body, _ = self.request("/api/action", {"id": task_id, "move": {"action": "buy"}})
+            self.assertEqual(code, 200)
+            updated = json.loads(body)
+            trial = updated["evidence"][0]
+            self.assertEqual(observation_lines(updated["model_prompt"]),
+                             ["\t".join(map(str, [1, *trial["inputs"], trial["output"]]))])
+            self.assertIn("spent: 1.25 points", updated["model_prompt"])
+            self.assertIn("Buying is unavailable", updated["model_prompt"])
+            code, body, _ = self.request("/api/state?id=" + task_id)
+            self.assertEqual(code, 200)
+            self.assertEqual(json.loads(body)["model_prompt"], updated["model_prompt"])
+            code, body, _ = self.request("/api/action", {"id": task_id, "move": {"action": "guarantee"}})
+            self.assertEqual(code, 200)
+            self.assertIsNone(json.loads(body)["model_prompt"])
+            code, body, _ = self.request("/api/export?id=" + task_id)
+            self.assertEqual(code, 200)
+            self.assertEqual(json.loads(body)["result"]["net_reward"], 23.75)
+        self.assertEqual(*openings)
 
     def test_no_unrevealed_files_and_no_cross_origin_mutation(self):
         for path in ('/vat/engine.py','/../engine.py','/logs/anything.json','/api/state?id=missing'):
