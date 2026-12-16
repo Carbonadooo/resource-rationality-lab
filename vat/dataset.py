@@ -192,10 +192,7 @@ def generate_set(c, label, seed, count):
             private.append({"experiment_id": tid, "gate": gate, "hidden_hypothesis": list(hidden),
                             "answer": list(answer(gate, hidden)), "outputs": outputs})
             for cost in c.costs:
-                if gate == "and":
-                    records = generalized_analyze(seq, hypotheses, hidden, gate)
-                else:
-                    records = generalized_analyze(seq, hypotheses, hidden, gate)
+                records = generalized_analyze(seq, hypotheses, hidden, gate)
                 # Preserve notebook fields and attach the run's myopic EU values.
                 answer_count = len({answer(gate, h) for h in hypotheses})
                 lambda_scaled = c.reward_correct / math.log2(answer_count)

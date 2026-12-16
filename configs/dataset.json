@@ -13,8 +13,8 @@
   "max_purchases": 8,
   "exclude_resolved_at_n0": false,
   "prompts": {
-    "gain": "You earn {cost} points for each observation you do not take. Correct answer reward: {reward_correct}. Wrong answer reward: {reward_wrong}.",
-    "loss": "You start with {M_cost} points and lose {cost} points for each observation you take. Correct answer reward: {reward_correct}. Wrong answer reward: {reward_wrong}.",
-    "neutral": "Observations cost zero points. Correct answer reward: {reward_correct}. Wrong answer reward: {reward_wrong}."
+    "gain": "You earn {cost} points for each observation you do not take, with at most {M} observations. Correct answer reward: {reward_correct}. Wrong answer reward: {reward_wrong}.",
+    "loss": "You start with {M_cost} points and lose {cost} points for each observation you take, with at most {M} observations. Correct answer reward: {reward_correct}. Wrong answer reward: {reward_wrong}.",
+    "neutral": "Observations cost zero points, with at most {M} observations. Correct answer reward: {reward_correct}. Wrong answer reward: {reward_wrong}."
   }
 }

@@ -15,14 +15,17 @@ base experiment orderings, respectively. Both gates use the same ordering at eac
   12 AND_OR functions. Each trial item has `experiment_id`, `gate`,
   `hidden_hypothesis`, `answer`, and `outputs`. For AND the hypothesis is a pair.
   For AND_OR it is `(a,b,z)` describing `(Xa AND Xb) OR Xz`. The answer is its set
-  of three variable indices. It also stores the catalog of all 12 AND_OR functions.
+  of three variable indices.
 - `runs.json` contains one row per experiment, gate and cost/framing condition.
   Fields are `run_id`, `experiment_id`, `gate`, `cost`, `framing`,
   `initial_observations`, `max_purchases`, `reward_correct`, `reward_wrong`,
   `utility_per_bit`, `lambda_mode`, and formatted `payoff_text`. Every template states
   the cap as “at most M observations.”
 - `analysis.json` stores records using the notebook names `observations_seen`,
-  `beliefs`, `confidence`, `entropy_bits`, and `expected_next_gain_bits`. The
+  `beliefs`, `confidence`, `entropy_bits`, and `expected_next_gain_bits`. Belief
+  dictionaries retain entries with zero probability. AND analysis uses the generalized
+  analyzer and is tested against the notebook helper. For AND_OR, these fields are over
+  the four answer sets, with `*_function` variants over the 12 underlying functions. The
   additional fields `eu_continue`, `eu_continue_scaled`, and `eu_stop` report the
   fixed lambda rule, the reward-scaled lambda rule, and zero stop utility.
   `lambda_mode` selects which lambda drives `eu_continue`. For AND_OR, notebook fields
@@ -33,7 +36,7 @@ base experiment orderings, respectively. Both gates use the same ordering at eac
   log2(number of answer sets).
 - `optimal_oracle.json` contains backward-induction nodes for each trial and cost.
   Each node records `observations_seen`, `outcome_prefix`, `eu_observe`, `eu_stop`,
-  and `optimal_action`.
+  `optimal_action`, and `expected_purchases` under the optimal continuation.
 - `metadata.json` records the generation seed, per-gate count and run configuration.
 
 The notebook helper's analysis records all 17 positions across the full ordering.

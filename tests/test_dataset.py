@@ -3,6 +3,7 @@ from itertools import product
 import unittest
 import json
 import re
+from pathlib import Path
 from operator import and_
 
 from notebooks import vat_sequencing
@@ -120,6 +121,16 @@ class DatasetTests(unittest.TestCase):
         fixed = generate_set(self.config(), "lambda", 31, 2)
         fixed_row = next(x for x in fixed["analysis"]["records"] if x["gate"] == "and_or" and x["cost"] == 2)["records"][0]
         self.assertEqual(fixed_row["eu_continue"], fixed_row["expected_next_gain_bits"] - 2)
+
+    def test_checked_in_config_prompts_and_run_caps(self):
+        path = Path(__file__).resolve().parents[1] / "configs" / "dataset.json"
+        config = Config(**json.loads(path.read_text(encoding="utf-8"))).validate()
+        self.assertEqual(config.prompts, Config().prompts)
+        for label, seed, count in (("pilot", config.pilot_seed, config.pilot_experiments),
+                                   ("full", config.full_seed, config.full_experiments)):
+            data = generate_set(config, label, seed, count)
+            for run in data["runs"]["runs"]:
+                self.assertIn(f"with at most {config.max_purchases} observations", run["payoff_text"])
 
 
 if __name__ == "__main__":

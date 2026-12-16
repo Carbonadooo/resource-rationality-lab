@@ -85,17 +85,19 @@ The command writes separate `generated/pilot/` and `generated/full/` datasets. D
 at cost 0, gain and loss framing at costs 2 and 10. This gives 1000 full runs and 100 pilot
 runs. All run parameters stay outside the base experiment sequence.
 
-The notebook helper file is copied unchanged from `origin/dev_ethan`. AND analysis calls
-its `analyze_experiment`, `expected_next_information_gain`, and `continuation_utility`
-functions. Output records retain `observations_seen`, `beliefs`, `confidence`,
-`entropy_bits`, and `expected_next_gain_bits`. Added `eu_continue` and `eu_stop` fields
-apply lambda × EIG − cost and zero. For AND_OR, an equivalent generalized hypothesis
-calculation records the same fields over the 12 underlying functions. The answer is the
-unordered set of three relevant variables.
+The notebook helper file is copied unchanged from `origin/dev_ethan`. Both gates use
+`generalized_analyze`. For AND, tests verify its records match the notebook helper.
+Records retain `observations_seen`, `beliefs`, `confidence`, `entropy_bits`, and
+`expected_next_gain_bits`. Belief dictionaries retain zero-probability hypotheses.
+For AND_OR, these fields describe beliefs over the four possible answer sets, while the
+`*_function` fields describe beliefs and information gain over the 12 underlying functions.
+`eu_continue` uses the configured lambda mode, `eu_continue_scaled` always uses
+reward_correct / log2(answer-set count), and `eu_stop` is zero.
 
 The separate multi-step oracle starts after configured initial observations and considers
 at most the configured purchase cap. Its tree reports EU(observe), EU(stop), and optimal
-action for every reachable observation prefix. `resolved_at_n0` flags experiments where
+action for every reachable observation prefix. Each node also records `expected_purchases`
+under its optimal continuation. `resolved_at_n0` flags experiments where
 the relevant-variable answer is already determined. They remain by default. Set
 `exclude_resolved_at_n0` to filter them from both gates when either gate is resolved.
 
