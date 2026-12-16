@@ -2,6 +2,10 @@
 
 This **Human and Machine Learning** course project studies how the price of evidence affects a large language model’s decision to buy another observation, guess which two variables determine the output, or stop for a fixed payoff. We also test whether changes in prompt wording or task-irrelevant context affect that choice when the evidence, price, and payoffs stay the same.
 
+## Local Qwen3-4B
+
+See [setup and commands](docs/qwen.md) to run Qwen on the web game or test the four-variable sequencing adapter. The sequencing examples use synthetic inputs. They score the relevant set for 20 or 0 points, deduct each purchase, and use a uniform prior over pairs or triples. The model chooses the highest-scoring legal letter, optionally after bounded thinking.
+
 ## Run locally
 
 Install Python 3.10 or newer and Git, then run these commands in a terminal.
@@ -65,4 +69,4 @@ Use `--opening` in place of the filename to evaluate the default game before the
 
 ## TODO
 
-- [ ] Automate LLM API calls so a model can play a full game from the initial observations to its final decision.
+- [x] Automate a full web game with local Qwen3-4B.

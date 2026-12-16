@@ -4,3 +4,7 @@ logs/
 .venv/
 .DS_Store
 *.tar.gz
+/models/
+/model_logs/
+/.runtime/
+/.uv-cache/
