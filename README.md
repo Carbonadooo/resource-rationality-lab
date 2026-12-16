@@ -4,7 +4,7 @@ This **Human and Machine Learning** course project studies how the price of evid
 
 ## Local Qwen3-4B
 
-See [setup and commands](docs/qwen.md) to run Qwen on the web game or test the four-variable sequencing adapter. The sequencing examples use synthetic inputs. They score the relevant set for 20 or 0 points, deduct each purchase, and use a uniform prior over pairs or triples. The model chooses the highest-scoring legal letter, optionally after bounded thinking.
+See [setup and commands](docs/qwen.md) to run Qwen on the web game or test the four-variable sequencing adapter. For the matched dataset the runner scores the relevant set for 20 or 0 points, adds the value of unused purchases, and uses a uniform prior over pairs or triples. The model chooses the highest-scoring legal letter, optionally after bounded thinking.
 
 ## Run locally
 
@@ -70,3 +70,51 @@ Use `--opening` in place of the filename to evaluate the default game before the
 ## TODO
 
 - [x] Automate a full web game with local Qwen3-4B.
+
+## Notebook format and matched VAT dataset
+
+The notebook sequencing helper on `dev_ethan` defines full experiment orderings and the
+myopic analysis fields. Run the lead's matched gate and framing conditions over these same
+orderings with:
+
+```sh
+python -m vat.dataset --config configs/dataset.json --output generated
+python -m unittest discover -s tests -v
+node --check vat/web/app.js
+```
+
+The command writes separate `generated/pilot/` and `generated/full/` datasets. Defaults are
+10 and 100 distinct input orderings per set. For each ordering, both gates share the same
+16-vector permutation. Three costs yield five conditions per gate and experiment: neutral
+at cost 0, gain and loss framing at costs 2 and 10. This gives 1000 full runs and 100 pilot
+runs. All run parameters stay outside the base experiment sequence.
+
+The notebook helper file is copied unchanged from `origin/dev_ethan`. Both gates use
+`generalized_analyze`. For AND, tests verify its records match the notebook helper.
+Records retain `observations_seen`, `beliefs`, `confidence`, `entropy_bits`, and
+`expected_next_gain_bits`. Belief dictionaries retain zero-probability hypotheses.
+For AND_OR, these fields describe beliefs over the four possible answer sets, while the
+`*_function` fields describe beliefs and information gain over the 12 underlying functions.
+`eu_continue` uses the configured lambda mode, `eu_continue_scaled` always uses
+reward_correct / log2(answer-set count), and `eu_stop` is zero.
+
+The separate multi-step oracle starts after configured initial observations and considers
+at most the configured purchase cap. Its tree reports EU(observe), EU(stop), and optimal
+action for every reachable observation prefix. Each node also records `expected_purchases`
+under its optimal continuation. `resolved_at_n0` flags experiments where
+the relevant-variable answer is already determined. They remain by default. Set
+`exclude_resolved_at_n0` to filter them from both gates when either gate is resolved.
+
+For each set, `manifest.json` has public experiment inputs and initially revealed
+observations. `answer_key.json` privately stores hidden functions and full outputs.
+`runs.json` contains per-run cost, framing, reward settings, lambda, initial count, cap,
+and formatted payoff text. `analysis.json` preserves the notebook's per-observation records
+and adds fixed and reward-scaled lambda EU fields. `optimal_oracle.json` stores private multi-step trees.
+`metadata.json` stores seed and configuration. See [generated data field guide](docs/generated-data.md)
+for every field and a harness loader example.
+
+The default reward is 20 correct and 0 wrong. Gain and loss prompts have identical
+payoffs for each number of observations taken. At cost c and cap M both yield
+answer reward + M*c − c*n. Only the initial outputs appear in the public manifest.
+The engine and server remain unchanged. Run with `--summary` to print optimal purchase means
+and resolved trial counts.

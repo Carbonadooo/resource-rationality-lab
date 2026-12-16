@@ -21,6 +21,36 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+def matched_experiments(manifest, trials):
+    """Join private feedback locally. Only visible rows are passed to decision()."""
+
+    def index(items):
+        by_key = {(t["experiment_id"], t["gate"]): t for t in items}
+        if len(items) != len(by_key):
+            raise ValueError("Duplicate experiment and gate")
+        return by_key
+
+    answers = index(read_json(manifest.with_name("answer_key.json"))["trials"])
+    experiments = index(trials)
+    if experiments.keys() != answers.keys():
+        raise ValueError("Manifest and answer key cover different tasks")
+    joined = {}
+    for key, trial in experiments.items():
+        answer = answers[key]
+        rows = list(zip(map(tuple, trial["experiment"]), answer["outputs"], strict=True))
+        observations = [{"inputs": list(x), "output": y} for x, y in rows]
+        initial = trial["initial_observations"]
+        if initial != observations[:len(initial)]:
+            raise ValueError(f"Invalid free observations for {key}")
+        if len(rows) != 16 or len(dict(rows)) != 16 or any(len(x) != 4 or
+                any(v not in (0, 1) for v in x) for x, _ in rows):
+            raise ValueError(f"Invalid input permutation for {key}")
+        if relevant_inputs(rows) != sorted(answer["answer"]):
+            raise ValueError(f"Answer key disagrees with outputs for {key}")
+        joined[key] = {"gate": key[1], "observations": observations, "free": len(initial)}
+    return joined
+
+
 def load_tasks(manifest, runs_file):
     metadata = read_json(manifest)
     runs = read_json(runs_file)
@@ -28,7 +58,11 @@ def load_tasks(manifest, runs_file):
         runs = runs["runs"]
     if metadata.get("correct_reward", 20) != 20 or metadata.get("wrong_reward", 0) != 0:
         raise ValueError("This protocol requires payoffs of 20 and 0")
-    experiments = metadata["experiments"]
+    matched = "trials" in metadata
+    if matched:
+        experiments = matched_experiments(manifest, metadata["trials"])
+    else:
+        experiments = metadata["experiments"]
     if isinstance(experiments, list):
         by_id = {item["experiment_id"]: item for item in experiments}
         if len(by_id) != len(experiments):
@@ -40,8 +74,13 @@ def load_tasks(manifest, runs_file):
         if not re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", name) or name.lower() in seen:
             raise ValueError(f"Invalid or duplicate run ID: {name}")
         seen.add(name.lower())
-        experiment = experiments[run["experiment_id"]]
-        gate = experiment["gate"]
+        if matched:
+            experiment = experiments[(run["experiment_id"], run["gate"])]
+            if run["reward_correct"] != 20 or run["reward_wrong"] != 0:
+                raise ValueError("The matched protocol requires payoffs of 20 and 0")
+        else:
+            experiment = experiments[run["experiment_id"]]
+        gate = experiment["gate"].upper()
         if gate not in GATES:
             raise ValueError(f"Unknown gate {gate}")
         rows = [(tuple(r["inputs"]), r["output"]) for r in experiment["observations"]]
@@ -59,14 +98,19 @@ def load_tasks(manifest, runs_file):
         cap = run.get("max_purchases", metadata.get("max_purchases", 8))
         if type(free) != int or type(cap) != int or free < 0 or cap < 0 or free + cap > 16:
             raise ValueError("Invalid reveal limits")
+        if matched and free != experiment["free"]:
+            raise ValueError("Initial count differs from the manifest")
         cost = run["cost"]
         if type(cost) not in (int, float) or not 0 <= cost < float("inf"):
             raise ValueError("Invalid price")
         if not isinstance(run["payoff_text"], str) or not run["payoff_text"].strip():
             raise ValueError("Missing payoff text")
-        yield {"run_id": name, "experiment_id": run["experiment_id"], "gate": gate,
-               "cost": cost, "framing": run["framing"], "payoff_text": run["payoff_text"],
-               "initial_observations": free, "max_purchases": cap}, rows
+        task = {"run_id": name, "experiment_id": run["experiment_id"], "gate": experiment["gate"],
+                "cost": cost, "framing": run["framing"], "payoff_text": run["payoff_text"],
+                "initial_observations": free, "max_purchases": cap}
+        if matched:
+            task["starting_balance"] = cap * cost
+        yield task, rows
 
 
 def valid_gate(gate, rows):
@@ -97,7 +141,8 @@ def relevant_inputs(rows):
 
 
 def decision(task, visible, bought):
-    count, rule = GATES[task["gate"]]
+    gate = task["gate"].upper()
+    count, rule = GATES[gate]
     choices = {}
     if bought < task["max_purchases"]:
         choices["A"] = {"action": "buy"}
@@ -105,7 +150,7 @@ def decision(task, visible, bought):
         choices[letter] = {"action": "guess", "variables": list(variables)}
     lines = [
         "Maximize expected points. The inputs are V0, V1, V2, V3. Identify the relevant inputs.",
-        f"Gate {task['gate']}. {rule}",
+        f"Gate {gate}. {rule}",
         "The 16 input rows are shuffled without replacement. Outputs are deterministic.",
         task["payoff_text"],
         f"Free observations: {task['initial_observations']}. Additional observations taken: {bought}. "
@@ -180,6 +225,10 @@ def choose(model, tokenizer, prompt, choices, budget):
     }, states
 
 
+def score(task, bought, correct):
+    return (20 if correct else 0) + task.get("starting_balance", 0) - bought * task["cost"]
+
+
 def play_task(task, rows, output, infer, settings):
     import numpy as np
 
@@ -219,7 +268,7 @@ def play_task(task, rows, output, infer, settings):
     # Use the complete truth table only after the model has finished.
     correct = record["guess"] == relevant_inputs(rows)
     record["correct"] = correct
-    record["net_reward"] = (20 if correct else 0) - bought * task["cost"]
+    record["net_reward"] = score(task, bought, correct)
     tmp = target.with_suffix(f".{attempt}.json.tmp")
     tmp.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
     tmp.replace(target)

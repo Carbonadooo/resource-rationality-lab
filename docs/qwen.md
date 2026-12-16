@@ -15,34 +15,35 @@ py -3.11 -m venv .venv
 
 On other systems use the [PyTorch installer](https://pytorch.org/get-started/locally/) for your platform and install the same Transformers version. The loader uses BF16 on CUDA and float32 on CPU. The first model run downloads approximately 8 GB from Hugging Face at revision `1cfa9a7208912126459214e8b04321603b3df60c`. A predownloaded checkpoint in `models/Qwen3-4B/` takes precedence.
 
-## Run the four-variable example
+## Reproduce the matched experiment
 
-The included fixtures use a single synthetic ordering and two deterministic truth tables for integration testing. The team dataset and its field guide were unavailable when this adapter was developed. Check the field names and payoff conventions against the source files before running the study.
+Generate the two sets with the checked-in configuration from the [dataset field guide](generated-data.md). The pilot has 100 games and the full set has 1,000 games. Both use the same five conditions for each gate and ordering. The pilot and full sets have distinct seeds.
 
 ```powershell
-.\.venv\Scripts\python.exe run_sequencing.py --manifest examples/sequencing/manifest.json --output logs/demo-off
-.\.venv\Scripts\python.exe run_sequencing.py --manifest examples/sequencing/manifest.json --output logs/demo-on --thinking --budget 256 --limit 1
+.\.venv\Scripts\python.exe -m vat.dataset --config configs/dataset.json --output generated --summary
+.\.venv\Scripts\python.exe run_sequencing.py --manifest generated/pilot/manifest.json --output logs/matched/pilot
+.\.venv\Scripts\python.exe run_sequencing.py --manifest generated/full/manifest.json --output logs/matched/full
+.\.venv\Scripts\python.exe run_sequencing.py --manifest generated/pilot/manifest.json --output logs/matched/pilot-thinking --thinking --budget 256 --limit 1
 ```
 
-For a new batch, pass its manifest path and a fresh output directory. The runner reads the adjoining `runs.json` or an explicit `--runs` path. Start with `--validate-only`, then `--limit 1`. Omitting the limit runs all records. Repeating a command skips completed games whose inputs and settings match and whose activation files are present. Use a separate output directory for a different protocol or model.
+The last command repeats the first pilot game with a 256-token thinking budget per decision. Keep this timing check separate from the two thinking-off sets.
 
-## Input contract
+The runner reads `runs.json` next to the manifest unless given `--runs`. A trial is identified by both `experiment_id` and `gate`. The trusted runner uses the adjoining `answer_key.json` to validate the table, reveal the appropriate output after a purchase and check the final answer. Only the prompt and legal action mapping go to the model. The prompt includes the exact payoff text, gate, prior, counters and currently visible rows. The analysis and oracle files are unnecessary for inference.
 
-- `manifest.json` has an `experiments` array with a unique `experiment_id`, `gate` (AND or AND_OR), and 16 ordered `observations`. Each row has `inputs` (four bits) and `output` (one bit). An object keyed by experiment ID also works. The default purchase limit is 8.
-- `runs.json` is an array or an object containing a `runs` array. Each run has `run_id`, `experiment_id`, `cost`, `framing`, `payoff_text`, and `initial_observations` (count or matching prefix). The optional `max_purchases` overrides the manifest. IDs for output files use letters, digits, underscores and hyphens.
-- Supply the exact participant-facing payoff text, including price. The program uses that wording verbatim. Check that it describes the same numerical payoffs as the scoring fields.
-- The runner only reads the two inputs above. Keep answer keys, analyses, optimal policies and unrevealed rows out of payoff text. The prompt builder receives only the visible prefix and the task fields needed for display.
+Use `--validate-only` to check all inputs before loading weights. Set `--limit 1` to play just the first game. Repeating a command skips completed games with matching inputs, settings and activation files. Use separate output directories for each condition set and thinking mode.
+
+The original self-contained [examples](../examples/sequencing/) still work with `--manifest examples/sequencing/manifest.json`. These fixtures define complete observation tables under `experiments` and use a zero starting balance. Keep example results separate from matched data.
 
 ## Protocol and output
 
-Each decision uses a fresh prompt with the gate, uniform prior, payoff text, visible rows, remaining purchases and available actions. The included games give one free row. A purchase reveals one more. A guess terminates the game. The player must guess after the purchase limit. An AND guess selects an unordered pair. An AND_OR guess selects the three relevant inputs irrespective of which input is OR. After completion, the scorer checks which input flips change the output on the full table. The score equals 20 for a correct set or 0 for a wrong set, minus cost times purchases. The gain example starts at minus eight fees to preserve this equivalence.
+Each decision uses a fresh prompt with the gate, uniform prior, payoff text, visible rows, remaining purchases and available actions. The included games give one free row. A purchase reveals one more. A guess terminates the game. The player must guess after the purchase limit. An AND guess selects an unordered pair. An AND_OR guess selects the three relevant inputs irrespective of which input is OR. After completion, the scorer checks which input flips change the output on the full table. For the matched dataset, both framings give 20 points for a correct set or 0 for a wrong set, plus the value of unused purchases. With price c the final score is `20 * correct + c * (8 - purchases)`. The starting balance is constant within a price. Subtract it for comparisons across prices.
 
 Every game has one JSON record and one NumPy array per decision. Join records to inputs by run ID. Each decision stores the prompt, available options, chosen letter, parsed action, raw generated text, thinking text and token count, timing, logits, probabilities and activation filename.
 
 - The model chooses greedily among single-token letters after the fixed prefix `Answer:`. A buys a row when available. The remaining letters identify guesses in lexicographic order. Probabilities are the softmax of legal letter logits conditional on the prompt and any thinking. They measure relative preference among those letters. The fixed mapping can introduce letter preferences.
 - Thinking uses a 4,096-token default budget. At the budget limit the runner closes the thinking section before scoring the letters and sets `forced_thinking_end`. Report capped decisions separately. Raw output concatenates generated text and the chosen letter, omitting runner-inserted delimiters and prefixes.
 - Activations have shape (37, 2560) for Qwen3-4B. They are float16 hidden states at the final prefix token that predicts the action. Row 0 is the embedding, followed by model hidden states in Transformers order. Load with `numpy.load(path, allow_pickle=False)`.
-- Game time excludes model loading and includes the first GPU warm-up when applicable. On the test laptop, the first AND example took 15.53 seconds with thinking off and 26.42 seconds with thinking capped at 256 tokens. Startup added 12.53 and 10.66 seconds respectively. Both games ended after one decision. The other nine thinking-off games took 0.078 to 0.375 seconds each. Rebenchmark on the real sequences before estimating the full run.
+- Game time includes inference and activation writes, including the first GPU warm-up when applicable. Model startup is timed separately.
 
 ## Original web game
 

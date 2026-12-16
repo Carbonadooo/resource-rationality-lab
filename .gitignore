@@ -8,3 +8,4 @@ logs/
 /model_logs/
 /.runtime/
 /.uv-cache/
+generated/

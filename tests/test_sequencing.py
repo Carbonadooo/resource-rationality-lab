@@ -3,7 +3,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from run_sequencing import decision, load_tasks, relevant_inputs, valid_gate
+from run_sequencing import decision, load_tasks, relevant_inputs, score, valid_gate
+from vat.dataset import Config, generate_set
 
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "sequencing"
@@ -59,3 +60,30 @@ class SequencingTests(unittest.TestCase):
             path.write_text(json.dumps([runs[0], runs[0]]))
             with self.assertRaisesRegex(ValueError, "duplicate"):
                 list(load_tasks(EXAMPLE / "manifest.json", path))
+
+    def test_matched_dataset_joins_by_gate_and_preserves_payoffs(self):
+        bundle = generate_set(Config(), "pilot", 8675309, 1)
+        bundle["answer_key"]["trials"].reverse()
+        with TemporaryDirectory() as folder:
+            path = Path(folder)
+            for name in ("manifest", "answer_key", "runs"):
+                (path / f"{name}.json").write_text(json.dumps(bundle[name]))
+            tasks = list(load_tasks(path / "manifest.json", path / "runs.json"))
+            self.assertEqual(len(tasks), 10)
+            for (task, rows), run in zip(tasks, bundle["runs"]["runs"]):
+                self.assertEqual(task["gate"], run["gate"])
+                self.assertEqual(task["run_id"], run["run_id"])
+                self.assertEqual(len(relevant_inputs(rows)), 2 if run["gate"] == "and" else 3)
+                prompt, _ = decision(task, rows[:1], 0)
+                self.assertIn(run["payoff_text"], prompt)
+                self.assertEqual(prompt.count(" -> "), 2)
+                self.assertNotIn("resolved_at_n0", prompt)
+                self.assertNotIn("hidden_hypothesis", prompt)
+                self.assertNotIn("answer_key", json.dumps(task))
+                for bought in range(9):
+                    self.assertEqual(score(task, bought, True), 20 + (8 - bought) * run["cost"])
+                    self.assertEqual(score(task, bought, False), (8 - bought) * run["cost"])
+            bundle["manifest"]["trials"][0]["initial_observations"][0]["output"] ^= 1
+            (path / "manifest.json").write_text(json.dumps(bundle["manifest"]))
+            with self.assertRaisesRegex(ValueError, "Invalid free observations"):
+                list(load_tasks(path / "manifest.json", path / "runs.json"))
