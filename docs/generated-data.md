@@ -3,6 +3,9 @@
 Run `python -m vat.dataset --config configs/dataset.json --output generated`.
 The command creates `generated/pilot/` and `generated/full/`, each with 10 or 100
 base experiment orderings, respectively. Both gates use the same ordering at each index.
+The main bank uses a counterbalanced schedule, one free observation and up to
+14 purchases. The offline Early stop baseline uses only revealed evidence.
+No private evidence is added to the prompts or the run manifest.
 
 ## Files in each set directory
 
@@ -15,12 +18,15 @@ base experiment orderings, respectively. Both gates use the same ordering at eac
   12 AND_OR functions. Each trial item has `experiment_id`, `gate`,
   `hidden_hypothesis`, `answer`, and `outputs`. For AND the hypothesis is a pair.
   For AND_OR it is `(a,b,z)` describing `(Xa AND Xb) OR Xz`. The answer is its set
-  of three variable indices.
+  of three variable indices. Private `first_solvable_purchases` counts the earliest
+  number of purchases making the answer unique, even beyond a shortened budget.
+  `initial_evidence` is `resolved` for a unique answer, `uninformative` if no circuit
+  was eliminated, or `partial` otherwise. Neither diagnostic is an agent input.
 - `runs.json` contains one row per experiment, gate and cost/framing condition.
   Fields are `run_id`, `experiment_id`, `gate`, `cost`, `framing`,
   `initial_observations`, `max_purchases`, `reward_correct`, `reward_wrong`,
   `utility_per_bit`, `lambda_mode`, and formatted `payoff_text`. Every template states
-  the cap as “at most M observations.”
+  the number of optional observations available after the initial evidence.
 - `analysis.json` stores records using the notebook names `observations_seen`,
   `beliefs`, `confidence`, `entropy_bits`, and `expected_next_gain_bits`. Belief
   dictionaries retain entries with zero probability. AND analysis uses the generalized
@@ -35,6 +41,7 @@ base experiment orderings, respectively. Both gates use the same ordering at eac
   `eu_continue_scaled_function`. Scaled lambda is reward_correct divided by
   log2(number of answer sets).
 - `optimal_oracle.json` contains backward-induction nodes for each trial and cost.
+  This oracle knows future inputs. The baseline notebook uses a separate hidden-order planner.
   Each node records `observations_seen`, `outcome_prefix`, `eu_observe`, `eu_stop`,
   `optimal_action`, and `expected_purchases` under the optimal continuation.
 - `metadata.json` records the generation seed, per-gate count and run configuration.
@@ -60,9 +67,10 @@ private = json.loads((root / "answer_key.json").read_text())  # trusted runner o
 keys = {(x["experiment_id"], x["gate"]): x for x in private["trials"]}
 
 trial = next(x for x in manifest["trials"] if x["gate"] == "and")
-condition = next(x for x in runs["runs"] if x["experiment_id"] == trial["experiment_id"])
+condition = next(x for x in runs["runs"] if x["experiment_id"] == trial["experiment_id"] and x["gate"] == trial["gate"])
 visible_initial = trial["initial_observations"]
-inputs_to_reveal = trial["experiment"][len(visible_initial):]
+start = len(visible_initial)
+inputs_to_reveal = trial["experiment"][start:start + condition["max_purchases"]]
 answer_key = keys[(trial["experiment_id"], trial["gate"])]
 # Reveal only answer_key["outputs"][i] after the harness chooses to buy input i.
 ```
@@ -71,5 +79,6 @@ The manifest and runs are public. Treat `answer_key.json`, `analysis.json`, and
 `optimal_oracle.json` as private because full-sequence beliefs or oracle branches can
 reveal the answer. Never pass private keys, future outputs, analysis, or oracle trees into the model prompt.
 The prompt should receive only the selected run's framing and observations already revealed.
+Never include unrevealed inputs or the full offline manifest in an active task.
 
 Run with `--summary` to print mean optimal purchases by gate and cost and resolved trial counts.

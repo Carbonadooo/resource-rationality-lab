@@ -25,15 +25,18 @@ class Config:
     reward_correct: float = 20
     reward_wrong: float = 0
     initial_observations: int = 1
-    max_purchases: int = 8
+    max_purchases: int = 14
+    counterbalance_answers: bool = True
     exclude_resolved_at_n0: bool = False
     prompts: dict = field(default_factory=lambda: {
-        "gain": "You earn {cost} points for each observation you do not take, with at most {M} observations. Correct answer reward: {reward_correct}. Wrong answer reward: {reward_wrong}.",
-        "loss": "You start with {M_cost} points and lose {cost} points for each observation you take, with at most {M} observations. Correct answer reward: {reward_correct}. Wrong answer reward: {reward_wrong}.",
-        "neutral": "Observations cost zero points, with at most {M} observations. Correct answer reward: {reward_correct}. Wrong answer reward: {reward_wrong}.",
+        "gain": "You earn {cost} points for each observation you do not take, with at most {M} observations available after the initial evidence. Correct answer reward: {reward_correct}. Wrong answer reward: {reward_wrong}.",
+        "loss": "You start with {M_cost} points and lose {cost} points for each observation you take, with at most {M} observations available after the initial evidence. Correct answer reward: {reward_correct}. Wrong answer reward: {reward_wrong}.",
+        "neutral": "Observations cost zero points, with at most {M} observations available after the initial evidence. Correct answer reward: {reward_correct}. Wrong answer reward: {reward_wrong}.",
     })
 
     def validate(self):
+        if type(self.counterbalance_answers) is not bool:
+            raise ValueError("counterbalance_answers must be boolean")
         if self.variables != 4:
             raise ValueError("The current two-gate design uses exactly four variables")
         for name in ("full_experiments", "pilot_experiments", "initial_observations", "max_purchases"):
@@ -164,7 +167,43 @@ def build_optimal_tree(gate, hypotheses, experiment, observations, cap, reward, 
     return rows
 
 
+def circuit_schedule(gate, seed, count, counterbalance=True):
+    """Assign circuits independently of input permutations and economic conditions.
+
+    Use complete cycles plus a random relabeling of a balanced remainder.
+    Shuffle the entire schedule so trial position reveals no block structure.
+    Disabling balance draws circuits independently with a seed per item.
+    """
+    choices = hs(gate)
+    if not counterbalance:
+        return [random.Random(int.from_bytes(sha256(
+            f"{seed}:{gate}:{i}:answer".encode()).digest(), "big")).choice(choices)
+                for i in range(count)]
+
+    rng = random.Random(f"{seed}:{gate}:counterbalance-v1")
+    labels = rng.sample(range(4), 4)
+    if gate == "and":
+        # Consecutive disjoint pairs keep switch frequencies within one.
+        cycle = [tuple(sorted((labels[i], labels[j]))) for i, j in
+                 [(0, 1), (2, 3), (0, 2), (1, 3), (0, 3), (1, 2)]]
+    else:
+        # Each group of four uses each switch once as distractor and once as OR.
+        cycle = []
+        for shift in (1, 2, 3):
+            for i, omitted in enumerate(labels):
+                z = labels[(i + shift) % 4]
+                a, b = sorted(set(labels) - {omitted, z})
+                cycle.append((a, b, z))
+    rounds, extra = divmod(count, len(choices))
+    schedule = choices * rounds + cycle[:extra]
+    rng.shuffle(schedule)
+    return schedule
+
+
 def generate_set(c, label, seed, count):
+    """Generate paired input orders, private difficulty diagnostics and priced runs."""
+    schedules = {g: circuit_schedule(g, seed, count, c.counterbalance_answers)
+                 for g in ("and", "and_or")}
     experiments = notebook.generate_vat(c.variables, count, seed)
     public, private, runs, analyses, oracles = [], [], [], [], []
     resolved_indices = 0
@@ -173,7 +212,7 @@ def generate_set(c, label, seed, count):
         prepared = {}
         for gate_name in ("and", "and_or"):
             gate_hypotheses = hs(gate_name)
-            hidden_h = random.Random(int.from_bytes(sha256(f"{seed}:{gate_name}:{ix}:answer".encode()).digest(), "big")).choice(gate_hypotheses)
+            hidden_h = schedules[gate_name][ix]
             ys = [circuit(gate_name, hidden_h, x) for x in seq]
             init = list(zip(seq[:c.initial_observations], ys[:c.initial_observations]))
             possible = [h for h in gate_hypotheses if all(circuit(gate_name, h, x) == y for x, y in init)]
@@ -189,10 +228,20 @@ def generate_set(c, label, seed, count):
                            "experiment": [list(x) for x in seq],
                            "initial_observations": [{"inputs": list(x), "output": y} for x, y in initial],
                            "resolved_at_n0": resolved})
+            # Diagnose the whole sequence once, even for short-budget comparisons.
+            base = generalized_analyze(seq, hypotheses, hidden, gate)
+            first = next(r["observations_seen"] for r in base
+                         if sum(p > 0 for p in r["beliefs"].values()) == 1)
+            initial_count = sum(all(circuit(gate, h, x) == y for x, y in initial)
+                                for h in hypotheses)
+            evidence = ("resolved" if resolved else "uninformative"
+                        if initial_count == len(hypotheses) else "partial")
             private.append({"experiment_id": tid, "gate": gate, "hidden_hypothesis": list(hidden),
-                            "answer": list(answer(gate, hidden)), "outputs": outputs})
+                            "answer": list(answer(gate, hidden)), "outputs": outputs,
+                            "first_solvable_purchases": max(0, first - c.initial_observations),
+                            "initial_evidence": evidence})
             for cost in c.costs:
-                records = generalized_analyze(seq, hypotheses, hidden, gate)
+                records = [row.copy() for row in base]
                 # Preserve notebook fields and attach the run's myopic EU values.
                 answer_count = len({answer(gate, h) for h in hypotheses})
                 lambda_scaled = c.reward_correct / math.log2(answer_count)
@@ -211,7 +260,10 @@ def generate_set(c, label, seed, count):
                 analyses.append({"experiment_id": tid, "gate": gate, "cost": cost, "records": records})
             for cost in c.costs:
                 for framing in (["neutral"] if cost == 0 else ["gain", "loss"]):
-                    run_id = sha256(f"{seed}:{tid}:{gate}:{cost}:{framing}".encode()).hexdigest()
+                    identity = f"{seed}:{tid}:{gate}:{cost}:{framing}"
+                    identity += (f":{c.counterbalance_answers}:{count}:"
+                                 f"{c.initial_observations}:{c.max_purchases}")
+                    run_id = sha256(identity.encode()).hexdigest()
                     runs.append({"run_id": run_id, "experiment_id": tid, "gate": gate,
                                  "cost": cost, "framing": framing,
                                  "initial_observations": c.initial_observations,

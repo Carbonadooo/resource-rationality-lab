@@ -1,3 +1,4 @@
+from collections import Counter
 from dataclasses import replace
 from itertools import product
 import unittest
@@ -7,7 +8,7 @@ from pathlib import Path
 from operator import and_
 
 from notebooks import vat_sequencing
-from vat.dataset import Config, answer, circuit, generate_set, generalized_analyze, hs
+from vat.dataset import Config, answer, circuit, circuit_schedule, generate_set, generalized_analyze, hs
 
 
 class DatasetTests(unittest.TestCase):
@@ -122,6 +123,43 @@ class DatasetTests(unittest.TestCase):
         fixed_row = next(x for x in fixed["analysis"]["records"] if x["gate"] == "and_or" and x["cost"] == 2)["records"][0]
         self.assertEqual(fixed_row["eu_continue"], fixed_row["expected_next_gain_bits"] - 2)
 
+    def test_balanced_schedules_and_incentive_independence(self):
+        """Every circuit, answer and switch role stays balanced before optional filtering."""
+        for gate in ("and", "and_or"):
+            for n in (1, 10, 12, 19, 100):
+                schedule = circuit_schedule(gate, 42, n)
+                self.assertEqual(schedule, circuit_schedule(gate, 42, n))
+                self.assertEqual(len(schedule), n)
+                functions = Counter(schedule)
+                answers = Counter(answer(gate, h) for h in schedule)
+                roles = [functions[h] for h in hs(gate)]
+                self.assertLessEqual(max(roles)-min(roles), 1)
+                counts = [answers[answer(gate, h)] for h in hs(gate)]
+                self.assertLessEqual(max(counts)-min(counts), 1)
+                switches = [sum(i in h for h in schedule) for i in range(4)]
+                self.assertLessEqual(max(switches)-min(switches), 1)
+                if gate == "and_or":
+                    or_counts = [sum(h[2] == i for h in schedule) for i in range(4)]
+                    self.assertLessEqual(max(or_counts)-min(or_counts), 1)
+        cfg = self.config()
+        other = replace(cfg, max_purchases=6, costs=[0, 3], reward_correct=12,
+                        reward_wrong=1, prompts={p:"different" for p in cfg.prompts})
+        new = generate_set(cfg, "full", 42, 4)
+        short = generate_set(other, "full", 42, 4)
+        for field in ("manifest","answer_key"):
+            self.assertEqual(new[field], short[field])
+        self.assertTrue({r["run_id"] for r in new["runs"]["runs"]}.isdisjoint(
+            r["run_id"] for r in short["runs"]["runs"]))
+
+    def test_cap_is_minimal_guarantee(self):
+        """An ambiguous prefix can include only rows on which two rival answers agree."""
+        for gate, expected in [("and", 12), ("and_or", 14)]:
+            longest = max(sum(circuit(gate,a,x) == circuit(gate,b,x)
+                              for x in product((0,1),repeat=4))
+                          for a in hs(gate) for b in hs(gate) if answer(gate,a) != answer(gate,b))
+            self.assertEqual(longest, expected)
+        self.assertEqual(Config().max_purchases + Config().initial_observations, longest + 1)
+
     def test_checked_in_config_prompts_and_run_caps(self):
         path = Path(__file__).resolve().parents[1] / "configs" / "dataset.json"
         config = Config(**json.loads(path.read_text(encoding="utf-8"))).validate()
@@ -129,6 +167,21 @@ class DatasetTests(unittest.TestCase):
         for label, seed, count in (("pilot", config.pilot_seed, config.pilot_experiments),
                                    ("full", config.full_seed, config.full_experiments)):
             data = generate_set(config, label, seed, count)
+            self.assertEqual(config.max_purchases, 14)
+            self.assertTrue(config.counterbalance_answers)
+            for t, key in zip(data["manifest"]["trials"], data["answer_key"]["trials"]):
+                k = key["first_solvable_purchases"]
+                self.assertLessEqual(k, config.max_purchases)
+                self.assertEqual(t["resolved_at_n0"], k == 0)
+                self.assertEqual(key["initial_evidence"] == "resolved", k == 0)
+                self.assertNotIn("first_solvable_purchases", t)
+                self.assertNotIn("initial_evidence", t)
+                gate = t["gate"]
+                for seen in range(config.initial_observations, config.initial_observations+k+1):
+                    options = {answer(gate,h) for h in hs(gate)
+                               if all(circuit(gate,h,x) == y for x,y in
+                                      zip(t["experiment"][:seen],key["outputs"]))}
+                    self.assertEqual(len(options)==1, seen==config.initial_observations+k)
             for run in data["runs"]["runs"]:
                 self.assertIn(f"with at most {config.max_purchases} observations", run["payoff_text"])
 

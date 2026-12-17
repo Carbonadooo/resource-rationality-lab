@@ -108,7 +108,7 @@ class WebOracle:
 
 
 class PermutationOracle:
-    """Evaluate a visible prefix under the game payoffs or Ethan's DQN bank rule.
+    """Evaluate a visible prefix under the game payoffs or the optional bank rule.
 
     Hidden pairs are uniform and independent of the permutation. The solver
     receives neither the realized order nor the hidden pair. Values use points
@@ -261,7 +261,7 @@ def main():
     parser = argparse.ArgumentParser(description="Compute an exact offline VAT baseline.")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("record", nargs="?", type=Path, help="fixed-price web game JSON export")
-    source.add_argument("--ethan", action="store_true", help="evaluate the notebook's opening decision")
+    source.add_argument("--ethan", action="store_true", help="evaluate the four-switch bank opening")
     source.add_argument("--opening", action="store_true", help="evaluate the default six-variable opening")
     args = parser.parse_args()
     try:
