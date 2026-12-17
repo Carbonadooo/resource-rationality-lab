@@ -11,6 +11,8 @@ generated/
 !/data/qwen3-4b/*/*/results.csv
 !/data/qwen3-4b/*/*/settings.json
 /data/qwen3-4b-archive/
+# Human sessions may identify participants. Share them deliberately.
+/data/humans/
 
 # Local GGUF weights, llama.cpp, and unreleased Qwen3.5 runs
 /models/

@@ -1,6 +1,6 @@
 # Qwen3.5-9B on the matched VAT bank
 
-This branch extends Ethan's `dev_ethan` at `6e29745`. It uses Carlos's generator with Ethan's counterbalanced answers and 14-purchase cap. It keeps the original 4B Ollama commands available. The 9B path uses the same question order, legal moves, scorer, checkpoints and CSV fields. It replaces the model call and the instructions about how to answer.
+This branch extends Ethan's `dev_ethan` through `fcd43f6`. It uses Carlos's generator with Ethan's counterbalanced answers and 14-purchase cap. The 9B agent shares the question order, legal moves, scorer, checkpoints and CSV fields with the existing runners. It replaces the model call and the instructions about how to answer. The 4B Ollama and human commands remain available. Resume older batches on their original checkout because the runner checks source hashes.
 
 ## Start here
 

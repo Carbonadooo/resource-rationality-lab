@@ -106,10 +106,12 @@ class LocalRunTests(unittest.TestCase):
         long = dict(done_reason="length", eval_count=8, total_duration=5,
                     message=dict(thinking="Row one rules out", content=""))
         answer = dict(done_reason="stop", eval_count=3, total_duration=2,
-                      message=dict(content=json.dumps(dict(action="guess 0 1"))))
+                      message=dict(content='guess 0 1"}'))
         with patch.object(runner, "request", side_effect=[long, answer]) as call:
             step = runner.infer("prompt", ["buy", "guess 0 1"], settings)
         follow_up = call.call_args_list[1].args[1]
+        self.assertNotIn("format", follow_up)
+        self.assertEqual(follow_up["messages"][-1]["content"], runner.FORCE_PREFIX)
         self.assertEqual(follow_up["messages"][-1]["role"], "assistant")
         self.assertTrue(follow_up["messages"][-1]["thinking"].startswith("Row one rules out"))
         self.assertEqual((step["action"], step["forced"], step["generated_tokens"], step["duration_ns"]),

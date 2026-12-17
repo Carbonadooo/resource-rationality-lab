@@ -149,7 +149,7 @@ def batch(args, files, puzzles, chosen):
             def play(case):
                 run, trial, key = case
                 return local.play(records / (run["run_id"] + ".json"), run, trial, key, settings,
-                                  decide=qwen35.decision, predict=predict)
+                                  decide=qwen35.decision, agent=predict)
 
             pool = ThreadPoolExecutor(args.parallel)
             try:

@@ -184,6 +184,8 @@ def trace_of(reply):
 THINK_BUDGET = 4096
 FORCE_NOTE = ("\n\nConsidering the limited time, I have to give the solution based on the "
               "thinking directly now.\n")
+# Prefilled answer start. The format constraint is unreliable when continuing a reply.
+FORCE_PREFIX = '{"action": "'
 
 
 def think_options(budget):
@@ -208,19 +210,25 @@ def infer(prompt, choices, settings):
     forced = (settings.get("force_answer") and reply.get("done_reason") == "length"
               and first["thinking"] and not first["content"])
     if forced:
-        # The template leaves a final assistant turn open after </think>, so only the answer remains.
+        # The template leaves the final assistant turn open, so the model only completes the action.
+        followup = {k: v for k, v in payload.items() if k != "format"}
         reply = request("chat", dict(
-            payload, options=dict(settings["options"], num_predict=64),
-            messages=payload["messages"] + [{"role": "assistant", "content": "",
+            followup, options=dict(settings["options"], num_predict=32),
+            messages=payload["messages"] + [{"role": "assistant", "content": FORCE_PREFIX,
                                              "thinking": first["thinking"] + FORCE_NOTE}]))
-        trace = dict(first, content=reply.get("message", {}).get("content"),
+        tail = reply.get("message", {}).get("content") or ""
+        trace = dict(first, content=FORCE_PREFIX + tail,
                      done_reason=reply.get("done_reason"), forced=trace_of(reply))
-    if reply.get("done_reason") != "stop":
-        raise Incomplete(f"Incomplete generation: {reply.get('done_reason')}", trace)
-    try:
-        action = json.loads(trace["content"])["action"]
-    except (TypeError, ValueError, KeyError) as exc:
-        raise Incomplete(f"Malformed reply: {exc!r}", trace) from exc
+        if '"' not in tail:
+            raise Incomplete("Forced answer did not finish", trace)
+        action = tail.split('"', 1)[0]
+    else:
+        if reply.get("done_reason") != "stop":
+            raise Incomplete(f"Incomplete generation: {reply.get('done_reason')}", trace)
+        try:
+            action = json.loads(trace["content"])["action"]
+        except (TypeError, ValueError, KeyError) as exc:
+            raise Incomplete(f"Malformed reply: {exc!r}", trace) from exc
     if action not in choices:
         raise Incomplete(f"Invalid action {action!r}", trace)
     extra = trace["forced"] if forced else dict(generated_tokens=0, total_duration=0)
@@ -246,10 +254,12 @@ def log_attempt(path, purchases, prompt, status, trace):
     return len(log["attempts"]) - 1
 
 
-def play(path, run, trial, key, settings, *, decide=None, predict=None):
-    """Resume after the last purchase. Only score a valid terminal guess."""
+def play(path, run, trial, key, settings, agent=None, *, decide=None):
+    """Resume after the last purchase. Only score a valid terminal guess.
+
+    The agent receives (prompt, choices, settings) and defaults to the Ollama model."""
+    agent = agent or infer
     decide = decide or decision
-    predict = predict or infer
     record = json.loads(path.read_text()) if path.exists() else dict(run=run, decisions=[])
     if "result" in record:
         return record["result"]
@@ -261,7 +271,7 @@ def play(path, run, trial, key, settings, *, decide=None, predict=None):
         evidence = list(zip(trial["experiment"][:seen], key["outputs"][:seen]))
         prompt, choices = decide(run, evidence, settings.get("encoding", "digits"))
         try:
-            step = predict(prompt, choices, settings)
+            step = agent(prompt, choices, settings)
             if step["action"] not in choices:
                 raise Incomplete("Invalid action outside current menu", step["trace"])
         except Incomplete as exc:
@@ -278,6 +288,7 @@ def play(path, run, trial, key, settings, *, decide=None, predict=None):
                 **{name: run[name] for name in ("run_id", "experiment_id", "gate", "framing",
                                                "cost", "max_purchases", "initial_observations")},
                 split=settings["split"], model=settings["model"], think=settings["think"],
+                **({"participant": settings["participant"]} if "participant" in settings else {}),
                 encoding=settings.get("encoding", "digits"),
                 seed=settings["options"]["seed"], purchases=k, observations=seen,
                 capped=k == run["max_purchases"], guess=guess, correct=correct,
