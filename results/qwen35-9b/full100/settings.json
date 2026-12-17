@@ -1,0 +1,41 @@
+{
+  "model": "unsloth/Qwen3.5-9B-GGUF",
+  "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+  "digest": "dc2a39aef291f91a9116ad214058da0d86eb648743a124bd8c333787c4b9c91c",
+  "server_sha256": "cef626b24cf0173e3cc31106f7db2ad964545d2c1eaad199e1ab42296c692262",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU, 616.92",
+  "gpu_layers": "auto",
+  "split": "full",
+  "condition": "sequential",
+  "encoding": "digits",
+  "think": false,
+  "force_answer": false,
+  "parallel": 6,
+  "options": {
+    "seed": 42,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repeat_penalty": 1.0,
+    "num_predict": 8192,
+    "num_ctx": 9216
+  },
+  "bank_sha256": {
+    "manifest": "ba16e16d922aa9b36b0932d316b5722d629548ba2c0f15160da1394d6b3a459b",
+    "runs": "06d8a83d774437544873ce10cb503f2c081581f784a8a0ddba92d3ae85da6411",
+    "answer_key": "76d1c5562f1e81e7b9b94c94c381510dcab6d80345a9d6b29fd3f2d25176282e"
+  },
+  "source_sha256": {
+    "run_qwen35.py": "8cd734b9cf9c9a6a602eab58950238b39e5ce6d0947ad34f4197ceadf09b87c8",
+    "run_local.py": "d757ede9f69211d6cd6c5600c8424709e97fb9e43e20707a4b2a0ac10d038a7b",
+    "run_reasoning.py": "7f343f996c9c0c9545b0d6b77169dd92fcb898fdbeb4ccd4f0280770e84e0af4"
+  },
+  "action_reserve": 32,
+  "format": "analysis",
+  "grammar": "root ::= \"Evidence analysis:\" block \"\\n\\nPoint values:\" block \"\\n\\nDecision rationale: \" line \"\\n\" action\nblock ::= (\" \" | \"\\n\") line (\"\\n\" line)*\nline ::= [^\\n\\r]+",
+  "selection_seed": 42,
+  "wrapper_sha256": "71ca548df895c809acb2917d4d2ddf90357ba68f40f9505aa5cf361709667a5d",
+  "selection": "one assignment per ordering, equal cell sizes"
+}
