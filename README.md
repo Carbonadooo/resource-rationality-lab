@@ -2,6 +2,28 @@
 
 This **Human and Machine Learning** course project studies how the price of evidence affects a large language model’s decision to buy another observation, guess which two variables determine the output, or stop for a fixed payoff. We also test whether changes in prompt wording or task-irrelevant context affect that choice when the evidence, price, and payoffs stay the same.
 
+## Qwen3.5-9B experiments
+
+Use the [Qwen3.5 setup and experiment guide](RUN_QWEN35.md) for the free-response
+runner on the matched bank. It uses the existing seeded and counterbalanced questions,
+one free observation, up to 14 purchases, and the same 20/0 reward and unspent balance.
+The model explains its choice in free text with thinking disabled and a 16,384-token
+output cap per decision. Only the final legal JSON action advances play. Truncated or
+malformed replies are logged without scoring. The original Qwen3-4B commands below
+remain available.
+
+```sh
+python -m vat.dataset --config configs/dataset.json --output generated
+python -m vat.run_qwen35 --split full --experiment-id full-000 --cost 2 --framing gain --export-prompts logs/questions.jsonl
+python -m vat.setup_qwen35
+python -u -m vat.run_qwen35 --split full --experiment-id full-000 --cost 2 --framing gain
+```
+
+For a forced guess with no purchases, use `--condition all16` or `--condition resolved9`.
+The former provides each full truth table. The latter selects the first nine-row prefix
+with a unique solution for each possible answer set under each gate. The two controls
+are reported separately from sequential runs.
+
 ## Run locally
 
 Install Python 3.10 or newer and Git, then run these commands in a terminal.

@@ -1,0 +1,19 @@
+{
+  "model": "unsloth/Qwen3.5-9B-GGUF",
+  "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+  "filename": "Qwen3.5-9B-Q5_K_M.gguf",
+  "sha256": "dc2a39aef291f91a9116ad214058da0d86eb648743a124bd8c333787c4b9c91c",
+  "runtime": "b13407",
+  "enable_thinking": false,
+  "max_tokens": 16384,
+  "context_reserve": 2048,
+  "sampling": {
+    "seed": 42,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repeat_penalty": 1.0
+  }
+}

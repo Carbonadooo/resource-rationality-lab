@@ -246,8 +246,10 @@ def log_attempt(path, purchases, prompt, status, trace):
     return len(log["attempts"]) - 1
 
 
-def play(path, run, trial, key, settings):
+def play(path, run, trial, key, settings, *, decide=None, predict=None):
     """Resume after the last purchase. Only score a valid terminal guess."""
+    decide = decide or decision
+    predict = predict or infer
     record = json.loads(path.read_text()) if path.exists() else dict(run=run, decisions=[])
     if "result" in record:
         return record["result"]
@@ -257,9 +259,11 @@ def play(path, run, trial, key, settings):
         k = len(steps)
         seen = run["initial_observations"] + k
         evidence = list(zip(trial["experiment"][:seen], key["outputs"][:seen]))
-        prompt, choices = decision(run, evidence, settings.get("encoding", "digits"))
+        prompt, choices = decide(run, evidence, settings.get("encoding", "digits"))
         try:
-            step = infer(prompt, choices, settings)
+            step = predict(prompt, choices, settings)
+            if step["action"] not in choices:
+                raise Incomplete("Invalid action outside current menu", step["trace"])
         except Incomplete as exc:
             log_attempt(reasoning, k, prompt, str(exc), exc.trace)
             raise
