@@ -188,6 +188,34 @@ are hashed with the encoding, and results go to directories with a `-sentences`
 suffix, such as `full/direct-sentences/` or `full/all16-sentences/`. The default
 `digits` encoding reproduces the original prompts exactly.
 
+## Human play in the terminal
+
+Generate the bank (see below), then from the repository root run:
+
+```sh
+python3 -m vat.play_human --participant P01
+```
+
+- **Same task as the models.** Players see the model's prompt without the JSON reply
+  instruction, and type `b` to buy or switch numbers such as `0 2` to guess.
+  Guesses need confirmation. Scoring and the results columns match the Qwen
+  runs, with `model` set to `human` and an added `participant` column. Results
+  join to model runs by `run_id`.
+- **One condition per puzzle.** A player sees each puzzle once, so earlier games
+  cannot reveal later answers. Conditions rotate within each gate for balance
+  (each block of five puzzles covers all five price and framing conditions),
+  and games are shuffled. Assignment and order depend only on the participant
+  ID; puzzle generation is unchanged. Price and framing effects are therefore
+  between puzzles within a player, unlike the models' within-puzzle comparison.
+- **No feedback.** Like the models, players learn no scores during the session.
+- **Saved as you go.** Each decision is checkpointed. Ctrl+C pauses; rerun the same
+  command to resume. `--limit N` plays N games per sitting. The pilot has 20
+  games and the full split (`--split full`) has 200. `--encoding sentences` uses
+  the sentence wording.
+- **Privacy.** Results go to `data/humans/<split>/<participant>/`, which Git
+  ignores. Use pseudonymous IDs and share results deliberately. Players should
+  not open that folder, since `runs/` stores private diagnostics.
+
 ## Notebook format and matched VAT dataset
 
 The offline study uses four switches. AND puzzles ask for the two real switches,
