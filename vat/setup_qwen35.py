@@ -1,5 +1,6 @@
 """Download the pinned GGUF and a matching local llama-server without Python packages."""
 import argparse
+import hashlib
 from pathlib import Path
 import platform
 import shutil
@@ -9,7 +10,17 @@ from tempfile import TemporaryDirectory
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
-from .qwen35 import BINARY, CONFIG, MODEL_PATH, MODEL_REFERENCE, RUNTIME_DIR, default_model, digest, executable
+from .run_local import ROOT
+
+MODEL = "unsloth/Qwen3.5-9B-GGUF"
+REVISION = "3885219b6810b007914f3a7950a8d1b469d598a5"
+GGUF = "Qwen3.5-9B-Q5_K_M.gguf"
+MODEL_SHA256 = "dc2a39aef291f91a9116ad214058da0d86eb648743a124bd8c333787c4b9c91c"
+BUILD = "b13407"
+MODEL_PATH = ROOT / "models/qwen35" / GGUF
+RUNTIME_DIR = ROOT / ".runtime" / ("llama-" + BUILD)
+BINARY = "llama-server.exe" if platform.system() == "Windows" else "llama-server"
+MODEL_REFERENCE = RUNTIME_DIR.parent / "qwen35-model-path.txt"
 
 # https://github.com/ggml-org/llama.cpp/releases/expanded_assets/b13407
 HASHES = {
@@ -23,6 +34,17 @@ HASHES = {
     "llama-b13407-bin-win-cuda-12.4-x64.zip": "32b813d93540c06ea6da34d48e738d1b61d03e18ad8804bc74598182263a1dfb",
     "llama-b13407-bin-win-cuda-13.5-x64.zip": "c4a25e77c8136c066a4868ff5e6409c5839722e765551764ba6fbdc886fec1f0"
 }
+
+
+def default_model():
+    if not MODEL_PATH.is_file() and MODEL_REFERENCE.is_file():
+        return Path(MODEL_REFERENCE.read_text(encoding="utf-8").strip())
+    return MODEL_PATH
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def archives(backend):
@@ -69,7 +91,7 @@ def fetch(url, dest, expected):
 def install(backend, cache):
     files = archives(backend)
     for name in files:
-        base = f"https://github.com/ggml-org/llama.cpp/releases/download/{CONFIG['runtime']}"
+        base = f"https://github.com/ggml-org/llama.cpp/releases/download/{BUILD}"
         fetch(f"{base}/{name}", cache / name, HASHES[name])
     # Extract only verified archives in a private staging directory before installing.
     RUNTIME_DIR.parent.mkdir(parents=True, exist_ok=True)
@@ -103,13 +125,13 @@ def main():
     ap.add_argument("--model", type=Path, default=default_model(),
                     help="Verify and remember an existing GGUF in another checkout")
     args = ap.parse_args()
-    url = f"https://huggingface.co/{CONFIG['model']}/resolve/{CONFIG['revision']}/{CONFIG['filename']}?download=true"
+    url = f"https://huggingface.co/{MODEL}/resolve/{REVISION}/{GGUF}?download=true"
     try:
         if not args.model_only:
             if not (RUNTIME_DIR / BINARY).is_file():
                 install(args.backend, args.cache)
-            subprocess.run([str(executable()), "--version"], check=True, timeout=30)
-        fetch(url, args.model, CONFIG["sha256"])
+            subprocess.run([str(RUNTIME_DIR / BINARY), "--version"], check=True, timeout=30)
+        fetch(url, args.model, MODEL_SHA256)
         if args.model.resolve() != MODEL_PATH.resolve():
             MODEL_REFERENCE.parent.mkdir(parents=True, exist_ok=True)
             MODEL_REFERENCE.write_text(str(args.model.resolve()), encoding="utf-8")

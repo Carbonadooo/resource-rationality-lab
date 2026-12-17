@@ -1,66 +1,171 @@
-"""Run or export matched VAT questions using free-form Qwen3.5-9B responses."""
+"""Run or export matched VAT questions with free-form Qwen3.5-9B explanations."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import contextmanager
+from datetime import datetime, timezone
 from hashlib import sha256
+from http.client import HTTPException
 import json
+import os
 from pathlib import Path
 import re
+import socket
 import subprocess
+import time
+from urllib.request import build_opener, ProxyHandler, Request
 
-from . import dataset, qwen35, run_local as local, run_reasoning
+from . import dataset, run_local as local, run_reasoning, setup_qwen35 as setup
 
 
-def load_bank(bank):
-    return {name: (bank / f"{name}.json").read_bytes() for name in ("manifest", "answer_key", "runs")}
+def options(budget=16384, seed=42):
+    if budget < 1 or not 0 <= seed < 2**32 - 1:
+        raise ValueError("Expected positive token budget and seed in [0, 4294967294]")
+    return dict(seed=seed, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0,
+                presence_penalty=1.5, repeat_penalty=1.0, num_predict=budget, num_ctx=budget + 2048)
+
+
+def decision(run, evidence, encoding="digits"):
+    prompt, choices = local.decision(run, evidence, encoding)
+    original = 'Reply with a JSON object with one key "action".'
+    if prompt.count(original) != 1:
+        raise ValueError("Unexpected response instructions in the shared prompt")
+    prompt = prompt.replace(
+        original, 'Explain your decision using the visible evidence and point values. '
+        'On the last line, write only a JSON object with one key "action".')
+    return prompt + "\nLegal values for action: " + ", ".join(choices) + ".", choices
+
+
+def parse_final(content, choices):
+    """Read only a final JSON action. A previous example or reasoning never selects a move."""
+    if not isinstance(content, str) or not content.strip():
+        raise ValueError("Missing final action")
+    lines = content.strip().splitlines()
+    if lines[-1].strip() == "```":
+        start = next((i for i in range(len(lines) - 2, -1, -1)
+                      if lines[i].strip().startswith("```")), None)
+        if start is None or lines[start].strip().lower() not in ("```", "```json"):
+            raise ValueError("Malformed final JSON fence")
+        raw = "\n".join(lines[start + 1:-1]).strip()
+    else:
+        # Permit an indented final object, but never look past trailing prose.
+        start = next((i for i in range(len(lines) - 1, -1, -1)
+                      if lines[i].lstrip().startswith("{")), len(lines))
+        raw = "\n".join(lines[start:]).strip()
+    if not raw.startswith("{"):
+        raise ValueError("Expected final JSON action on its own line")
+    pairs = json.loads(raw, object_pairs_hook=list)
+    if len(pairs) != 1 or pairs[0][0] != "action" or pairs[0][1] not in choices:
+        raise ValueError("Expected exactly one legal action")
+    return pairs[0][1], "\n".join(lines[:start]).strip()
+
+
+def payload(prompt, settings):
+    params = dict(settings["options"])
+    params.pop("num_ctx")
+    return dict(messages=[dict(role="user", content=prompt)], stream=False,
+                chat_template_kwargs=dict(enable_thinking=False),
+                max_tokens=params.pop("num_predict"), **params)
+
+
+def interpret(reply, choices, elapsed):
+    usage = reply.get("usage") or {}
+    item = (reply.get("choices") or [{}])[0]
+    msg = item.get("message") or {}
+    reason = item.get("finish_reason")
+    trace = dict(timestamp=datetime.now(timezone.utc).isoformat(), done_reason=reason,
+                 content=msg.get("content"), thinking="", total_duration=elapsed,
+                 prompt_tokens=usage.get("prompt_tokens"), generated_tokens=usage.get("completion_tokens"),
+                 thinking_tokens=0, choices=choices, response=reply)
+    if msg.get("reasoning_content") or msg.get("reasoning"):
+        raise local.Incomplete("Unexpected thinking output", trace)
+    if reason != "stop":
+        raise local.Incomplete(f"Incomplete generation: {reason}", trace)
+    try:
+        action, explanation = parse_final(trace["content"], choices)
+    except ValueError as exc:
+        raise local.Incomplete(f"Malformed or illegal action: {exc}", trace) from exc
+    if not isinstance(trace["generated_tokens"], int):
+        raise local.Incomplete("Missing completion token count", trace)
+    trace.update(explanation=explanation, action=action)
+    return dict(action=action, forced=False, duration_ns=elapsed, trace=trace,
+                **{k: trace[k] for k in ("timestamp", "prompt_tokens", "generated_tokens", "thinking_tokens")})
+
+
+def post(opener, url, prompt, choices, settings):
+    data = json.dumps(payload(prompt, settings)).encode()
+    req = Request(url + "/v1/chat/completions", data, {"Content-Type": "application/json"})
+    before = time.monotonic_ns()
+    try:
+        with opener.open(req, timeout=local.TIMEOUT) as res:
+            reply = json.load(res)
+    except (OSError, HTTPException, ValueError) as exc:
+        raise local.Incomplete(f"Local inference failed: {exc}", dict(choices=choices, error=str(exc))) from exc
+    return interpret(reply, choices, time.monotonic_ns() - before)
+
+
+@contextmanager
+def server(binary, model, out, context, layers, parallel=1):
+    """Serve the local GGUF only on loopback, with a separate context per slot."""
+    if not model.is_file() or setup.digest(model) != setup.MODEL_SHA256:
+        raise ValueError("Missing or incorrect GGUF. Run python -m vat.setup_qwen35 or check --model.")
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+    url = f"http://127.0.0.1:{port}"
+    args = [str(binary), "-m", str(model.resolve()), "--offline", "--host", "127.0.0.1",
+            "--port", str(port), "--no-ui", "--no-slots", "--no-mmproj", "-ngl", layers,
+            "-np", str(parallel), "-c", str(context * parallel), "--no-context-shift", "-fa", "on",
+            "--jinja", "--reasoning", "off", "--reasoning-format", "deepseek"]
+    opener = build_opener(ProxyHandler({}))
+    log = out / "server.log"
+    with log.open("a", encoding="utf-8") as stream:
+        proc = subprocess.Popen(args, stdout=stream, stderr=subprocess.STDOUT,
+                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        try:
+            for _ in range(180):
+                if proc.poll() is not None:
+                    raise RuntimeError(f"llama-server exited. See {log}")
+                try:
+                    with opener.open(url + "/health", timeout=2) as response:
+                        if response.status == 200:
+                            break
+                except (OSError, HTTPException):
+                    pass
+                time.sleep(1)
+            else:
+                raise RuntimeError(f"llama-server startup timed out. See {log}")
+            yield lambda prompt, choices, settings: post(build_opener(ProxyHandler({})), url, prompt, choices, settings)
+        finally:
+            if proc.poll() is None:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=15)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait()
 
 
 def cases(files, condition, encoding="digits"):
-    """Preserve the team's trial order, task identities, labels and all16 control."""
     controls = list(run_reasoning.cases(files, False, encoding))
-    index = {}
     for _, trial, key in controls:
-        pair = trial["experiment_id"], trial["gate"]
-        gate = pair[1]
+        gate = trial["gate"]
         rows = list(zip(trial["experiment"], key["outputs"]))
-        matches = [h for h in dataset.hs(gate)
-                   if all(dataset.circuit(gate, h, x) == y for x, y in rows)]
-        if len(matches) != 1 or list(dataset.answer(gate, matches[0])) != key["answer"]:
-            raise ValueError(f"Invalid truth table or scoring key for {pair}")
-        index[pair] = trial, key
+        possible = {dataset.answer(gate, h) for h in dataset.hs(gate)
+                    if all(dataset.circuit(gate, h, x) == y for x, y in rows)}
+        if possible != {tuple(key["answer"])}:
+            raise ValueError(f"Invalid scoring key for {trial['experiment_id']} / {gate}")
     if condition == "all16":
         return controls
-
-    selected, covered, ids = [], set(), set()
-    for run in json.loads(files["runs"])["runs"]:
-        pair = run["experiment_id"], run["gate"]
-        trial, key = index[pair]
+    by_pair = {(t["experiment_id"], t["gate"]): (t, k) for _, t, k in controls}
+    runs = json.loads(files["runs"])["runs"]
+    for run in runs:
         start, cap = run["initial_observations"], run["max_purchases"]
         if start < 0 or cap < 0 or start + cap > 16:
-            raise ValueError(f"Invalid reveal limit for {pair}")
-        if run["run_id"] in ids or not re.fullmatch("[a-zA-Z0-9_-]{1,100}", run["run_id"]):
-            raise ValueError("Unsafe or duplicate run ID")
-        ids.add(run["run_id"])
-        if condition == "resolved9":
-            # A separate diagnostic, using one unambiguous prefix per target set.
-            if run["cost"] != 0 or run["framing"] != "neutral":
-                continue
-            gate = run["gate"]
-            prefix = list(zip(trial["experiment"][:9], key["outputs"][:9]))
-            possible = {dataset.answer(gate, h) for h in dataset.hs(gate)
-                        if all(dataset.circuit(gate, h, x) == y for x, y in prefix)}
-            group = gate, tuple(key["answer"])
-            if len(possible) != 1 or group in covered:
-                continue
-            covered.add(group)
-            uid = sha256(f"resolved9:{encoding}:{run['run_id']}".encode()).hexdigest()
-            run = dict(run, run_id=uid, initial_observations=9, max_purchases=0,
-                       payoff_text=("Nine observations are provided for free. "
-                                    f"Correct answer reward: {run['reward_correct']}. "
-                                    f"Wrong answer reward: {run['reward_wrong']}."))
-        else:
-            run = local.encoded(run, encoding)
-        selected.append((run, trial, key))
-    return selected
+            raise ValueError("Invalid reveal limit")
+    ids = {run["run_id"] for run in runs}
+    if len(ids) != len(runs) or not all(re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", uid) for uid in ids):
+        raise ValueError("Unsafe or duplicate run ID")
+    return [(local.encoded(run, encoding), *by_pair[run["experiment_id"], run["gate"]]) for run in runs]
 
 
 def select(puzzles, args):
@@ -77,7 +182,7 @@ def opening(case, encoding):
     run, trial, key = case
     n = run["initial_observations"]
     visible = list(zip(trial["experiment"][:n], key["outputs"][:n]))
-    prompt, choices = qwen35.decision(run, visible, encoding)
+    prompt, choices = decision(run, visible, encoding)
     return dict(run_id=run["run_id"], experiment_id=run["experiment_id"], gate=run["gate"],
                 cost=run["cost"], framing=run["framing"], encoding=encoding,
                 prompt=prompt, choices=choices)
@@ -85,39 +190,26 @@ def opening(case, encoding):
 
 def settings_for(args, files, binary):
     if not binary.is_file():
-        raise ValueError("Missing llama-server. Run python -m vat.setup_qwen35 or set --server.")
-    config = qwen35.CONFIG
-    version = subprocess.run([str(binary), "--version"], capture_output=True, text=True,
-                             check=True, timeout=30)
-    version_text = (version.stdout + version.stderr).strip()
-    return dict(model=config["model"], revision=config["revision"], digest=config["sha256"],
-                filename=config["filename"], backend="llama.cpp", version=version_text,
-                server_sha256=qwen35.digest(binary), gpu=local.gpu(), gpu_layers=args.gpu_layers,
+        raise ValueError("Run python -m vat.setup_qwen35 first or pass --server.")
+    return dict(model=setup.MODEL, revision=setup.REVISION, digest=setup.MODEL_SHA256,
+                server_sha256=setup.digest(binary), gpu=local.gpu(), gpu_layers=args.gpu_layers,
                 split=args.split, condition=args.condition, encoding=args.encoding,
                 think=False, force_answer=False, parallel=args.parallel,
-                options=qwen35.options(args.budget, args.seed),
+                options=options(args.budget, args.seed),
                 bank_sha256={k: sha256(v).hexdigest() for k, v in files.items()},
-                source_sha256={Path(f).name: sha256(Path(f).read_bytes()).hexdigest()
-                               for f in (__file__, local.__file__, run_reasoning.__file__, qwen35.__file__)})
-
-
-def output_dir(args):
-    mode = "direct"
-    if args.condition == "all16":
-        name = run_reasoning.condition(False, args.encoding)
-    else:
-        name = ("resolved9-" if args.condition == "resolved9" else "") + mode
-        if args.encoding == "sentences":
-            name += "-sentences"
-    return args.output or local.ROOT / "data/qwen35-9b" / args.split / name
+                source_sha256={Path(f).name: setup.digest(Path(f))
+                               for f in (__file__, local.__file__, run_reasoning.__file__)})
 
 
 def batch(args, files, puzzles, chosen):
-    out = output_dir(args)
-    binary = qwen35.executable(args.server)
-    settings = settings_for(args, files, binary)
+    mode = "all16" if args.condition == "all16" else "direct"
+    if args.encoding == "sentences":
+        mode += "-sentences"
+    out = args.output or local.ROOT / "data/qwen35-9b" / args.split / mode
     records = out / "runs"
     records.mkdir(parents=True, exist_ok=True)
+    binary = args.server.resolve() if args.server else setup.RUNTIME_DIR / setup.BINARY
+    settings = settings_for(args, files, binary)
     with (out / ".lock").open("a") as lock:
         local.lock_batch(lock)
         meta = out / "settings.json"
@@ -135,39 +227,36 @@ def batch(args, files, puzzles, chosen):
                     done[run["run_id"]] = checkpoint["result"]
 
         def export():
-            # Keep previous selections in the CSV when adding a new subset.
             local.export(out / "results.csv", [done[r["run_id"]] for r, _, _ in puzzles if r["run_id"] in done])
 
-        export()
         pending = [p for p in chosen if p[0]["run_id"] not in done]
         print(f"{len(pending)} pending of {len(chosen)} selected. Saving to {out}", flush=True)
+        export()
         if not pending:
             return
-        failures = 0
-        with qwen35.server(binary, args.model, out, settings["options"]["num_ctx"],
-                           args.gpu_layers, args.parallel) as predict:
-            def play(case):
-                run, trial, key = case
-                return local.play(records / (run["run_id"] + ".json"), run, trial, key, settings,
-                                  decide=qwen35.decision, agent=predict)
 
+        def play(case):
+            run, trial, key = case
+            return local.play(records / (run["run_id"] + ".json"), run, trial, key, settings,
+                              decide=decision, agent=predict)
+
+        failures = 0
+        with server(binary, args.model, out, settings["options"]["num_ctx"], args.gpu_layers, args.parallel) as predict:
             pool = ThreadPoolExecutor(args.parallel)
             try:
-                tasks = {pool.submit(play, p): p[0] for p in pending}
+                tasks = {pool.submit(play, p): p[0]["run_id"] for p in pending}
                 for future in as_completed(tasks):
-                    run = tasks[future]
+                    uid = tasks[future]
                     try:
-                        result = future.result()
+                        row = done[uid] = future.result()
                     except local.Incomplete as exc:
                         failures += 1
                         with (out / "failures.jsonl").open("a", encoding="utf-8") as stream:
-                            print(json.dumps(dict(run_id=run["run_id"], error=str(exc))), file=stream)
-                        print(f"Unscored {run['run_id']}: {exc}", flush=True)
+                            print(json.dumps(dict(run_id=uid, error=str(exc))), file=stream)
+                        print(f"Unscored {uid}: {exc}", flush=True)
                         continue
-                    done[run["run_id"]] = result
-                    print(result["experiment_id"], result["gate"], result["framing"], result["cost"],
-                          "purchases", result["purchases"], "correct", result["correct"],
-                          "tokens", result["generated_tokens"], flush=True)
+                    print(row["experiment_id"], row["gate"], row["framing"], row["cost"],
+                          "purchases", row["purchases"], "correct", row["correct"], flush=True)
                     if len(done) % 10 == 0:
                         export()
             finally:
@@ -181,7 +270,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--bank", type=Path, default=local.ROOT / "generated", help="Parent of pilot/ and full/")
     ap.add_argument("--split", choices=("pilot", "full"), default="pilot")
-    ap.add_argument("--condition", choices=("sequential", "all16", "resolved9"), default="sequential")
+    ap.add_argument("--condition", choices=("sequential", "all16"), default="sequential")
     ap.add_argument("--encoding", choices=local.ENCODINGS, default="digits")
     ap.add_argument("--experiment-id")
     ap.add_argument("--run-id")
@@ -191,12 +280,12 @@ def main():
     ap.add_argument("--limit", type=int, help="First N matching conditions in bank order")
     ap.add_argument("--export-prompts", type=Path, help="Only export visible opening prompts to JSONL")
     ap.add_argument("--validate-only", action="store_true", help="Check inputs without a model")
-    ap.add_argument("--model", type=Path, default=qwen35.default_model())
+    ap.add_argument("--model", type=Path, default=setup.default_model())
     ap.add_argument("--server", type=Path)
     ap.add_argument("--gpu-layers", default="auto", help="auto, all, or e.g. 0 for CPU")
     ap.add_argument("--parallel", type=int, choices=(1, 2, 3, 4), default=1)
-    ap.add_argument("--seed", type=int)
-    ap.add_argument("--budget", type=int, help="Max generated tokens per decision, default 16384")
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--budget", type=int, default=16384, help="Max generated tokens per decision, default 16384")
     ap.add_argument("--output", type=Path)
     args = ap.parse_args()
     if args.limit is not None and args.limit < 1:
@@ -204,8 +293,8 @@ def main():
     if args.gpu_layers not in ("auto", "all") and not args.gpu_layers.isdecimal():
         ap.error("--gpu-layers expects auto, all or a nonnegative integer")
     try:
-        qwen35.options(args.budget, args.seed)
-        files = load_bank(args.bank / args.split)
+        options(args.budget, args.seed)
+        files = {k: (args.bank / args.split / f"{k}.json").read_bytes() for k in ("manifest", "answer_key", "runs")}
         puzzles = cases(files, args.condition, args.encoding)
         chosen = select(puzzles, args)
         print(f"{len(chosen)}/{len(puzzles)} questions selected ({args.split}, {args.condition})", flush=True)

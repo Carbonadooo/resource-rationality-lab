@@ -2,27 +2,23 @@
 
 This **Human and Machine Learning** course project studies how the price of evidence affects a large language model’s decision to buy another observation, guess which two variables determine the output, or stop for a fixed payoff. We also test whether changes in prompt wording or task-irrelevant context affect that choice when the evidence, price, and payoffs stay the same.
 
-## Qwen3.5-9B experiments
+## Qwen3.5-9B · free-form reasoning
 
-Use the [Qwen3.5 setup and experiment guide](RUN_QWEN35.md) for the free-response
-runner on the matched bank. It uses the existing seeded and counterbalanced questions,
-one free observation, up to 14 purchases, and the same 20/0 reward and unspent balance.
-The model explains its choice in free text with thinking disabled and a 16,384-token
-output cap per decision. Only the final legal JSON action advances play. Truncated or
-malformed replies are logged without scoring. The original Qwen3-4B commands below
-remain available.
+**[6/6 correct](results/qwen35-9b/results.csv)** on one input order (`full-000`, AND and AND_OR). Under loss framing, the model bought 9 rows on AND and stopped as soon as the answer was unique. In the other three purchase games, it guessed immediately despite ambiguous evidence. One multiline JSON reply was scored on replay after a parser fix.
+
+Q5_K_M · seed 42 · thinking off · 16,384 tokens per turn. The model explains freely, then gives a JSON action. The matched bank gives one free row and up to 14 purchases. A correct guess earns 20 points, a wrong guess 0, plus the unspent balance. The all-16 control gives all evidence for free.
+
+Run from this branch with Python 3.12 and about 10 GB free. Tested on Windows with NVIDIA. Sampled outputs can vary.
 
 ```sh
 python -m vat.dataset --config configs/dataset.json --output generated
-python -m vat.run_qwen35 --split full --experiment-id full-000 --cost 2 --framing gain --export-prompts logs/questions.jsonl
 python -m vat.setup_qwen35
-python -u -m vat.run_qwen35 --split full --experiment-id full-000 --cost 2 --framing gain
+python -m vat.run_qwen35 --split full --experiment-id full-000 --cost 2 --framing gain --parallel 2
+python -m vat.run_qwen35 --split full --experiment-id full-000 --cost 2 --framing loss --parallel 2
+python -m vat.run_qwen35 --split full --experiment-id full-000 --condition all16 --parallel 2
 ```
 
-For a forced guess with no purchases, use `--condition all16` or `--condition resolved9`.
-The former provides each full truth table. The latter selects the first nine-row prefix
-with a unique solution for each possible answer set under each gate. The two controls
-are reported separately from sequential runs.
+Find scores and per-turn explanations in `data/qwen35-9b/full/`. To preview questions without a model, add `--export-prompts logs/questions.jsonl` to a run command.
 
 ## Run locally
 

@@ -254,12 +254,11 @@ def log_attempt(path, purchases, prompt, status, trace):
     return len(log["attempts"]) - 1
 
 
-def play(path, run, trial, key, settings, agent=None, *, decide=None):
+def play(path, run, trial, key, settings, agent=None, *, decide=decision):
     """Resume after the last purchase. Only score a valid terminal guess.
 
     The agent receives (prompt, choices, settings) and defaults to the Ollama model."""
     agent = agent or infer
-    decide = decide or decision
     record = json.loads(path.read_text()) if path.exists() else dict(run=run, decisions=[])
     if "result" in record:
         return record["result"]
@@ -272,8 +271,6 @@ def play(path, run, trial, key, settings, agent=None, *, decide=None):
         prompt, choices = decide(run, evidence, settings.get("encoding", "digits"))
         try:
             step = agent(prompt, choices, settings)
-            if step["action"] not in choices:
-                raise Incomplete("Invalid action outside current menu", step["trace"])
         except Incomplete as exc:
             log_attempt(reasoning, k, prompt, str(exc), exc.trace)
             raise
