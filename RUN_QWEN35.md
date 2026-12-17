@@ -15,7 +15,7 @@ python -m vat.setup_qwen35
 python -u -m vat.run_qwen35 --split full --experiment-id full-000 --cost 2 --framing gain
 ```
 
-For an existing clean clone, use `git fetch origin` and `git switch dev_shaoyu_qwen35` instead of cloning. The final command plays one matched AND and AND_OR pair. Use `--limit 1` to try just the first question. The default runs one game at a time. The Windows GPU smoke test used `--parallel 2` on both commands in the [example run](results/qwen35-9b/README.md). Keep that setting the same when resuming.
+For an existing clean clone, use `git fetch origin` and `git switch dev_shaoyu_qwen35` instead of cloning. The final command plays one matched AND and AND_OR pair. Use `--limit 1` to try just the first question. The default runs one game at a time. The Windows GPU smoke test used `--parallel 2` for the [example runs](results/qwen35-9b/README.md). Keep that setting the same when resuming.
 
 ### Runtime
 

@@ -3,3 +3,5 @@ run_id,experiment_id,gate,framing,cost,max_purchases,initial_observations,split,
 ebada9ee294807bf2e1a4feea28c21573bce16892a6ae6cf4a8c128d9c62ca5f,full-000,and,gain,2,14,1,full,unsloth/Qwen3.5-9B-GGUF,False,digits,42,0,1,False,"[0, 1]",True,20,0,20,48,9,partial,6810,0,0,138313000000
 9e195c3a2e92f7c683412a4e70b2921a02f2f151d7b7745d8708bd27939d6454,full-000,and_or,neutral,0,0,16,full,unsloth/Qwen3.5-9B-GGUF,False,digits,42,0,16,True,"[0, 2, 3]",True,20,0,20,20,7,partial,5269,0,0,96046000000
 b1f0f3413da1d7ae8ec35371a8611a6aa0dfe049abe796fff6f06949ac55b211,full-000,and,neutral,0,0,16,full,unsloth/Qwen3.5-9B-GGUF,False,digits,42,0,16,True,"[0, 1]",True,20,0,20,20,9,partial,1904,0,0,36687000000
+eb807b301076472d55b0d4a8beabcd0afb6f53a425d9bd726524e84d5708a3f0,full-000,and_or,loss,2,14,1,full,unsloth/Qwen3.5-9B-GGUF,False,digits,42,0,1,False,"[0, 2, 3]",True,20,0,20,48,7,partial,11893,0,0,240687000000
+fcd9c16ceb35ba2c1f2ce0b66617087bc7aa2824d9ac474d4d46f5353b0ec01d,full-000,and,loss,2,14,1,full,unsloth/Qwen3.5-9B-GGUF,False,digits,42,9,10,False,"[0, 1]",True,20,18,2,30,9,partial,84894,0,0,1533875000000
