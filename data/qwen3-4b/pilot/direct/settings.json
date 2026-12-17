@@ -1,0 +1,19 @@
+{
+  "model": "qwen3:4b",
+  "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "ollama": "0.40.23",
+  "split": "pilot",
+  "think": false,
+  "options": {
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 128
+  },
+  "runner_sha256": "2138cd771f869b62b44c52193e39411f5045b6f4c27ca102bda5771a0b12a329",
+  "bank_sha256": {
+    "manifest": "3e294d54f5a474d0bb9b268715ed64f539fa40a4471d450633f3e2e6f090356c",
+    "answer_key": "82366bf085a8f15e726ed8fcdf63c4a810574ed6307e751d935754311af81d62",
+    "runs": "87f019f8fbde72f47c0812c477f2cc6c5759b9639c93530a8bc535697247710d"
+  }
+}

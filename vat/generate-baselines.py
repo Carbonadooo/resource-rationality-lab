@@ -167,11 +167,14 @@ class Planner:
                    for c, v in zip(self.costs, future)]
 
 
-def evaluate(config, split="full", costs=COSTS, agents=None):
+def evaluate(config, split="full", costs=COSTS, agents=None, replays=None):
     """Replay the pilot or full split with matched puzzles across all prices.
 
     Optional agents map labels to callbacks returning a switch
-    set or None to buy. Return one record per puzzle, policy and price,
+    set or None to buy. Optional replays map labels to recorded decisions,
+    {(experiment_id, gate, cost): (purchases, guess)}, such as a language
+    model's runs. Prices without a recorded decision are skipped, and every
+    recorded decision must match the bank. Return one record per puzzle, policy and price,
     pooling equivalent framings. Confidence and eu_stop describe the MAP
     option even when the agent guesses differently. Net points score the
     actual guess minus purchase costs, excluding framing endowments.
@@ -186,7 +189,7 @@ def evaluate(config, split="full", costs=COSTS, agents=None):
     data = generate_set(config, split, seed, getattr(config, split+"_experiments"))
     planners = {g: Planner(g, config, costs) for g in ("and", "and_or")}
     rules = policies(config.max_purchases)
-    rows = []
+    rows, replayed = [], set()
     for trial, key in zip(data["manifest"]["trials"], data["answer_key"]["trials"]):
         gate, tid = trial["gate"], trial["experiment_id"]
         planner = planners[gate]
@@ -216,6 +219,13 @@ def evaluate(config, split="full", costs=COSTS, agents=None):
                 if guess is None:
                     raise ValueError(f"{label} did not submit an answer at the cap")
                 decisions[label] = path[k], guess, float(guess == truth), path[k]["posterior"].get(guess, 0.)
+            for label, record in (replays or {}).items():
+                index = tid, gate, path[0]["cost"]
+                if index in record:
+                    k, guess = record[index]
+                    guess = tuple(guess)
+                    replayed.add((label, index))
+                    decisions[label] = path[k], guess, float(guess == truth), path[k]["posterior"].get(guess, 0.)
             for label, (state, guess, credit, p_answer) in decisions.items():
                 k = state["purchases"]
                 spent = state["cost"] * k
@@ -226,10 +236,13 @@ def evaluate(config, split="full", costs=COSTS, agents=None):
                 stats = {k: v for k, v in state.items() if k not in ("map_answers", "posterior")}
                 rows.append(dict(stats, split=split, experiment_id=tid, gate=gate,
                                  policy=label, guess=guess, correct=correct, net=reward-spent,
-                                 credit=credit, expected_net=config.reward_wrong + planner.span*credit - spent,
+                                 credit=credit, answer_probability=p_answer, expected_net=config.reward_wrong + planner.span*credit - spent,
                                  map_ties=len(state["map_answers"]), first_solvable=key["first_solvable_purchases"],
                                  initial_evidence=key["initial_evidence"],
                                  forced_guess=state["capped"] and state["confidence"] < 1,
                                  stopping_regret=buy_loss[k] + stop_loss, inference_regret=inference_loss,
                                  regret=buy_loss[k] + stop_loss + inference_loss))
+    missing = sum(len(r) for r in (replays or {}).values()) - len(replayed)
+    if missing:
+        raise ValueError(f"{missing} replayed decisions do not match the {split} bank or prices")
     return rows

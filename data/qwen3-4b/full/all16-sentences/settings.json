@@ -1,0 +1,23 @@
+{
+  "model": "qwen3:4b",
+  "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "split": "full",
+  "ollama": "0.40.23",
+  "think": false,
+  "top_logprobs": 5,
+  "encoding": "sentences",
+  "options": {
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 128
+  },
+  "condition": "all16",
+  "bank_sha256": {
+    "runs": "06d8a83d774437544873ce10cb503f2c081581f784a8a0ddba92d3ae85da6411",
+    "manifest": "ba16e16d922aa9b36b0932d316b5722d629548ba2c0f15160da1394d6b3a459b",
+    "answer_key": "76d1c5562f1e81e7b9b94c94c381510dcab6d80345a9d6b29fd3f2d25176282e"
+  },
+  "runner_sha256": "2b237c26a7266d70c62d5b75ad9f0a5dc59c8c25f3dec8e06379b6c495f5e273",
+  "shared_sha256": "b48930013f3b86ac45aacc324ea11b0cccc41da5a917726247ef21976674b16a"
+}

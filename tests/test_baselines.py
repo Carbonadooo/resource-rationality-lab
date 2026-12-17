@@ -76,6 +76,23 @@ class BaselineTests(unittest.TestCase):
             else:
                 self.assertEqual(r["credit"], 1/(6 if r["gate"]=="and" else 4))
 
+    def test_replayed_decisions(self):
+        """A recorded run scores like the policy it copies and must match the bank."""
+        base = [r for r in b.evaluate(Config(pilot_experiments=4), "pilot", (0, 2))
+                if r["policy"] == "Fixed 3"]
+        record = {(r["experiment_id"], r["gate"], 2): (3, r["guess"]) for r in base}
+        rows = b.evaluate(Config(pilot_experiments=4), "pilot", (0, 2), replays={"llm": record})
+        llm = [r for r in rows if r["policy"] == "llm"]
+        self.assertEqual(len(llm), len(record))
+        for r in llm:
+            fixed = next(f for f in base if (f["experiment_id"], f["gate"], f["cost"]) ==
+                         (r["experiment_id"], r["gate"], 2))
+            self.assertEqual((r["stopping_regret"], r["guess"]), (fixed["stopping_regret"], fixed["guess"]))
+            self.assertEqual(r["credit"], float(r["correct"]))
+        with self.assertRaisesRegex(ValueError, "do not match"):
+            b.evaluate(Config(pilot_experiments=4), "pilot", (0, 2),
+                       replays={"llm": {("missing", "and", 2): (0, (0, 1))}})
+
     def test_nonuniform_posterior(self):
         """Uniform tie credit is zero when the true set is outside the MAP tie."""
         rows = b.evaluate(Config(pilot_experiments=10), "pilot", (0,2))

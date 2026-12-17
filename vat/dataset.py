@@ -310,7 +310,9 @@ def main():
         out = args.output / label
         out.mkdir(parents=True, exist_ok=True)
         for name, value in bundle.items():
-            (out / f"{name}.json").write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
+            # Fixed line endings keep bank hashes identical across operating systems.
+            (out / f"{name}.json").write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8",
+                                              newline="\n")
     generated_readme = Path(__file__).resolve().parents[1] / "docs" / "generated-data.md"
     (args.output / "README.md").write_text(generated_readme.read_text(encoding="utf-8"), encoding="utf-8")
 

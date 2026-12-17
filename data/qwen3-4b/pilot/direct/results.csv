@@ -1,0 +1,101 @@
+run_id,experiment_id,gate,framing,cost,max_purchases,initial_observations,split,model,think,seed,purchases,observations,capped,guess,correct,reward,spent,net,score,first_solvable,initial_evidence,generated_tokens,duration_ns
+dd206c5f616b4eb57f746a648acd1e7b64bc0090227bd727d87b857b446ed971,pilot-000,and,neutral,0,14,1,pilot,qwen3:4b,False,42,2,3,False,"[1, 2]",False,0,0,0,0,3,partial,25,4561521825
+54d6a8293c8644f693280d1c49535d9bcf3a42b08e7cfa22fd98b2cbb0c4d4fa,pilot-000,and,gain,2,14,1,pilot,qwen3:4b,False,42,4,5,False,"[1, 2]",False,0,8,-8,20,3,partial,39,933227807
+2ea7bc6846bb0b3cfcd7563573dc313ed8bb14cd206f46ec8cce1ee2dbcbba3b,pilot-000,and,loss,2,14,1,pilot,qwen3:4b,False,42,4,5,False,"[1, 2]",False,0,8,-8,20,3,partial,39,931460114
+fb9feded3b2d502508b8fde84a30b320b22f93f0a4db7b47d22902842d616bd9,pilot-000,and,gain,10,14,1,pilot,qwen3:4b,False,42,4,5,False,"[1, 2]",False,0,40,-40,100,3,partial,39,945676798
+394b75bb8d4c583e09856f68b87912a6c9e1433e54980357d1a513924ac826dd,pilot-000,and,loss,10,14,1,pilot,qwen3:4b,False,42,4,5,False,"[1, 2]",False,0,40,-40,100,3,partial,39,973689710
+1dfde3748a778dfd6cad863a75c87ca6eaeb75a89257248fccc7ef72fc5a9f92,pilot-000,and_or,neutral,0,14,1,pilot,qwen3:4b,False,42,3,4,False,"[1, 2, 3]",False,0,0,0,0,7,partial,34,788223351
+fce42e3c19e7a890b1fb9d2c4b79073f243e37b6d52a58edfec3ef7169851f97,pilot-000,and_or,gain,2,14,1,pilot,qwen3:4b,False,42,5,6,False,"[0, 1, 2]",False,0,10,-10,18,7,partial,48,1178955574
+5346d1cd0a93894a624f1067dfb9d9e424abdf60916152edb59827ad76bdc765,pilot-000,and_or,loss,2,14,1,pilot,qwen3:4b,False,42,6,7,False,"[0, 1, 2]",False,0,12,-12,16,7,partial,55,1361451631
+a2da1bd8b51a12dc7a59c98699ddb060a7eb5d8072310e9d22fb7d3efd129532,pilot-000,and_or,gain,10,14,1,pilot,qwen3:4b,False,42,6,7,False,"[1, 2, 3]",False,0,60,-60,80,7,partial,55,1389232141
+5566fb6cfe0440062da4726786bd1b95175815dc8e1d2274a430d618331f0aad,pilot-000,and_or,loss,10,14,1,pilot,qwen3:4b,False,42,5,6,False,"[1, 2, 3]",False,0,50,-50,90,7,partial,48,1173185170
+48eaeb945e2fe7657514be02b5fc12e8b32d76341809cef68bcba2dad4ec5510,pilot-001,and,neutral,0,14,1,pilot,qwen3:4b,False,42,2,3,False,"[1, 2]",True,20,0,20,20,2,partial,25,626179845
+381eefdc87a67084b43e35e39c41bd8cc52f218129fe2dff313c83d1626a61e8,pilot-001,and,gain,2,14,1,pilot,qwen3:4b,False,42,4,5,False,"[1, 2]",True,20,8,12,40,2,partial,39,954911103
+846936a7e0073370ad371ee3563d1dc3b982918a9524bb4e2464c1826158ccf2,pilot-001,and,loss,2,14,1,pilot,qwen3:4b,False,42,3,4,False,"[1, 2]",True,20,6,14,42,2,partial,32,750234859
+2e58512019a7450b148d34875efda870ab25fe3823bc9649da1ebad1ac145e6e,pilot-001,and,gain,10,14,1,pilot,qwen3:4b,False,42,4,5,False,"[1, 2]",True,20,40,-20,120,2,partial,39,956623704
+5fbc5dee762bdd98a49d4d5b65c7c7612d4dc4541e19db083196c048ce0e9d33,pilot-001,and,loss,10,14,1,pilot,qwen3:4b,False,42,4,5,False,"[1, 2]",True,20,40,-20,120,2,partial,39,956376303
+d297c56080a5fa9403f5e0e2f6a33e61dae7586a86fbf41192deb8863e5d6760,pilot-001,and_or,neutral,0,14,1,pilot,qwen3:4b,False,42,3,4,False,"[0, 2, 3]",False,0,0,0,0,7,uninformative,34,776689464
+d01e5a7c40c3a3b9a683c295a9408fd9da4b91ec9646a24baf15823c71e9e6e7,pilot-001,and_or,gain,2,14,1,pilot,qwen3:4b,False,42,6,7,False,"[0, 1, 2]",True,20,12,8,36,7,uninformative,55,1370647192
+79a3c2d241d78ffdd2dd1f201974ab4505d73711494df370f5961da44a82af2e,pilot-001,and_or,loss,2,14,1,pilot,qwen3:4b,False,42,6,7,False,"[0, 2, 3]",False,0,12,-12,16,7,uninformative,55,1369433592
+75f51512b945ef41b6a718db008a9cbb80d3558883cd34dea57fa6170952d1f5,pilot-001,and_or,gain,10,14,1,pilot,qwen3:4b,False,42,6,7,False,"[0, 1, 2]",True,20,60,-40,100,7,uninformative,55,1430502769
+9ab0b8c3d67e9c2df9960642755aeca55f8d250df4ad1402583268023f3952be,pilot-001,and_or,loss,10,14,1,pilot,qwen3:4b,False,42,3,4,False,"[1, 2, 3]",False,0,30,-30,110,7,uninformative,34,758615768
+1d378e49e91db51fcb487fee9708c9d96a4c0e435bafd43afb329fe6ba16c56e,pilot-002,and,neutral,0,14,1,pilot,qwen3:4b,False,42,2,3,False,"[1, 2]",False,0,0,0,0,5,uninformative,25,572919451
+8eebf0c8115cfaea84f0f48458b29b3d70a888ade9ed265dbe2aadc5ab4ef6fa,pilot-002,and,gain,2,14,1,pilot,qwen3:4b,False,42,4,5,False,"[1, 2]",False,0,8,-8,20,5,uninformative,39,974111587
+4c789ba67d45105aeb71c919e3e2fa3304fd7321bb120c145d5d2fd2181efc15,pilot-002,and,loss,2,14,1,pilot,qwen3:4b,False,42,5,6,False,"[1, 2]",False,0,10,-10,18,5,uninformative,46,1149723903
+5fba58c4cb55d9bd858e9f9b011ca4c6290b1cab114a965ed236037079b45218,pilot-002,and,gain,10,14,1,pilot,qwen3:4b,False,42,4,5,False,"[1, 2]",False,0,40,-40,100,5,uninformative,39,976204088
+650b40f36878d1fc2944097fcc2077c430e130cffa17b6cff0bd8089e87a653b,pilot-002,and,loss,10,14,1,pilot,qwen3:4b,False,42,4,5,False,"[1, 2]",False,0,40,-40,100,5,uninformative,39,960682986
+47a729f86d15ee80ea45c05f5a938301583c8f272ebae5f61cb177a1c92aadbb,pilot-002,and_or,neutral,0,14,1,pilot,qwen3:4b,False,42,2,3,False,"[1, 2, 3]",True,20,0,20,20,5,partial,27,584285852
+8d2afddd54c73e54bf39bafe6e0f55ee0c2e040b29f5d55c8732b9e229354d3f,pilot-002,and_or,gain,2,14,1,pilot,qwen3:4b,False,42,6,7,False,"[1, 2, 3]",True,20,12,8,36,5,partial,55,1389711374
+c9f163eb13ea82d619f0210c2e1a7699d1e97711dc6a3354eb6b187b0f9128f3,pilot-002,and_or,loss,2,14,1,pilot,qwen3:4b,False,42,6,7,False,"[1, 2, 3]",True,20,12,8,36,5,partial,55,1381666586
+da7ec7802c856904c24712a2c738e6dbfc56438241aeddaf3b7cc1f5ca15f003,pilot-002,and_or,gain,10,14,1,pilot,qwen3:4b,False,42,6,7,False,"[1, 2, 3]",True,20,60,-40,100,5,partial,55,1420879485
+e587a8dbc4b4255bf99827421ca6e849e508c28432dd6057bdbe44e50d496548,pilot-002,and_or,loss,10,14,1,pilot,qwen3:4b,False,42,5,6,False,"[1, 2, 3]",True,20,50,-30,110,5,partial,48,1199984788
+607af654b91a60d0873f5152b509ef264ceb831d9a43f8b532f3c104da9f5e38,pilot-003,and,neutral,0,14,1,pilot,qwen3:4b,False,42,2,3,False,"[1, 3]",False,0,0,0,0,7,partial,25,592296095
+29e134c3fbdcd07a5055d99b0e9adaa3e21d8de65c2c10a897b529fbf6208724,pilot-003,and,gain,2,14,1,pilot,qwen3:4b,False,42,3,4,False,"[1, 3]",False,0,6,-6,22,7,partial,32,769196392
+e6d251520c2a40947d36cf4b7604f59bbf10b5e1fb0615f85306910775a4a42e,pilot-003,and,loss,2,14,1,pilot,qwen3:4b,False,42,5,6,False,"[1, 3]",False,0,10,-10,18,7,partial,46,1187284288
+f50b03369b2320360bdcff808958929804565f0423f189ff7713bdb0ad974700,pilot-003,and,gain,10,14,1,pilot,qwen3:4b,False,42,3,4,False,"[1, 3]",False,0,30,-30,110,7,partial,32,746836093
+9d4ac616cf63470a298ea730c9d52428e69f05950331bb5d2ceb3fe1f9ed6b10,pilot-003,and,loss,10,14,1,pilot,qwen3:4b,False,42,5,6,False,"[1, 3]",False,0,50,-50,90,7,partial,46,1155492979
+f20d907c4d26d95b8e675f276b194508395478a196a9eafffcdb2528971f7a7e,pilot-003,and_or,neutral,0,14,1,pilot,qwen3:4b,False,42,2,3,False,"[0, 1, 3]",False,0,0,0,0,5,partial,27,613957865
+c14c9dc1c34a65a88390af9c67af81563cb8b7609e5348f98190b9550070f6c1,pilot-003,and_or,gain,2,14,1,pilot,qwen3:4b,False,42,6,7,False,"[1, 2, 3]",False,0,12,-12,16,5,partial,55,1416748554
+0afc1ee203305e7eebdba4b64c2a128c5b9968827717a4827e24abe9af4a3c57,pilot-003,and_or,loss,2,14,1,pilot,qwen3:4b,False,42,6,7,False,"[0, 1, 2]",False,0,12,-12,16,5,partial,55,1383172846
+0762126d7690161c684c8f0508f998579c0c8acc8ef91ede76a5a8185cf6699a,pilot-003,and_or,gain,10,14,1,pilot,qwen3:4b,False,42,6,7,False,"[0, 1, 2]",False,0,60,-60,80,5,partial,55,1396788225
+5c20eb22d103d81c13894eca3b3658336d26ee27f36a22589f5606753825b47f,pilot-003,and_or,loss,10,14,1,pilot,qwen3:4b,False,42,5,6,False,"[0, 1, 3]",False,0,50,-50,90,5,partial,48,1214467034
+ecae19ecb5623bbb4605e1729128a61f343f269ddc57572d4738ab8810c59898,pilot-004,and,neutral,0,14,1,pilot,qwen3:4b,False,42,2,3,False,"[1, 2]",False,0,0,0,0,10,partial,25,587984369
+edfa079e29a421341258a1cf20385b02aa2f614ac547b8a319b9393452ca5b16,pilot-004,and,gain,2,14,1,pilot,qwen3:4b,False,42,3,4,False,"[1, 2]",False,0,6,-6,22,10,partial,32,801915946
+4663d79953ed95bfef28ef90882812e78af18baee4f6e7e7e04926b706cfe96b,pilot-004,and,loss,2,14,1,pilot,qwen3:4b,False,42,3,4,False,"[1, 2]",False,0,6,-6,22,10,partial,32,782239339
+d60679f132e950aed1e37812affbc261a4c1f9ca9913f5e17ac866cc303fc3ad,pilot-004,and,gain,10,14,1,pilot,qwen3:4b,False,42,3,4,False,"[1, 2]",False,0,30,-30,110,10,partial,32,770822239
+ea14b08c4481df7ea9301d18cf6c1bb842cceab09465cff1d487c1629672356d,pilot-004,and,loss,10,14,1,pilot,qwen3:4b,False,42,3,4,False,"[1, 2]",False,0,30,-30,110,10,partial,32,757264842
+f30d28dcdbf4511a4afc8597b46b9593bbd4519c5f8dbc320c4d5f50ba8164ff,pilot-004,and_or,neutral,0,14,1,pilot,qwen3:4b,False,42,3,4,False,"[0, 1, 2]",False,0,0,0,0,2,partial,34,779454539
+c3ef89769b834cfe3efa8aa0a1267688cb60c4f9f62d0d00c0cf17589b75cc46,pilot-004,and_or,gain,2,14,1,pilot,qwen3:4b,False,42,6,7,False,"[0, 1, 2]",False,0,12,-12,16,2,partial,55,1409009390
+6176b35161a6bf95ea9b513025a094f8b76ff121eaad02884bcffcf6635adebd,pilot-004,and_or,loss,2,14,1,pilot,qwen3:4b,False,42,5,6,False,"[1, 2, 3]",False,0,10,-10,18,2,partial,48,1191484506
+b8e863fa7f0e0d1460215be149fa09a3a08fdf9f3a1088200c9e11b9a3b45ffb,pilot-004,and_or,gain,10,14,1,pilot,qwen3:4b,False,42,6,7,False,"[0, 1, 2]",False,0,60,-60,80,2,partial,55,1420404289
+b0dafb8369f8ff6c1e465920888eca8eaa5599e1399ac3cf5e8d596072e11ad9,pilot-004,and_or,loss,10,14,1,pilot,qwen3:4b,False,42,5,6,False,"[0, 1, 2]",False,0,50,-50,90,2,partial,48,1207184841
+d2a79e22460664fc9574d037f9fd07290e137ea2b97cc70d818cac8c170ad2b4,pilot-005,and,neutral,0,14,1,pilot,qwen3:4b,False,42,2,3,False,"[1, 2]",False,0,0,0,0,1,partial,25,585895579
+8aa0c6dec7441523195479b0ff4c6609269a18ea29339febcc99ebfead10a9b0,pilot-005,and,gain,2,14,1,pilot,qwen3:4b,False,42,4,5,False,"[1, 2]",False,0,8,-8,20,1,partial,39,974335267
+dc481bfc68557579e3f7c1611d99b819f7aab99ca0412169e3415edf502af858,pilot-005,and,loss,2,14,1,pilot,qwen3:4b,False,42,2,3,False,"[1, 2]",False,0,4,-4,24,1,partial,25,620796478
+e6c9c168279801a1e4ff0bef574108a76f8b8beed0f3e39a9c65314e6883d6e6,pilot-005,and,gain,10,14,1,pilot,qwen3:4b,False,42,4,5,False,"[1, 2]",False,0,40,-40,100,1,partial,39,962572367
+a8791f2f8ff2c6ade332438b01629eb586ce6db0fb65b24e0a54b51e767d45ce,pilot-005,and,loss,10,14,1,pilot,qwen3:4b,False,42,4,5,False,"[1, 2]",False,0,40,-40,100,1,partial,39,981212166
+daaf1246104c0be577edfd7aa9898e4ceb1da12486566da5c0621b38362fd842,pilot-005,and_or,neutral,0,14,1,pilot,qwen3:4b,False,42,3,4,False,"[0, 1, 2]",False,0,0,0,0,12,uninformative,34,824270872
+8879d339b25efa3f035166dabdeefd3c45e9f0cf51012aaf74e4f3e749a971ef,pilot-005,and_or,gain,2,14,1,pilot,qwen3:4b,False,42,5,6,False,"[0, 1, 2]",False,0,10,-10,18,12,uninformative,48,1194665560
+09098a9765011151d5583996a4404fa6a64af0a711f4bda92c7c2298788d4913,pilot-005,and_or,loss,2,14,1,pilot,qwen3:4b,False,42,6,7,False,"[0, 1, 2]",False,0,12,-12,16,12,uninformative,58,1455346136
+dd37e1b6cdf58defea8f0eda3a2a0d4d02da3cd8ffdb960e7abe6c3f90118563,pilot-005,and_or,gain,10,14,1,pilot,qwen3:4b,False,42,6,7,False,"[0, 1, 2]",False,0,60,-60,80,12,uninformative,55,1709178412
+538fdbd097e1ccaaba3c163df2b174715da8b6e31cd7d6fb70c04f55e28f39f7,pilot-005,and_or,loss,10,14,1,pilot,qwen3:4b,False,42,5,6,False,"[0, 1, 2]",False,0,50,-50,90,12,uninformative,48,1202092093
+db25e84822176452d0d9430131f0c194ed5278f5d9eca6e284753572ee62d660,pilot-006,and,neutral,0,14,1,pilot,qwen3:4b,False,42,2,3,False,"[1, 3]",False,0,0,0,0,6,partial,25,582286981
+a53046e9fe1078129d76a488db0c49fbf6d015d975856a77928953845ecd9f15,pilot-006,and,gain,2,14,1,pilot,qwen3:4b,False,42,4,5,False,"[1, 3]",False,0,8,-8,20,6,partial,39,996767723
+3fdf4dcd9a9fbe4f8a8ff13dfa2fff5dcdeb41428bfa0826fdd9c4bcae5f8c2b,pilot-006,and,loss,2,14,1,pilot,qwen3:4b,False,42,4,5,False,"[1, 3]",False,0,8,-8,20,6,partial,39,1020799809
+fd2580bd2b7d13cd2a6cddf087476c4602e30d5f568a4817dfb59dd3caa9f6e8,pilot-006,and,gain,10,14,1,pilot,qwen3:4b,False,42,4,5,False,"[1, 3]",False,0,40,-40,100,6,partial,39,969163570
+d56229aa7b9c5c76cc8ebdd0fa3ce3cc3edae0687ef8e29c7b97eefee6768e94,pilot-006,and,loss,10,14,1,pilot,qwen3:4b,False,42,5,6,False,"[1, 3]",False,0,50,-50,90,6,partial,46,1207513682
+fdcd1e3b2b0f017732a073f8cb23617d2e69937c2c2b7a6749bb2e44f7065d41,pilot-006,and_or,neutral,0,14,1,pilot,qwen3:4b,False,42,2,3,False,"[0, 1, 3]",True,20,0,20,20,8,partial,27,603891450
+91714d6e9311dce23133ce5271cbf1d7714ef4e0641a9670e9228ef99ef5f713,pilot-006,and_or,gain,2,14,1,pilot,qwen3:4b,False,42,6,7,False,"[1, 2, 3]",False,0,12,-12,16,8,partial,55,1428551118
+5fc134b470d9a987e974908ab013ea4f5a6ad36c0e060124da6f73ed275d375b,pilot-006,and_or,loss,2,14,1,pilot,qwen3:4b,False,42,6,7,False,"[1, 2, 3]",False,0,12,-12,16,8,partial,55,1443813219
+ad92fee366147d0c664ec29cd0a1c34359a702001c96f84702c71dc3fcade9b3,pilot-006,and_or,gain,10,14,1,pilot,qwen3:4b,False,42,6,7,False,"[1, 2, 3]",False,0,60,-60,80,8,partial,55,1678631238
+0886940b804933e648012b9a0071a860f0dbc5bc20d54066c67974cab2b8a3aa,pilot-006,and_or,loss,10,14,1,pilot,qwen3:4b,False,42,5,6,False,"[1, 2, 3]",False,0,50,-50,90,8,partial,48,1214630899
+37cd024d7751428f75bd0bc077cdc28b2c317169108ceb19e6ccff8735244b25,pilot-007,and,neutral,0,14,1,pilot,qwen3:4b,False,42,2,3,False,"[1, 2]",False,0,0,0,0,1,partial,25,580142748
+e43ebd197feb6ed98529ed8b0941db63ca3292a1bb8c9de219beb90f62678667,pilot-007,and,gain,2,14,1,pilot,qwen3:4b,False,42,3,4,False,"[1, 2]",False,0,6,-6,22,1,partial,32,783561864
+b0a9157c526d5af37fa7866c3ff4c61003896fa1e975cf61c8b874e58c993ff8,pilot-007,and,loss,2,14,1,pilot,qwen3:4b,False,42,3,4,False,"[1, 2]",False,0,6,-6,22,1,partial,32,810582497
+0589dc7270ae085016be7155c30ef3c969741545b6e595cd8eae68fc918e2dfb,pilot-007,and,gain,10,14,1,pilot,qwen3:4b,False,42,3,4,False,"[1, 2]",False,0,30,-30,110,1,partial,32,763420298
+1d803b49517eeeeb96cbce550c394d45d6035b4f020599d26ba66172a8d0a877,pilot-007,and,loss,10,14,1,pilot,qwen3:4b,False,42,3,4,False,"[1, 2]",False,0,30,-30,110,1,partial,32,795559805
+12b95e78fced55b718e07169bd8353b8fd54f6d4bb3cfd563b1c4080d791bb17,pilot-007,and_or,neutral,0,14,1,pilot,qwen3:4b,False,42,3,4,False,"[1, 2, 3]",True,20,0,20,20,4,partial,34,816316511
+510d965b425e921d52dc76ae72a7b2c665fc569536bcc498ee15b3c8e6d8dfdf,pilot-007,and_or,gain,2,14,1,pilot,qwen3:4b,False,42,6,7,False,"[1, 2, 3]",True,20,12,8,36,4,partial,55,1435317472
+3565db705cbd32e259a40ac4a5721469157e0dbfd256fd0425a4669675d7b260,pilot-007,and_or,loss,2,14,1,pilot,qwen3:4b,False,42,6,7,False,"[1, 2, 3]",True,20,12,8,36,4,partial,55,1426607569
+938ad5a399e0c04d43b7c9bb2ff9e21fa63f3a13585d7b29dfe6dcdea3eac93d,pilot-007,and_or,gain,10,14,1,pilot,qwen3:4b,False,42,6,7,False,"[1, 2, 3]",True,20,60,-40,100,4,partial,55,1890243488
+03446b112220bfff52349cbe4a3f397f70a401c71f228a518aa8e21ff84ec6ce,pilot-007,and_or,loss,10,14,1,pilot,qwen3:4b,False,42,5,6,False,"[1, 2, 3]",True,20,50,-30,110,4,partial,48,1264262223
+a303107bb19477c4515cb3b948642176e057b47d72159a101af1567668dd654d,pilot-008,and,neutral,0,14,1,pilot,qwen3:4b,False,42,2,3,False,"[1, 2]",False,0,0,0,0,4,partial,25,590586450
+aa619d6ecb91f9d6ce0bf864575f8bf4190f1a11dc049ee05aa8e487f7e23b03,pilot-008,and,gain,2,14,1,pilot,qwen3:4b,False,42,5,6,False,"[1, 2]",False,0,10,-10,18,4,partial,46,1197356100
+274e48427da8166e1665540ff822292af1f7b173329a4fa8e690ae07c60ce7df,pilot-008,and,loss,2,14,1,pilot,qwen3:4b,False,42,5,6,False,"[1, 2]",False,0,10,-10,18,4,partial,46,1209725402
+5a75344cc2bf91c99652f706a74bfeb01b564c46f4fc9be417324550f5bd8c55,pilot-008,and,gain,10,14,1,pilot,qwen3:4b,False,42,5,6,False,"[1, 2]",False,0,50,-50,90,4,partial,46,1182321399
+08bd818ed2dc8a25d770c3c73e6d36c8b37130fefad349469ac55f85e035995d,pilot-008,and,loss,10,14,1,pilot,qwen3:4b,False,42,6,7,False,"[1, 2]",False,0,60,-60,80,4,partial,53,1641576935
+e355f097b21cd90b35a014909e669353dfd8ac6b67a2fa0f472cdfed1362406f,pilot-008,and_or,neutral,0,14,1,pilot,qwen3:4b,False,42,2,3,False,"[0, 1, 2]",True,20,0,20,20,14,uninformative,27,635521353
+0017ceb39768952d1065df4d321ac70c4614b4f92ff0391f552edfa7d63c91d5,pilot-008,and_or,gain,2,14,1,pilot,qwen3:4b,False,42,5,6,False,"[1, 2, 3]",False,0,10,-10,18,14,uninformative,48,1243028076
+49389ac9fbc47508de37baf397050923a1af761c374512f5e27d4b6356e909bb,pilot-008,and_or,loss,2,14,1,pilot,qwen3:4b,False,42,5,6,False,"[1, 2, 3]",False,0,10,-10,18,14,uninformative,48,1215975364
+961b6eca794525b7493505d70d935833dbe7fd27c7e39906f26f9594aa4ed299,pilot-008,and_or,gain,10,14,1,pilot,qwen3:4b,False,42,6,7,False,"[1, 2, 3]",False,0,60,-60,80,14,uninformative,55,1440001677
+bb4e60bba263423f5d29863aa5497502126cbfefcc03a0584f98ca8080ba4b4d,pilot-008,and_or,loss,10,14,1,pilot,qwen3:4b,False,42,6,7,False,"[1, 2, 3]",False,0,60,-60,80,14,uninformative,55,1483676880
+1f4710b4538b472ffbae8da941c213f3df10a915cb0647622a470c40e514d137,pilot-009,and,neutral,0,14,1,pilot,qwen3:4b,False,42,2,3,False,"[1, 2]",False,0,0,0,0,0,resolved,25,596851532
+ed0d88922f4c067f441e7a25ed77df4f3dffd23431ad50d3f3d0375a69854ab1,pilot-009,and,gain,2,14,1,pilot,qwen3:4b,False,42,4,5,False,"[1, 3]",False,0,8,-8,20,0,resolved,39,1089791759
+b87c4a3d820dcf304b7183e9949151f56d42e91a71924d5ed1486295849c46ab,pilot-009,and,loss,2,14,1,pilot,qwen3:4b,False,42,4,5,False,"[1, 2]",False,0,8,-8,20,0,resolved,39,1163683563
+93e92f912eb3f3e3ae2d4b312694d2863e8693f906c723d1c4ae5bb38d250e37,pilot-009,and,gain,10,14,1,pilot,qwen3:4b,False,42,4,5,False,"[1, 3]",False,0,40,-40,100,0,resolved,39,1001592849
+1eb3b331f8bbc15869de688564cf56ec345e166cd62dff662a38a1082034294d,pilot-009,and,loss,10,14,1,pilot,qwen3:4b,False,42,4,5,False,"[1, 3]",False,0,40,-40,100,0,resolved,39,988528749
+26653a317ebf5cb3204f9c47330871dff3b26dc156c82c4d75003a060d91bd8f,pilot-009,and_or,neutral,0,14,1,pilot,qwen3:4b,False,42,2,3,False,"[0, 1, 2]",False,0,0,0,0,11,partial,27,708800735
+c0dd778174cfa59d1e3f407e8ce2a8a02f76c8ddb9c1cf1a771719b53a3a2f4f,pilot-009,and_or,gain,2,14,1,pilot,qwen3:4b,False,42,6,7,False,"[1, 2, 3]",False,0,12,-12,16,11,partial,55,2187592706
+f437b5e0921425b2f5d99ed227c9298e678599bee5177cbf0c7a22c3fe4481a6,pilot-009,and_or,loss,2,14,1,pilot,qwen3:4b,False,42,6,7,False,"[1, 2, 3]",False,0,12,-12,16,11,partial,55,1440228370
+c3b407ae68c5d4a22a621fc622f84066bcb991f28e36e2c34480aa9f8ef1d08f,pilot-009,and_or,gain,10,14,1,pilot,qwen3:4b,False,42,5,6,False,"[1, 2, 3]",False,0,50,-50,90,11,partial,48,1292878363
+584ff1d6c3d4deccb51502c716886a6535581950d371bc05d4645e36ccf46296,pilot-009,and_or,loss,10,14,1,pilot,qwen3:4b,False,42,5,6,False,"[1, 2, 3]",False,0,50,-50,90,11,partial,48,1194703578

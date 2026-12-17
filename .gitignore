@@ -5,3 +5,9 @@ logs/
 .DS_Store
 *.tar.gz
 generated/
+# Keep per-decision traces local. Share each batch's summary and settings.
+/data/qwen3-4b/**
+!/data/qwen3-4b/**/
+!/data/qwen3-4b/*/*/results.csv
+!/data/qwen3-4b/*/*/settings.json
+/data/qwen3-4b-archive/

@@ -69,9 +69,124 @@ New games use 6–16 variables. The default shuffles all 64 six-bit rows. Each p
 
 Use `--opening` in place of the filename to evaluate the default game before the first purchase. The exact policy compares guessing, stopping, and buying under uniform sampling without replacement. Larger tasks with many plausible pairs can take substantially longer. Earlier fixed-price logs are scored under their original sampling rules.
 
-## TODO
+## Unattended Qwen3-4B runs (WSL)
 
-- [ ] Automate LLM API calls so a model can play a full game from the initial observations to its final decision.
+Generate the matched dataset as described below. With the local Ollama user
+service and `qwen3:4b` installed, launch from the repository root.
+
+```sh
+./run-experiments.sh
+journalctl --user -fu vat-qwen
+```
+
+The first command starts Ollama and schedules all 1,000 full conditions as a
+background user service. The second follows progress. Ctrl+C stops following
+the log. Keep WSL and the user session running and prevent the laptop from
+sleeping. Stop the batch with `systemctl --user stop vat-qwen`. Repeat the same
+launch command to resume after interruption. Only one launcher job runs at a time.
+For foreground execution with Ollama already running, use
+`python3 -m vat.run_local` on Linux with the same options.
+
+- `./run-experiments.sh --split pilot` runs the separate 100-condition pilot.
+- Add `--limit 10` to process ten unfinished conditions. Remove it to finish the bank.
+- Experimental `--think` uses a separate output directory and budget forcing
+  (see below). Set the reasoning budget per decision with `--think-budget N`
+  (default 4,096). Larger GPUs should use more; see
+  [RUN_QWEN_THINKING.md](RUN_QWEN_THINKING.md).
+- Use `--output PATH` for a fresh batch if changing settings or code.
+
+The default directory is `data/qwen3-4b/full/direct/`. The split and mode
+change to `pilot` and `think` when selected. Each batch's `results.csv` and
+`settings.json` are committed. Per-decision `runs/` and `reasoning/` files stay
+local and are ignored by Git.
+
+- `results.csv` has one row per completed condition, refreshed every ten runs
+  and on normal exit. Join by `run_id` or compare paired conditions by
+  `experiment_id` and `gate`. `purchases` excludes the free prefix. `correct`
+  scores the exact unordered set. `net` is answer reward minus spending, as in
+  the baselines. `score` also includes the maximum unspent allocation (cap × cost).
+- `runs/<run_id>.json` checkpoints each action, prompt, timestamp, token counts
+  and duration. The final result includes private diagnostic fields. Keep these
+  files out of model inputs. A restart rebuilds the CSV from these checkpoints.
+- `reasoning/<run_id>.json` keeps every model reply for the run, including
+  truncated, malformed and retried attempts. Each attempt stores the prompt,
+  its `status`, the generated reasoning (`thinking`), the final answer text
+  (`content`), Ollama's `done_reason`, token counts, durations in nanoseconds,
+  and parallel `tokens`, `logprobs` and `top_logprobs` lists (top 5 per token).
+  Tokens cover reasoning, then the answer. Ollama omits the think tags, so the
+  list is two or three tokens shorter than `generated_tokens`. `thinking_tokens`
+  counts the leading reasoning tokens. Each decision in `runs/` records its
+  `attempt` index. These files contain no answers or unrevealed rows.
+  A thinking attempt is about 0.5 MB.
+  Log probabilities appear to reflect the model's distribution before the
+  structured-output constraint (alternatives can include illegal tokens such as
+  switch `4`). Treat them as relative preferences, not calibrated confidence.
+  Generated reasoning is behavioral evidence and may not faithfully describe
+  the model's internal computation.
+- `settings.json` pins model digest, Ollama version, GPU and driver, decoding
+  options and hashes of the bank and runner. The runner rejects incompatible resumes.
+- `failures.jsonl` records malformed or truncated replies when present. They
+  remain unscored and pending for the next launch. Check the final completed
+  count in the journal. Persistent connection failures stop the batch after retries.
+
+Each decision is a fresh local request with only the task rule, payoff wording,
+budget and revealed rows. Structured output allows a purchase while budget
+remains or any legal switch set. The model receives no feedback about prior
+scores. The default uses temperature zero, seed 42, thinking off, 4,096 context
+tokens and a 128-token reply limit. The model seed is independent of task
+generation. Fixed settings do not guarantee identical outputs across hardware
+or runtime versions, so run every thinking batch on one machine.
+
+Thinking mode uses Qwen3's recommended sampler (temperature 0.6, top_p 0.95,
+top_k 20, seed 42) with a context of the budget plus 1,024 tokens. If the
+reasoning exhausts the budget before an answer, the runner closes it and asks
+for the answer in a second request that continues from the truncated reasoning
+with a short note to answer now (budget forcing). Forced decisions are scored
+but flagged: each decision has `forced`, `results.csv` has `forced_answers`,
+and the reasoning file stores the second request under `forced`. Report the
+forced rate with accuracy and compare forced and natural answers separately.
+
+### Full-information reasoning baseline
+
+From the repository root in WSL, run `./run-reasoning.sh` for the 20 pilot
+puzzles or `./run-reasoning.sh --split full` for all 200 full puzzles.
+The launcher starts Ollama and prints progress in the current terminal.
+Repeat the command to resume. Use `--limit 2` to try two unfinished puzzles.
+
+Each puzzle presents all 16 rows in its original order for free. The model
+makes one forced guess. There is no purchase decision or repeated gain/loss
+condition. Switch labels and direct decoding match the local pilot (thinking
+off, temperature 0, seed 42). Score the exact switch set irrespective of OR
+role, with the bank's correct and wrong rewards and zero spending.
+Use accuracy as the primary measure. The shared CSV field `capped` is always
+true because this control allows zero purchases.
+
+Results go to `data/qwen3-4b/<split>/all16/results.csv`, alongside settings
+and individual run records. Match to the purchase experiment by `split`,
+`experiment_id` and `gate`. Each baseline result has its own run ID and
+corresponds to five purchase conditions for the same puzzle.
+
+For thinking mode, run `./run-reasoning.sh --think` for the pilot or
+`./run-reasoning.sh --think --split full` for the full bank.
+Results go to `data/qwen3-4b/<split>/all16-think/results.csv`.
+The prompts, evidence, scoring and seed stay the same. This mode uses the
+thinking sampler and budget forcing described above, with a default budget of
+7,168 reasoning tokens (`--think-budget N`). Comparisons with direct mode
+therefore also reflect different sampling and token budgets. Report the
+forced rate with accuracy.
+
+### Plain-sentence encoding
+
+Add `--encoding sentences` to either runner to show the same evidence as
+English sentences instead of a 0/1 table, for example "Switches one and three
+are activated, switches two and four are not, and the activator is on." Switches
+are named one to four in the rule, the evidence and the answer choices
+(`guess one three`). Guesses are mapped back to indices 0–3 before scoring.
+Puzzles, row order, payoffs, seed and decoding options are unchanged, so results
+pair with the default by `experiment_id`, `gate`, `framing` and `cost`. Run IDs
+are hashed with the encoding, and results go to directories with a `-sentences`
+suffix, such as `full/direct-sentences/` or `full/all16-sentences/`. The default
+`digits` encoding reproduces the original prompts exactly.
 
 ## Notebook format and matched VAT dataset
 
@@ -164,6 +279,15 @@ wrong-answer reward, minus cost times purchases. This removes the framing
 endowment. The separate `guess`, `correct` and `net` fields preserve a single
 realization, with seeded uniform tie draws shared across prices and policies
 at the same prefix. Use actual outcomes for human and model submissions.
+`answer_probability` is the posterior probability of the submitted answer.
+Zero means the revealed rows already ruled it out.
+
+`evaluate(..., replays={label: {(experiment_id, gate, cost): (purchases, guess)}})`
+scores recorded decisions, such as the local Qwen runs, at the same states as
+the policies. Prices without a record are skipped. Records that do not match
+the bank raise an error. `notebooks/baseline-heuristics.ipynb` replays every
+complete batch in `data/qwen3-4b/<split>/` this way. Gain and loss framings
+become separate policies sharing the neutral zero-price condition.
 
 Regret adds the conditional expected loss of each decision along the observed
 path. Each buy or stop is compared with the optimal action at that state.
