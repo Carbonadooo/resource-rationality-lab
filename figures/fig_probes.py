@@ -51,14 +51,17 @@ def main():
         for i, df in enumerate((raw, resid)):
             ax = axes[i, j]
             t = df[df.target == name]
+            t = t[(t.layer >= 1) | (t.source == "surface")]  # layer 0 is the token embedding: identical decision token, R^2 = 0
             act = t[t.source == "activations"].sort_values("layer")
             shuf = t[t.source == "shuffled"].sort_values("layer")
             ax.plot(shuf.layer, shuf.score, color=style.REF, ls=":", lw=1.0)
             if i == 0:
                 ax.axhline(t[t.source == "surface"].score.iloc[0], color="black", ls="--", lw=0.9)
             ax.plot(act.layer, act.score, color=blue, lw=1.2)
-            ax.set_xlim(0, 36)
-            ax.set_xticks([0, 12, 24, 36])
+            ax.set_xlim(1, 36)
+            ax.set_xticks([1, 12, 24, 36])
+            if j == 0:
+                style.letter(ax, "ab"[i], x=-0.42)
             if i == 0:
                 ax.set_title(SHORT[name])
             else:
@@ -91,7 +94,7 @@ def encoded_vs_used():
     sns.barplot(data=d, x="quantity", y="r2", hue="measure",
                 palette=[style.COLORS["Qwen3-4B"], "0.25"], width=0.7, ax=ax)
     for c in ax.containers:
-        ax.bar_label(c, fmt="%.2f", fontsize=6.5, padding=1)
+        ax.bar_label(c, fmt="%.2f", fontsize=6, padding=1)
     ax.set_xlabel("")
     ax.set_ylabel("$R^2$ after removing\nsurface features")
     ax.set_ylim(0, 0.4)

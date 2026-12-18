@@ -61,10 +61,12 @@ def main():
             ax = axes[r, c]
             for k, (w, mk) in enumerate((("gain", "o"), ("loss", "s"))):
                 style.points(ax, df[(df.gate == gate) & (df.framing == w)], "cost", [2, 10],
-                             offset=(k - 0.5) * 0.2, color=style.COLORS[w], marker=mk)
+                             offset=(k - 0.5) * 0.6, color=style.COLORS[w], marker=mk, numeric=True)
+            ax.set_xlim(0, 12)
+            style.letter(ax, "abcd"[2 * r + c], x=-0.3)
             for i, cost in enumerate((2, 10)):
                 best = opt[(opt.gate == gate) & (opt.cost == cost)]["purchases"].mean()
-                ax.plot([i - 0.3, i + 0.3], [best, best], color="black", ls="--", lw=0.9)
+                ax.plot([cost - 1, cost + 1], [best, best], color="black", ls="--", lw=0.8)
             if r == 0:
                 ax.set_title(title)
             ax.set_xlabel("Price per row (points)" if r == 1 else "")

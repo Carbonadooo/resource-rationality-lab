@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure style moodboard</title>
+<meta name="claude:search" content="A moodboard for choosing the figure style of a cognitive science paper: fourteen reference figures from published cognitive science and language-model probing papers with links and style notes, and the same draft figure rendered in six common paper house styles for side-by-side comparison. Plain black on white.">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#000;font:16px/1.55 Helvetica,Arial,sans-serif;overflow-x:clip}
+header,section{max-width:1000px;margin:0 auto;padding:0 20px}
+header{padding-top:36px;padding-bottom:18px;border-bottom:1px solid #000}
+h1{font-size:28px;line-height:1.2;margin:0 0 10px}
+h2{font-size:21px;margin:0 0 8px}
+h3{font-size:16px;margin:18px 0 4px}
+p,li{max-width:78ch}
+p{margin:0 0 8px}
+section{padding-top:26px;padding-bottom:22px;border-bottom:1px solid #ccc}
+nav .scroll{max-width:1000px;margin:0 auto;padding:8px 20px;display:flex;gap:16px;overflow-x:auto;font-size:14px;border-bottom:1px solid #ccc}
+nav a{flex:none;color:#000}
+figure{margin:10px 0 22px}
+figure img{display:block;width:100%;height:auto;border:1px solid #eee}
+figcaption{font-size:14px;margin-top:6px}
+figcaption b{font-size:15px}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px 28px}
+.ref{border-top:1px solid #ddd;padding-top:8px;font-size:14px}
+.ref a{color:#000;font-weight:600}
+.ref .t{color:#444}
+.tag{display:inline-block;font-size:12px;border:1px solid #999;border-radius:3px;padding:0 5px;margin-right:4px}
+ol,ul{padding-left:22px}
+li{margin:4px 0}
+table{border-collapse:collapse;font-size:14px}
+td,th{padding:5px 14px 5px 0;text-align:left;border-bottom:1px solid #ddd;vertical-align:top}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<header>
+<h1>Figure style moodboard: our figures should be sans-serif</h1>
+<p>Fourteen published figures close to our content (cognitive science against an optimal model, layer-by-layer probing, language models in psychology paradigms), and our own figure drawn in six common paper styles. Pick a specimen, or mix, and I'll apply it to every figure.</p>
+</header>
+<nav><div class="scroll"><a href="#diagnosis">Why ours feels off</a><a href="#specimens">Our figure in six styles</a><a href="#references">Reference figures</a><a href="#proposal">Proposed house style</a></div></nav>
+
+<section id="diagnosis">
+<h2>Why our drafts feel off</h2>
+<ol>
+<li><b>Serif text inside the plots.</b> Nearly every reference uses a sans-serif (Arial, Helvetica, or matplotlib's DejaVu Sans) in figures, even when the body is Times. This includes a CogSci 2018 paper set in cogsci.sty. Only two probing papers used serif figure text, and one of those looks dated.</li>
+<li><b>Price axis spacing.</b> Prices 0, 2 and 10 are evenly spaced and joined by lines, which suggests a linear scale.</li>
+<li><b>Layer 0 artifact.</b> The embedding layer scores R² ≈ 0, so each probe curve starts with a vertical jump. Start curves at layer 1, or mark layer 0 separately.</li>
+<li><b>No panel letters.</b> Most references use bold single letters (A, B or a, b) so the caption and text can point at panels.</li>
+</ol>
+</section>
+
+<section id="specimens">
+<h2>Our figure in six house styles</h2>
+<p>Same data in every specimen: rows bought by price for AND and AND–OR, then the residual probe R² by layer for answer entropy and value of buying.</p>
+<figure><img src="nature.png" alt="Specimen in Nature style"><figcaption><b>1. Nature / Science.</b> Helvetica 7 pt, bold lowercase panel letters, no panel titles, thin axes, colorblind palette. Closest to Centaur (Nature 2025) and Rothe et al.</figcaption></figure>
+<figure><img src="ggplot_classic.png" alt="Specimen in ggplot2 classic style"><figcaption><b>2. ggplot2 theme_classic.</b> Arial, L-shaped axes, no grid, legend at right. Common in psychology (e.g. Coda-Forno et al.).</figcaption></figure>
+<figure><img src="ggplot_bw.png" alt="Specimen in ggplot2 bw style"><figcaption><b>3. ggplot2 theme_bw.</b> Boxed panels, grey facet strips, light grid. Rothe, Lake &amp; Gureckis use this look.</figcaption></figure>
+<figure><img src="ml_whitegrid.png" alt="Specimen in ML whitegrid style"><figcaption><b>4. ML conference matplotlib.</b> seaborn whitegrid, sans, tab10 colours, boxed legend. Typical of NeurIPS/ICLR probing papers (Gurnee &amp; Tegmark, Hewitt &amp; Liang).</figcaption></figure>
+<figure><img src="current.png" alt="Specimen in current Times style"><figcaption><b>5. Current draft.</b> seaborn paper, ticks, Times. For comparison.</figcaption></figure>
+<figure><img src="scienceplots.png" alt="Specimen in SciencePlots style"><figcaption><b>6. SciencePlots.</b> Serif, inward ticks on all four sides, minor ticks. A physics/IEEE convention, rare in our field.</figcaption></figure>
+</section>
+
+<section id="references">
+<h2>Reference figures</h2>
+<p>Links go to open copies. The style notes come from opening each figure; anything I couldn't verify is marked.</p>
+
+<h3>Cognitive science against an optimal model</h3>
+<div class="refs">
+<div class="ref"><a href="https://cocosci.princeton.edu/papers/Callaway_CogSci_2018.pdf">Callaway et al. 2018, CogSci</a> · Fig. 2<br><span class="t">Bounded-optimal model vs humans vs heuristic, as titled panels. <span class="tag">Arial in a Times cogsci.sty paper</span> Viridis heatmaps. Tick text too small; don't copy that.</span></div>
+<div class="ref"><a href="https://doi.org/10.1371/journal.pcbi.1008863">Callaway, Rangel &amp; Griffiths 2021, PLOS Comp Biol</a> · Fig. 3<br><span class="t">Human data black with 95% CIs, optimal model in colour with shaded bands. <span class="tag">sans</span> Capital panel letters. Our best template for "model vs optimal".</span></div>
+<div class="ref"><a href="https://escholarship.org/content/qt2g28k2xs/qt2g28k2xs.pdf">Lieder et al. 2018, Psychonomic Bull Rev</a> · Fig. 5<br><span class="t">Error and RT across a time-cost × error-cost manipulation. <span class="tag">Helvetica</span> Grayscale bars, SE bars, prints well in black and white.</span></div>
+<div class="ref"><a href="https://www.cs.princeton.edu/~bl8144/papers/RotheEtAl2018CompBrainBehavior.pdf">Rothe, Lake &amp; Gureckis 2018, Comp Brain Behav</a> · Fig. 7<br><span class="t">Human question rankings against Bayesian expected information gain. <span class="tag">Helvetica</span> theme_bw look, bold a/b/c, points labelled directly.</span></div>
+<div class="ref"><a href="https://arxiv.org/abs/2206.14576">Binz &amp; Schulz 2023, PNAS</a> · Figs. 2–3<br><span class="t">GPT-3 vs humans: regret and choice curves. <span class="tag">DejaVu Sans</span> Colour = agent, line style = condition, red dashed "random" line labelled on the plot. Maps onto our gain/loss × price.</span></div>
+</div>
+
+<h3>Probing by layer</h3>
+<div class="refs">
+<div class="ref"><a href="https://arxiv.org/abs/2310.02207">Gurnee &amp; Tegmark 2024, ICLR</a> · Fig. 2<br><span class="t">Probe R² vs model depth, small multiples per dataset. <span class="tag">sans</span> Shared legend below, light dashed grid, no error bands. The standard layer-curve template.</span></div>
+<div class="ref"><a href="https://arxiv.org/abs/1909.03368">Hewitt &amp; Liang 2019, EMNLP</a> · Fig. 4<br><span class="t">Probe accuracy stacked over control-task selectivity. <span class="tag">serif</span> The closest published form to our "encoded vs used".</span></div>
+<div class="ref"><a href="https://arxiv.org/abs/2306.03341">Li et al. 2023, NeurIPS</a> · Fig. 2<br><span class="t">Probe accuracy per head × layer heatmap; KDE of truthful vs false activations. <span class="tag">sans</span> Chance level stated in the caption.</span></div>
+<div class="ref"><a href="https://arxiv.org/abs/1905.05950">Tenney, Das &amp; Pavlick 2019, ACL</a> · Figs. 1–2<br><span class="t">Per-task panels on one shared layer axis, no legend, summary statistic printed on each panel. <span class="tag">sans</span></span></div>
+<div class="ref"><a href="https://arxiv.org/abs/1610.01644">Alain &amp; Bengio 2016</a> · Fig. 4b<br><span class="t">The original probe-by-layer plot, with a dashed line for the full model's own performance. Borrow the reference line, not the look.</span></div>
+<div class="ref"><a href="https://arxiv.org/abs/2310.06824">Marks &amp; Tegmark 2024, COLM</a> · Fig. 5<br><span class="t">Probe accuracy vs scale with an "oracle" ceiling line. <span class="tag">serif</span> Dated look; borrow only the ceiling line.</span></div>
+</div>
+
+<h3>Language models in psychology paradigms</h3>
+<div class="refs">
+<div class="ref"><a href="https://arxiv.org/abs/2410.20268">Binz et al. 2025, Nature (Centaur)</a> · Fig. 2<br><span class="t">Model vs cognitive-model log-likelihood per experiment, sorted bars with a zero line. <span class="tag">DejaVu Sans</span> Bold lowercase letters, despined. Checked against the arXiv version.</span></div>
+<div class="ref"><a href="https://arxiv.org/abs/2304.11111">Coda-Forno et al. 2023</a> · Figs. 2–3<br><span class="t">Raincloud and grouped bars, LLMs vs humans. <span class="tag">sans</span> theme_classic, humans in one accent colour, models in greys.</span></div>
+<div class="ref"><a href="https://arxiv.org/abs/2212.05206">Hagendorff et al. 2023, Nat Comp Sci</a> · Fig. 1<br><span class="t">One row per model plus a human row, stacked response types. Clear structure, Office-made look; borrow the structure only.</span></div>
+</div>
+</section>
+
+<section id="proposal">
+<h2>Proposed house style</h2>
+<div class="scroll"><table>
+<tr><th>Element</th><th>Choice</th><th>Seen in</th></tr>
+<tr><td>Font</td><td>Helvetica/Arial, 7–8 pt at final size, never below 6 pt</td><td>Callaway 2018, Rothe, Centaur, Binz &amp; Schulz</td></tr>
+<tr><td>Axes</td><td>Despined (L-shaped), white background, no grid or a faint one</td><td>Most references</td></tr>
+<tr><td>Panel letters</td><td>Bold single letter, top-left</td><td>Callaway 2021, Rothe, Binz &amp; Schulz, Centaur</td></tr>
+<tr><td>Colour</td><td>Optimal in black; models blue/orange (colorblind palette); condition by line style</td><td>Binz &amp; Schulz, Callaway 2021</td></tr>
+<tr><td>Reference lines</td><td>Chance and optimal dashed, labelled directly on the plot</td><td>Binz &amp; Schulz, Alain &amp; Bengio</td></tr>
+<tr><td>Uncertainty</td><td>Error bars (95% CI) on behaviour; none, or a light band, on layer curves</td><td>Callaway 2021, Gurnee &amp; Tegmark</td></tr>
+<tr><td>Layer curves</td><td>Start at layer 1, small multiples, shared legend below</td><td>Gurnee &amp; Tegmark, Tenney et al.</td></tr>
+</table></div>
+</section>
+</body>
+</html>

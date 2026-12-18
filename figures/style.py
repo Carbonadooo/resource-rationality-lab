@@ -42,17 +42,25 @@ COLORS = {
 
 
 def setup():
-    sns.set_theme(context="paper", style="ticks", palette="colorblind", font="serif", rc={
-        "font.serif": ["Times New Roman", "Times", "Nimbus Roman", "TeX Gyre Termes", "DejaVu Serif"],
-        "mathtext.fontset": "stix",
-        "font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8,
-        "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7, "legend.title_fontsize": 7,
-        "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
-        "lines.linewidth": 1.0, "lines.markersize": 4, "errorbar.capsize": 2,
+    """Nature-style figures: Helvetica 7 pt, thin despined axes, bold lowercase panel letters."""
+    sns.set_theme(context="paper", style="ticks", palette="colorblind", font="sans-serif", rc={
+        "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
+        "mathtext.fontset": "custom", "mathtext.rm": "Helvetica", "mathtext.it": "Helvetica:italic",
+        "font.size": 7, "axes.titlesize": 7, "axes.labelsize": 7,
+        "xtick.labelsize": 6.5, "ytick.labelsize": 6.5, "legend.fontsize": 6.5, "legend.title_fontsize": 6.5,
+        "axes.linewidth": 0.5, "xtick.major.width": 0.5, "ytick.major.width": 0.5,
+        "xtick.major.size": 2.5, "ytick.major.size": 2.5,
+        "axes.spines.top": False, "axes.spines.right": False,
+        "lines.linewidth": 1.0, "lines.markersize": 3.5, "errorbar.capsize": 1.5,
         "legend.frameon": False, "figure.dpi": 150,
         "savefig.bbox": "tight", "savefig.pad_inches": 0.02,
         "pdf.fonttype": 42, "ps.fonttype": 42,  # embed TrueType so text stays text
     })
+
+
+def letter(ax, l, x=-0.28, y=1.04):
+    """Bold lowercase panel letter at the top-left, outside the axes (Nature convention)."""
+    ax.text(x, y, l, transform=ax.transAxes, fontsize=8, fontweight="bold", va="bottom", ha="left")
 
 
 def save(fig, name):
@@ -87,15 +95,18 @@ def marker(color, filled, **kw):
 
 
 def points(ax, df, x, xs, y="purchases", offset=0.0, label=None, color="black", marker="o",
-           filled=True, cluster="experiment_id"):
+           filled=True, cluster="experiment_id", numeric=False):
     """Seaborn-pointplot look (joined means, capped 95% bootstrap bars over puzzles),
     using the fast vectorized cluster bootstrap above."""
     stats = [boot_mean(df[df[x] == v], y, cluster) for v in xs]
-    pos = np.arange(len(xs)) + offset
+    pos = (np.asarray(xs, float) if numeric else np.arange(len(xs))) + offset
     m = np.array([s[0] for s in stats])
     err = np.array([[s[0] - s[1] for s in stats], [s[2] - s[0] for s in stats]])
     ax.errorbar(pos, m, yerr=err, color=color, marker=marker, mfc=color if filled else "white",
-                mec=color, mew=0.9, ms=4, lw=1.0, elinewidth=0.8, capsize=2, label=label)
-    ax.set_xticks(np.arange(len(xs)), [str(v) for v in xs])
-    ax.set_xlim(-0.5, len(xs) - 0.5)
+                mec=color, mew=0.8, ms=3.5, lw=1.0, elinewidth=0.7, capsize=1.5, label=label)
+    if numeric:  # true spacing, so 0-2-10 is not drawn as evenly spaced
+        ax.set_xticks(xs, [str(v) for v in xs])
+    else:
+        ax.set_xticks(np.arange(len(xs)), [str(v) for v in xs])
+        ax.set_xlim(-0.5, len(xs) - 0.5)
     return m
