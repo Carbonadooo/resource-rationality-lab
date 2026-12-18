@@ -1,0 +1,27 @@
+{
+  "model": "qwen3:4b",
+  "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "split": "pilot",
+  "ollama": "0.40.23",
+  "think": true,
+  "top_logprobs": 5,
+  "encoding": "digits",
+  "force_answer": true,
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU, 580.97",
+  "options": {
+    "seed": 42,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "num_ctx": 7168,
+    "num_predict": 6144
+  },
+  "condition": "all16",
+  "bank_sha256": {
+    "runs": "87f019f8fbde72f47c0812c477f2cc6c5759b9639c93530a8bc535697247710d",
+    "manifest": "3e294d54f5a474d0bb9b268715ed64f539fa40a4471d450633f3e2e6f090356c",
+    "answer_key": "82366bf085a8f15e726ed8fcdf63c4a810574ed6307e751d935754311af81d62"
+  },
+  "runner_sha256": "5c0803b0312c2da978ae08554351076d95fd4d5d6e333eef8c9b392a02a99f9a",
+  "shared_sha256": "8dc2977b2c9883778442a437f5f354a7b85dbba908362372feb9be2e237a323d"
+}
