@@ -34,6 +34,8 @@ One row is free, up to 14 more can be bought.
 | Notebook | Contents |
 |---|---|
 | `notebooks/baseline-heuristics.ipynb` | Bayesian stopping policies on the matched bank; Qwen3-4B replayed through the same scorer (regret, consistency, framing, purchases against the optimal planner); full-information control; thinking pilot; Qwen3.5-9B against references on its 100 conditions. |
+| `notebooks/boyuan-framing.ipynb` | Boyuan's letter runs: first-decision probability of buying under gain, loss and neutral wording, paired by puzzle; pilot replication; sensitivity to the free row; realized purchases; DP-policy reference with an 8-purchase cap. |
+| `notebooks/framing-probe.ipynb` | First-decision probability of buying on the current bank under matched neutral, gain and loss wordings, with and without a stated total, plus Boyuan's starting-balance sentence (`vat.framing_probe`). |
 | `notebooks/zhimin-comparison.ipynb` | Zhimin's items replayed with our Bayesian measures; evidence structure; our stopping policies on his lists; direct-answer evidence use; effort against information demand; strategy by size. |
 
 ## Cross-cutting findings so far

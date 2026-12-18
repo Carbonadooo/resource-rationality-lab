@@ -1,0 +1,24 @@
+{
+  "model": "qwen3:4b",
+  "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "ollama": "0.40.23",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU, 580.97",
+  "split": "full",
+  "prices": [
+    2,
+    10
+  ],
+  "orders": [
+    "first",
+    "last"
+  ],
+  "think": false,
+  "options": {
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 1
+  },
+  "wordings_sha256": "c3d4f02c3129027f3dd5bed5db5a23cd5db130545c26257c07ba48ecce0fe2be",
+  "runner_sha256": "b237f1a12ce0dffe3dbf2854165776c48fc8ff4238a2acccc5de8f88c24c2374"
+}

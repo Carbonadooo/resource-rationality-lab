@@ -223,6 +223,23 @@ are hashed with the encoding, and results go to directories with a `-sentences`
 suffix, such as `full/direct-sentences/` or `full/all16-sentences/`. The default
 `digits` encoding reproduces the original prompts exactly.
 
+### Framing probe (first-decision buy probability)
+
+`python3 -m vat.framing_probe` measures Qwen3-4B's probability of buying at the
+first decision under different payoff wordings, without playing games. Each prompt
+uses Boyuan's letter format on the current bank: the item's free row, one letter per
+action, and `Answer:` prefilled. The probability of each letter is read from
+Ollama's log-probabilities, which are computed before temperature, so P(buy) is the
+temperature-1 choice probability without sampling. Only the free row appears in a prompt.
+
+Wordings come from `configs/framing_wordings.json`: neutral, gain and loss, each with
+and without a stated total (cap × price), three mirrored paraphrases per cell, plus
+Boyuan's original starting-balance sentence. All versions give the same points per
+action up to a constant. Buying is listed first (A) and last (G or E) to measure letter
+position. Prices default to 2 and 10. Run `--dry-run` to review prompts. Results go to
+`data/qwen3-4b/<split>/framing-probe/results.csv` (12,800 prompts on the full split,
+about 30–60 minutes on a 6 GB GPU) and resume if stopped.
+
 ## Human play in the terminal
 
 Generate the bank (see below), then from the repository root run:

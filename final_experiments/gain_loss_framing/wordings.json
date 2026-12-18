@@ -1,0 +1,27 @@
+{
+  "neutral": [
+    "The price of each observation is {c} points.",
+    "Observations are priced at {c} points each.",
+    "Each observation has a price of {c} points."
+  ],
+  "gain_plain": [
+    "You earn {c} points for each observation you do not take.",
+    "Each observation you skip adds {c} points to your score.",
+    "For every observation you do not take, you gain {c} points."
+  ],
+  "loss_plain": [
+    "You lose {c} points for each observation you take.",
+    "Each observation you take subtracts {c} points from your score.",
+    "For every observation you take, you lose {c} points."
+  ],
+  "gain_total": [
+    "You can earn up to {total} points: {c} points for each observation you do not take.",
+    "Up to {total} points can be added to your score: {c} points for each observation you skip.",
+    "You have {total} points to gain: you gain {c} points for every observation you do not take."
+  ],
+  "loss_total": [
+    "You can lose up to {total} points: {c} points for each observation you take.",
+    "Up to {total} points can be subtracted from your score: {c} points for each observation you take.",
+    "You have {total} points to lose: you lose {c} points for every observation you take."
+  ]
+}
