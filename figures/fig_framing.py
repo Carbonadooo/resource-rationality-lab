@@ -18,7 +18,7 @@ from figures import style
 from figures.data import ROOT, _baselines, outcomes
 
 LIGHT = "#a9cbf2"  # tint of the Qwen3-4B blue for gain wording
-GATES = {"and": "AND", "and_or": "AND–OR"}
+GATES = {"and": "Circuit: A AND B", "and_or": "Circuit: (A AND B) OR C"}
 
 
 def letter_games() -> pd.DataFrame:
@@ -61,7 +61,7 @@ def main():
             ax = axes[r, c]
             for k, (w, mk) in enumerate((("gain", "o"), ("loss", "s"))):
                 style.points(ax, df[(df.gate == gate) & (df.framing == w)], "cost", [2, 10],
-                             offset=(k - 0.5) * 0.6, color=style.COLORS[w], marker=mk, numeric=True)
+                             offset=0, color=style.COLORS[w], marker=mk, numeric=True)
             ax.set_xlim(0, 12)
             style.letter(ax, "abcd"[2 * r + c], x=-0.3)
             for i, cost in enumerate((2, 10)):

@@ -12,7 +12,7 @@ from figures.data import outcomes
 
 AGENTS = ["Optimal", "Qwen3-4B", "Qwen3.5-9B"]
 MARKERS = ["s", "o", "D"]
-GATES = {"and": "AND (2 relevant)", "and_or": "AND–OR (3 relevant)"}
+GATES = {"and": "Circuit: A AND B", "and_or": "Circuit: (A AND B) OR C"}
 
 
 def main():
@@ -23,7 +23,7 @@ def main():
     for ax, (gate, title) in zip(axes, GATES.items()):
         for i, (agent, mk) in enumerate(zip(AGENTS, MARKERS)):
             style.points(ax, o[(o.gate == gate) & (o.agent == agent)], "cost", [0, 2, 10],
-                         offset=(i - 1) * 0.3, label=agent, color=style.COLORS[agent], marker=mk, numeric=True)
+                         offset=0, label=agent, color=style.COLORS[agent], marker=mk, numeric=True)
         ax.set_xlim(-1, 11)
         style.letter(ax, "ab"[gate == "and_or"])
         ax.set_title(title)
