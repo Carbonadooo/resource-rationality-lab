@@ -1,0 +1,96 @@
+%% Figure and table blocks for main.tex, in order of first mention.
+%% Upload figures/out/*.pdf next to main.tex (or set \graphicspath{{figures/}}).
+%% figure* floats span both columns and LaTeX places them at the top of a page,
+%% so put each one in the source just BEFORE the paragraph that first cites it.
+
+%% ===================== Methods > Task  (Figure 1, from the slides) =====================
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=\columnwidth]{fig_task.pdf}
+\end{center}
+\caption{The Variable Attribution Task with costly observations. Four binary switches
+feed a hidden circuit (here A AND B). The agent starts with one free row (input
+pattern and output light) and, at each step, either buys another row at the stated
+price or stops and names the relevant switches. A correct answer pays 20 points.}
+\label{fig:task}
+\end{figure}
+
+%% ===================== Methods > Design  (Table 1, corrected) =====================
+%% Change the Payoffs row to:
+%%   Correct answer 20, wrong answer 0; 1 free observation, at most 14 purchases
+%%   (the earlier letter-choice runs and the activation analyses use a bank with at most 8)
+
+%% ===================== Results > Cost levels  (Figure 2; replaces Table 2) =====================
+%% Table 2 is redundant with the black line in Figure 2. If you keep it, use the
+%% Bayes-optimal policy values (same planner as the figures):
+%%   AND            4.54  4.54  0.00
+%%   (X AND Y) OR Z 6.94  2.68  0.00
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=\columnwidth]{fig_purchases.pdf}
+\end{center}
+\caption{Rows bought by price. The Bayes-optimal policy (black) buys fewer rows as the
+price rises and none at 10 points; Qwen3-4B buys more. Gain and loss wordings are pooled
+at prices 2 and 10. Qwen3-4B: 100 puzzles per circuit and price; Qwen3.5-9B: 10. Error
+bars: 95\% bootstrap intervals over puzzles.}
+\label{fig:purchases}
+\end{figure}
+
+%% ===================== Results > Model behavior  (Figure 3, full width) =====================
+\begin{figure*}[t]
+\begin{center}
+\includegraphics[width=\textwidth]{fig_accuracy.pdf}
+\end{center}
+\caption{Accuracy against chance. Each row is one condition, pooled over circuits; the
+grey tick is that row's chance level (1/6 for A AND B, 1/4 for (A AND B) OR C, and
+$1/\binom{n}{2}$ for Hu et al.'s items with $n$ variables). Hollow markers answer
+directly; filled markers reason first. Numbers on the right give accuracy and the number
+of puzzles. Error bars: 95\% Wilson intervals. ``Sentences'' shows the same rows as
+English sentences instead of a 0/1 table. *Thinking pilot (39 puzzles); 14 hit the
+6{,}144-token limit and were forced to answer, and 11 of those were still correct.
+$\dagger$Earlier puzzle bank (at most 8 purchases), answering by choosing a letter.}
+\label{fig:accuracy}
+\end{figure*}
+
+%% ===================== Results > Framing  (Figure 4) =====================
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=\columnwidth]{fig_framing.pdf}
+\end{center}
+\caption{Gain vs.\ loss wording at equal payoffs (Qwen3-4B). Dashed: the optimal policy,
+which cannot depend on wording. (a, b) Matched bank, answers as JSON actions: wording
+makes little difference. (c, d) Earlier bank (at most 8 purchases), answers as letter
+choices: loss wording raises purchases, most for (A AND B) OR C at price 10 (4.8 vs.\ 0.9
+rows, optimal 0). Error bars: 95\% bootstrap intervals over puzzles.}
+\label{fig:framing}
+\end{figure}
+
+%% ===================== Results > Internal analyses  (Figure 5, full width) =====================
+\begin{figure*}[t]
+\begin{center}
+\includegraphics[width=\textwidth]{fig_probes.pdf}
+\end{center}
+\caption{What Qwen3-4B's activations encode about the evidence. Linear (ridge) probes on
+the residual stream at the token that predicts the action, layers 1--36, for 2{,}484
+decisions from the letter-choice runs (thinking off); out-of-sample $R^2$ from 5-fold
+cross-validation grouped by puzzle. (a) Raw probes. Dashed: prediction from surface
+features alone (rows seen, price, wording, circuit, number of lit outputs). Dotted: probe
+trained on labels shuffled within condition. (b) Probes on the part of each quantity that
+surface features and the identity of every visible row cannot explain. Entropy and value
+of buying remain decodable ($R^2$ up to 0.26 and 0.30, layers 22--23).}
+\label{fig:probes}
+\end{figure*}
+
+%% ===================== Results > Internal analyses  (Figure 6) =====================
+%% Optional to save space: fold this in as panel (c) of Figure 5 and report it in text.
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=\columnwidth]{fig_encoded_used.pdf}
+\end{center}
+\caption{Encoded but not used. Blue: variance in each Bayesian quantity decodable from
+activations beyond surface features (best layer, Figure~\ref{fig:probes}b). Dark: variance
+in the model's buy-vs.-guess log-odds explained by that quantity beyond the same features.
+Surface features and row identity alone explain 79\% of the buy preference; value of buying adds 2\%, the
+others none.}
+\label{fig:encoded}
+\end{figure}
