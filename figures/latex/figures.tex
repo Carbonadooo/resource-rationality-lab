@@ -9,27 +9,18 @@
 \begin{center}
 \includegraphics[width=\columnwidth]{fig_task.pdf}
 \end{center}
-\caption{The Variable Attribution Task with costly observations. Four binary switches feed
-a hidden circuit (here A AND B). The agent starts with one free row (input pattern and
-output) and at each step either buys another row at the stated price or stops and names
-the relevant switches. A correct answer pays 20 points.}
+\caption{The Variable Attribution Task with costly observations. \todo{Diagram from the slides (slide 10 example: 0011 $\rightarrow$ 1, 0010 $\rightarrow$ 0).}}
 \label{fig:task}
 \end{figure}
 
 %% ---------------- Results > Model behavior against the benchmarks: Figure 2 ----------------
-\begin{figure*}[t]
+\begin{figure}[t]
 \begin{center}
-\includegraphics[width=\textwidth]{fig_stopping.pdf}
+\includegraphics[width=\columnwidth]{fig_stopping.pdf}
 \end{center}
-\caption{When each policy stops, and how much it has solved by then, at a price of 2 points
-per row. For each number of rows bought, the share of games already stopped (a, c) and the
-share already answered correctly (b, d), as tie-averaged accuracy credit over all games.
-Qwen3-4B stops after 2--6 rows on both circuits, whereas the Bayes-optimal policy buys
-longer for A AND B and stops sooner for (A AND B) OR C; Qwen3-4B solves no more puzzles than
-guessing after the free row. Qwen3-4B:
-200 games per circuit (gain and loss wording pooled); baselines: 100 puzzles per circuit.}
+\caption{Rows bought and accuracy at a price of 2 points per row. Qwen3-4B buys as many rows as the benchmark policies (more on (A AND B) OR C) but is no more accurate than guessing after the free row. Qwen3-4B: 200 games per circuit (gain and loss wording pooled); baselines: 100 puzzles. Error bars: 95\% bootstrap intervals over puzzles.}
 \label{fig:stopping}
-\end{figure*}
+\end{figure}
 
 %% ---------------- Results > The cost levels call for different behavior: Figure 3 ----------------
 %% Replaces Table 2. If Table 2 is kept, use: AND 4.54 / 4.54 / 0.00; (X AND Y) OR Z 6.94 / 2.68 / 0.00.
@@ -37,39 +28,27 @@ guessing after the free row. Qwen3-4B:
 \begin{center}
 \includegraphics[width=\columnwidth]{fig_purchases.pdf}
 \end{center}
-\caption{Rows bought at each price. The Bayes-optimal policy (black) buys fewer rows as
-the price rises and none at 10 points; Qwen3-4B buys more under either wording. Price 0 has
-neutral wording only, so both wording lines start from the same point. At price 10 loss
-wording raises purchases for A AND B (3.9 vs.\ 3.7) but lowers them for (A AND B) OR C
-(4.8 vs.\ 5.8). 100 puzzles per point; error bars are 95\% bootstrap intervals over puzzles.}
+\caption{Rows bought at each price. The Bayes-optimal policy buys fewer rows as the price rises and none at 10 points; Qwen3-4B does not. Price 0 has neutral wording only, so the gain and loss lines start from the same point. At price 10, loss wording raises purchases for A AND B (3.9 vs.\ 3.7) but lowers them for (A AND B) OR C (4.8 vs.\ 5.8). 100 puzzles per point; 95\% bootstrap intervals.}
 \label{fig:purchases}
 \end{figure}
 
 %% ---------------- Results > Effect of gain vs. loss framing: Figure 4 ----------------
-%% NOTE: fig_framing_first.pdf currently shows STAND-IN data until the 12,000-prompt
+%% NOTE: fig_framing_first.pdf shows STAND-IN data (marked on the figure) until the 12,000-prompt
 %% results are pushed as data/framing/first_decision.csv (schema in figures/fig_framing_first.py).
-\begin{figure*}[t]
+\begin{figure}[t]
 \begin{center}
-\includegraphics[width=\textwidth]{fig_framing_first.pdf}
+\includegraphics[width=\columnwidth]{fig_framing_first.pdf}
 \end{center}
-\caption{Probability of buying at the first decision under payoff-equivalent wordings. Each
-thin line joins one puzzle's matched gain and loss conditions (averaged over three
-paraphrases and two option orders); coloured points are means with 95\% bootstrap
-intervals over 100 puzzles. Open points: wordings that also state the maximum total gain or
-loss. Loss wording raises P(buy) for nearly every puzzle at both prices.}
+\caption{Probability of buying at the first decision under payoff-equivalent wordings. Each point is one puzzle at one price (open: 2, filled: 10), averaged over three paraphrases and two option orders. Points above the dashed diagonal buy more under loss wording.}
 \label{fig:framing}
-\end{figure*}
+\end{figure}
 
 %% ---------------- Results > Reasoning: Figure 5 ----------------
 \begin{figure}[t]
 \begin{center}
 \includegraphics[width=\columnwidth]{fig_fullinfo.pdf}
 \end{center}
-\caption{Accuracy and reasoning effort with all 16 rows shown. (a) Exact-match accuracy
-answering directly (thinking off; 100 puzzles per circuit) and after thinking (two pilot
-runs; 20 and 19 scored answers), with 95\% Wilson intervals; dotted lines mark chance.
-(b) Thinking tokens per scored answer. Triangles hit the 6{,}144-token budget (dashed) and
-were forced to answer; all 3 wrong answers were forced.}
+\caption{Accuracy and reasoning effort with all 16 rows shown. (a) Exact-match accuracy answering directly (thinking off; 100 puzzles per circuit) and after thinking (two pilot runs; 20 and 19 scored answers), with 95\% Wilson intervals; the gray band spans the two circuits' chance levels (1/6, 1/4). (b) Thinking tokens per answer; answers on the 6{,}144-token budget were forced. All 3 wrong answers were forced.}
 \label{fig:fullinfo}
 \end{figure}
 

@@ -1,12 +1,9 @@
-"""Figure: when each policy stops, and how much it has solved by then (price 2).
+"""Figure: Qwen3-4B buys as many rows as other policies but is no more accurate than guessing now (price 2).
 
-Rebuild of the team's cumulative stopping figure in the shared style. For each
-purchase count k: share of games stopped by k (left of each pair) and share solved
-by k, as tie-averaged accuracy credit over all games (right of each pair). Qwen3-4B
-pools its gain and loss games (200 per circuit); baselines run once per puzzle.
+Error bars: 95% bootstrap over experiments. n: Qwen3-4B 200 games per circuit (gain and loss
+pooled); each baseline 100 puzzles per circuit.
 """
 import matplotlib.pyplot as plt
-import numpy as np
 import seaborn as sns
 from matplotlib.ticker import PercentFormatter
 
@@ -14,44 +11,44 @@ from figures import style
 from figures.data import outcomes
 
 PRICE = 2
-DEPTHS = np.arange(15)
-SERIES = [  # policy, label, color, linestyle, marker
-    ("Immediate MAP", "Guess after the free row", "0.6", ":", None),
-    ("Early stop", "Early stop (no news twice)", "0.35", "--", None),
-    ("Optimal", "Bayes-optimal", "black", "-", None),
-    ("Qwen3-4B", "Qwen3-4B", style.COLORS["Qwen3-4B"], "-", "o"),
-]
 GATES = {"and": "A AND B", "and_or": "(A AND B) OR C"}
-
-
-def profile(g):
-    counts = g.groupby("purchases").credit.agg(["size", "sum"]).reindex(DEPTHS, fill_value=0)
-    return counts["size"].cumsum() / len(g), counts["sum"].cumsum() / len(g)
+POLICIES = [  # agent, label, color
+    ("Immediate MAP", "Guess now", style.REF),
+    ("Early stop", "Early stop", style.REF),
+    ("Optimal", "Optimal", "black"),
+    ("Qwen3-4B", "Qwen3-4B", style.COLORS["Qwen3-4B"]),
+]
+# label offset in points (dx, dy) and alignment, per gate and policy
+PLACE = {
+    "and": {"Immediate MAP": ((8, 0), "left", "center"), "Early stop": ((0, 11), "center", "bottom"),
+            "Optimal": ((-8, 0), "right", "center"), "Qwen3-4B": ((8, 0), "left", "center")},
+    "and_or": {"Immediate MAP": ((3, -11), "left", "top"), "Early stop": ((0, 12), "center", "bottom"),
+               "Optimal": ((0, -14), "center", "top"), "Qwen3-4B": ((-8, 0), "right", "center")},
+}
 
 
 def main():
     style.setup()
     o = outcomes()
     o = o[o.cost == PRICE]
-    fig, axes = plt.subplots(1, 4, figsize=(style.FULL, 1.85), sharey=True, gridspec_kw={"wspace": 0.12})
-    for gi, (gate, gname) in enumerate(GATES.items()):
-        for policy, label, color, ls, mk in SERIES:
-            stopped, solved = profile(o[(o.gate == gate) & (o.agent == policy)])
-            for k, y in enumerate((stopped, solved)):
-                axes[2 * gi + k].step(DEPTHS, y, where="post", color=color, ls=ls, lw=1.1,
-                                      marker=mk, ms=2.2, label=label)
-        axes[2 * gi].set_title(f"{gname}: stopped")
-        axes[2 * gi + 1].set_title(f"{gname}: solved")
-    for i, ax in enumerate(axes):
-        ax.set_xticks([0, 4, 8, 12])
-        ax.set_xlim(-0.3, 14.3)
-        ax.set_ylim(0, 1.02)
+    fig, axes = plt.subplots(1, 2, figsize=(style.COLUMN, 1.9), sharey=True)
+    for i, (ax, (gate, title)) in enumerate(zip(axes, GATES.items())):
+        for agent, label, color in POLICIES:
+            d = o[(o.gate == gate) & (o.agent == agent)]
+            x, xlo, xhi = style.boot_mean(d, "purchases")
+            y, ylo, yhi = style.boot_mean(d, "credit")
+            print(f"{gate:7s} {agent:14s} rows {x:.2f} [{xlo:.2f},{xhi:.2f}]  correct {y:.3f} [{ylo:.3f},{yhi:.3f}]")
+            ax.errorbar(x, y, xerr=[[x - xlo], [xhi - x]], yerr=[[y - ylo], [yhi - y]], fmt="o", color=color,
+                        ms=3.5, lw=0.8, elinewidth=0.7, capsize=1.5, mec=color)
+            (dx, dy), ha, va = PLACE[gate][agent]
+            ax.annotate(label, (x, y), xytext=(dx, dy), textcoords="offset points", ha=ha, va=va,
+                        fontsize=6, color=color)
+        ax.set_title(title)
+        ax.set_ylim(0, 1.05)
         ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
-        ax.set_xlabel("Rows bought")
-        style.letter(ax, "abcd"[i], x=-0.12 if i else -0.32)
-    axes[0].set_ylabel("Share of games")
-    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(0.5, 0.99),
-               ncol=4, handlelength=2.2, columnspacing=1.4)
+        ax.set_xlabel("Rows bought (mean)")
+        style.letter(ax, "ab"[i], x=-0.3 if i == 0 else -0.12)
+    axes[0].set_ylabel("Correct")
     sns.despine(fig)
     print(style.save(fig, "fig_stopping"))
 

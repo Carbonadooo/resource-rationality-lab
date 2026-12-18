@@ -33,17 +33,17 @@ td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid #ddd;vertic
 </head>
 <body>
 <header>
-<h1>Final figures: six figures, one style, mapped to the paper</h1>
+<h1>Final figures: five figures, one style, mapped to the paper</h1>
 <p>Each of the team's three draft figures is kept for what it does well and redrawn in the shared style; two of mine are added where the draft had no figure. Captions and LaTeX blocks are in <code>figures/latex/figures.tex</code>.</p>
 </header>
-<nav><div class="scroll"><a href="#f2">2 Stopping</a><a href="#f3">3 Purchases</a><a href="#f4">4 Framing</a><a href="#f5">5 Full information</a><a href="#f6">6 Internal</a><a href="#map">Section map</a></div></nav>
+<nav><div class="scroll"><a href="#f2">2 Benchmarks</a><a href="#f3">3 Purchases</a><a href="#f4">4 Framing</a><a href="#f5">5 Full information</a><a href="#f6">6 Internal</a><a href="#map">Section map</a></div></nav>
 
 <section id="f2">
-<div class="num">Figure 2 · full width · Results › Model behavior against the benchmarks</div>
-<h2>Qwen3-4B stops after a few rows on both circuits but solves no more than guessing</h2>
-<figure><img src="fig_stopping.png" alt="Cumulative stopped and solved curves for four policies on two circuits"></figure>
-<div class="notes"><div><h3>Kept from the draft</h3><p>Cumulative stopped/solved step curves at price 2 and the same three baselines. It is the only figure that shows <i>when</i> each policy stops.</p></div>
-<div><h3>Changed</h3><p>One row instead of a 2×2 page-wide grid (a third of the height), baselines in greys with line styles, Qwen3-4B as the only colour, plain-language legend, panel letters.</p></div></div>
+<div class="num">Figure 2 · column · Results › Model behavior against the benchmarks</div>
+<h2>Qwen3-4B buys like the benchmarks but is only as accurate as guessing</h2>
+<figure class="col"><img src="fig_stopping.png" alt="Rows bought against accuracy for four policies on two circuits"></figure>
+<div class="notes"><div><h3>Read it as</h3><p>Right is more rows bought, up is more correct. Qwen3-4B (blue) sits at the level of guessing after the free row while buying 3.6 and 5.4 rows.</p></div>
+<div><h3>Changed</h3><p>Four panels of cumulative step curves became one point per policy, labeled on the plot. No legend. Column width.</p></div></div>
 </section>
 
 <section id="f3">
@@ -55,20 +55,20 @@ td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid #ddd;vertic
 </section>
 
 <section id="f4">
-<div class="num">Figure 4 · full width · Results › Effect of gain vs. loss framing</div>
-<h2>Loss wording raises P(buy) at the first decision for nearly every puzzle</h2>
-<div class="warn"><b>Stand-in data.</b> The team's 12,000-prompt results (paraphrases, "+ total") are not pushed to any branch. This uses the first decision of the earlier letter-choice games so the design can be judged. Push <code>data/framing/first_decision.csv</code> (schema in <code>figures/fig_framing_first.py</code>) and it regenerates with the real data, including the "+ total" columns as open points.</div>
-<figure><img src="fig_framing_first.png" alt="Per-puzzle P(buy) lines from gain to loss in four panels"></figure>
-<div class="notes"><div><h3>Kept from the draft</h3><p>One line per puzzle joining matched gain and loss: it shows the effect holds puzzle by puzzle, not just on average.</p></div>
-<div><h3>Changed</h3><p>One row of four panels, means with 95% intervals instead of "mean ± SD" text under the ticks, y-axis from 0 so the size of the effect is honest, wording colours shared with Figure 3.</p></div></div>
+<div class="num">Figure 4 · column · Results › Effect of gain vs. loss framing</div>
+<h2>Every puzzle buys more under loss wording</h2>
+<div class="warn"><b>Stand-in data</b> until the 12,000-prompt results are pushed as <code>data/framing/first_decision.csv</code>; the figure says so in its corner.</div>
+<figure class="col"><img src="fig_framing_first.png" alt="Paired scatter of P(buy) under gain against loss wording"></figure>
+<div class="notes"><div><h3>Read it as</h3><p>One dot per puzzle: gain wording across, loss wording up. Above the dashed line means that puzzle bought more under loss. Open dots price 2, filled price 10.</p></div>
+<div><h3>Changed</h3><p>Four panels with per-puzzle lines and a banner became one paired scatter per circuit.</p></div></div>
 </section>
 
 <section id="f5">
 <div class="num">Figure 5 · column · Results › Reasoning</div>
 <h2>With all rows shown, direct answers sit at chance; thinking solves nearly all</h2>
-<figure class="col"><img src="fig_fullinfo.png" alt="Accuracy dot plot and thinking-token strip plot"></figure>
-<div class="notes"><div><h3>Kept from the draft</h3><p>Accuracy by mode and circuit next to thinking tokens per answer, with forced answers marked. Same numbers: 21%, 24%, 100%, 84%.</p></div>
-<div><h3>Changed</h3><p>Column width instead of page width; dots with Wilson intervals instead of bars; colour now means correct (blue) vs wrong (vermilion) instead of open = correct, filled = wrong.</p></div></div>
+<figure class="col"><img src="fig_fullinfo.png" alt="Slope chart of accuracy from direct to thinking, and thinking tokens per answer"></figure>
+<div class="notes"><div><h3>Read it as</h3><p>(a) Each line is a circuit going from direct answers to thinking; the gray band is chance. (b) Each dot is one thinking answer; the three wrong ones (vermilion) all ran out of budget.</p></div>
+<div><h3>Changed</h3><p>No legend or percent labels; lines named at their ends; forced answers shown by position on the budget line instead of a separate marker.</p></div></div>
 </section>
 
 <section id="f6">
@@ -83,10 +83,10 @@ td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid #ddd;vertic
 <h2>Section map</h2>
 <div class="scroll"><table>
 <tr><th>#</th><th>File</th><th>Section</th><th>Width</th></tr>
-<tr><td>1</td><td>fig_task.pdf (slides)</td><td>Methods › Task</td><td>column</td></tr>
-<tr><td>2</td><td>fig_stopping.pdf</td><td>Results › Model behavior against the benchmarks</td><td>full</td></tr>
+<tr><td>1</td><td>fig_task.pdf (team, from slides)</td><td>Methods › Task</td><td>column</td></tr>
+<tr><td>2</td><td>fig_stopping.pdf</td><td>Results › Model behavior against the benchmarks</td><td>column</td></tr>
 <tr><td>3</td><td>fig_purchases.pdf</td><td>Results › The cost levels call for different behavior</td><td>column</td></tr>
-<tr><td>4</td><td>fig_framing_first.pdf</td><td>Results › Effect of gain vs. loss framing</td><td>full</td></tr>
+<tr><td>4</td><td>fig_framing_first.pdf</td><td>Results › Effect of gain vs. loss framing</td><td>column</td></tr>
 <tr><td>5</td><td>fig_fullinfo.pdf</td><td>Results › Reasoning</td><td>column</td></tr>
 <tr><td>6</td><td>fig_internal.pdf</td><td>Results › Reasoning and internal analyses</td><td>full</td></tr>
 </table></div>

@@ -39,7 +39,6 @@ def main():
         for w, mk in (("gain", "o"), ("loss", "^")):
             draw(ax, PRICES, [neutral] + [stat(q[(q.cost == c) & (q.framing == w)]) for c in (2, 10)],
                  style.COLORS[w], mk)
-        draw(ax, [0], [neutral], style.COLORS["Qwen3-4B"], "o")  # shared neutral start
         ax.set_title(title)
         ax.set_xticks(PRICES)
         ax.set_xlim(-1, 11)
@@ -48,12 +47,10 @@ def main():
     axes[0].set_ylabel("Rows bought (mean)")
     axes[0].set_ylim(-0.3, 8)
     handles = [Line2D([], [], color="black", marker="s", ms=3.5, label="Bayes-optimal"),
-               Line2D([], [], color=style.COLORS["Qwen3-4B"], marker="o", ms=3.5, ls="none",
-                      label="Qwen3-4B, neutral"),
-               Line2D([], [], color=style.COLORS["gain"], marker="o", ms=3.5, label="Qwen3-4B, gain"),
-               Line2D([], [], color=style.COLORS["loss"], marker="^", ms=3.5, label="Qwen3-4B, loss")]
-    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.53, 0.99), ncol=2,
-               handlelength=1.8, columnspacing=1.2)
+               Line2D([], [], color=style.COLORS["gain"], marker="o", ms=3.5, label="Qwen3-4B gain"),
+               Line2D([], [], color=style.COLORS["loss"], marker="^", ms=3.5, label="Qwen3-4B loss")]
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.53, 0.97), ncol=3,
+               handlelength=1.5, columnspacing=0.9, handletextpad=0.4)
     sns.despine(fig)
     print(style.save(fig, "fig_purchases"))
 
