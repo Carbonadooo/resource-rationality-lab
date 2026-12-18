@@ -84,7 +84,10 @@ def load_qwen():
     # Apple silicon (MPS) runs BF16 too; CPU float32 needs ~16 GB and is impractical.
     device = ("cuda" if torch.cuda.is_available()
               else "mps" if torch.backends.mps.is_available() else "cpu")
-    dtype = torch.bfloat16 if device in ("cuda", "mps") else torch.float32
+    if device == "cuda" and not torch.cuda.is_bf16_supported(including_emulation=False):
+        dtype = torch.float16  # e.g. T4: no native bfloat16
+    else:
+        dtype = torch.bfloat16 if device in ("cuda", "mps") else torch.float32
     print(f"Loading {model_id} on {device}", flush=True)
     local_dir = Path(__file__).resolve().parent / "models" / "Qwen3-4B"
     source = local_dir if local_dir.is_dir() else model_id
