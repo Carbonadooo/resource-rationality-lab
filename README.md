@@ -2,7 +2,17 @@
 
 This **Human and Machine Learning** course project studies how the price of evidence affects a large language model’s decision to buy another observation, guess which two variables determine the output, or stop for a fixed payoff. We also test whether changes in prompt wording or task-irrelevant context affect that choice when the evidence, price, and payoffs stay the same.
 
-## Qwen3.5-9B · 100 sequential games
+## Qwen3.5-9B · Thinking on, 100 sequential games
+
+[Download the Thinking dataset and reproduction scripts](results/qwen35-9b/qwen35-thinking100.zip) (1.9 MB). Join `games.csv` and `turns.csv` by `run_id` and sort by `step` to follow each prompt, generated reasoning trace and final JSON action.
+
+**27/100 correct** (AND 14/50, AND_OR 13/50). All 150 actions were legal, with 50 purchases and 100 guesses. In 51 games the evidence ruled out at least one answer at the time of guessing. The model chose a consistent answer in 49 of those games.
+
+The run used the same assignments and opening prompts as the Thinking Off run below. Temperature was 1.0, top-p 0.95, top-k 20 and presence penalty 1.5. Each decision allowed 16,384 tokens. Thinking reached its 14,336-token limit in 135 decisions. The model then selected a legal JSON action in a separate decoding step. The token budgets and output formats differ across runs, so the comparison cannot isolate the effect of Thinking.
+
+To reproduce, copy the archive's `reproduce/*.py` files into `logs/` at the repository root. Run the two setup commands below, then `python -u logs/think100.py`. The archive includes the exact settings and field definitions.
+
+## Qwen3.5-9B · Thinking off, 100 sequential games
 
 [Scores](results/qwen35-9b/full100/results.csv) · [Settings](results/qwen35-9b/full100/settings.json) · [Prompts, replies and actions](results/qwen35-9b/full100/turns.csv.gz)
 
