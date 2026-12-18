@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+INPUTS = [tuple(int(b) for b in f"{i:04b}") for i in range(16)]
 ROW = re.compile(r"^([01]) ([01]) ([01]) ([01]) -> ([01])$", re.M)
 EPS = 1e-10
 
@@ -100,7 +101,10 @@ def letter_decisions(jsonl: Path, split: str) -> pd.DataFrame:
             guess_lse = np.logaddexp.reduce([logits[k] for k in guess_letters])
             action = d["action"]["action"]
             chosen = tuple(d["action"].get("variables", ()))
-            out.append({
+            seen_rows = {x: y for x, y in rows}
+            identity = {f"row{i}_seen": int(x in seen_rows) for i, x in enumerate(INPUTS)}
+            identity.update({f"row{i}_out": seen_rows.get(x, 0) for i, x in enumerate(INPUTS)})
+            out.append({**identity,
                 "split": split, "line": line_no, "decision": i, "is_last": i == n_dec - 1,
                 "activation_file": d["activation_file"], "run_id": task["run_id"],
                 "experiment_id": task["experiment_id"], "gate": task["gate"],

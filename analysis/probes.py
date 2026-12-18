@@ -43,7 +43,10 @@ TARGETS = {
 }
 
 
-def surface_features(df: pd.DataFrame) -> np.ndarray:
+def surface_features(df: pd.DataFrame, strict: bool = False) -> np.ndarray:
+    """Prompt-surface features. strict adds 32 row-identity indicators (which of the
+    16 inputs are visible and their outputs), so a residual signal cannot be a
+    lookup of specific rows."""
     ones = df["n_output_ones"].to_numpy(float)
     cols = [
         (df["gate"] == "and_or").to_numpy(float),
@@ -54,7 +57,11 @@ def surface_features(df: pd.DataFrame) -> np.ndarray:
     ]
     base = np.column_stack(cols)
     gate = base[:, :1]
-    return np.column_stack([base, base * gate])  # let every surface cue differ by gate
+    out = np.column_stack([base, base * gate])  # let every surface cue differ by gate
+    if strict:
+        cols = [c for c in df.columns if c.startswith("row") and c[3:].split("_")[0].isdigit()]
+        out = np.column_stack([out, df[cols].to_numpy(float)])
+    return out
 
 
 def _standardize(train, test):
@@ -103,7 +110,7 @@ def _shuffled(y, strata, rng):
 
 
 def run(df: pd.DataFrame, states: np.ndarray, layers=None, residual=False,
-        n_shuffle=2, seed=0, folds=5) -> pd.DataFrame:
+        n_shuffle=2, seed=0, folds=5, strict=False) -> pd.DataFrame:
     """Return one row per (target, layer, source) with the out-of-fold score.
 
     Targets that share a row mask share one eigendecomposition per layer and fold."""
@@ -112,7 +119,7 @@ def run(df: pd.DataFrame, states: np.ndarray, layers=None, residual=False,
     layers = range(states.shape[1]) if layers is None else layers
     groups = df["experiment_id"].to_numpy()
     strata = df["condition"].to_numpy()
-    S = surface_features(df)
+    S = surface_features(df, strict)
     specs, rows = [], []
     for name, (col, kind, family) in TARGETS.items():
         if kind == "binary" and residual:

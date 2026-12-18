@@ -85,7 +85,7 @@ def main():
     ax.set_yticks(ticks, labels)
     ax.tick_params(axis="y", length=0)
     ax.invert_yaxis()
-    ax.set_xlim(0, 1.0)
+    ax.set_xlim(0, 1.025)  # room for markers at 100%
     ax.set_xticks([0, .25, .5, .75, 1], ["0%", "25%", "50%", "75%", "100%"])
     ax.xaxis.grid(True)
     ax.set_axisbelow(True)

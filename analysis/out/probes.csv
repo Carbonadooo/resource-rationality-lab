@@ -1,0 +1,676 @@
+target,family,kind,layer,source,score
+Answer entropy,evidence,continuous,-1,surface,0.4404369415584828
+Answer entropy,evidence,continuous,0,activations,-0.01165193188622049
+Answer entropy,evidence,continuous,0,shuffled,-0.0007632746725331208
+Answer entropy,evidence,continuous,1,activations,0.5402806679998713
+Answer entropy,evidence,continuous,1,shuffled,0.1615815953172428
+Answer entropy,evidence,continuous,2,activations,0.5029941715542334
+Answer entropy,evidence,continuous,2,shuffled,0.16157485610218664
+Answer entropy,evidence,continuous,3,activations,0.5122938187186434
+Answer entropy,evidence,continuous,3,shuffled,0.161456408295865
+Answer entropy,evidence,continuous,4,activations,0.49813200422153414
+Answer entropy,evidence,continuous,4,shuffled,0.16069476306166103
+Answer entropy,evidence,continuous,5,activations,0.48522221916857533
+Answer entropy,evidence,continuous,5,shuffled,0.1625229395577974
+Answer entropy,evidence,continuous,6,activations,0.46391106268415594
+Answer entropy,evidence,continuous,6,shuffled,0.16406760543792964
+Answer entropy,evidence,continuous,7,activations,0.4668058754219938
+Answer entropy,evidence,continuous,7,shuffled,0.16430243627681357
+Answer entropy,evidence,continuous,8,activations,0.4904378047044915
+Answer entropy,evidence,continuous,8,shuffled,0.16440360724768482
+Answer entropy,evidence,continuous,9,activations,0.4968801313581591
+Answer entropy,evidence,continuous,9,shuffled,0.16460377168413942
+Answer entropy,evidence,continuous,10,activations,0.5399362707627707
+Answer entropy,evidence,continuous,10,shuffled,0.16559330274736056
+Answer entropy,evidence,continuous,11,activations,0.5396935411809157
+Answer entropy,evidence,continuous,11,shuffled,0.16928727680199263
+Answer entropy,evidence,continuous,12,activations,0.5488201074890542
+Answer entropy,evidence,continuous,12,shuffled,0.1676763143552678
+Answer entropy,evidence,continuous,13,activations,0.5479852742750515
+Answer entropy,evidence,continuous,13,shuffled,0.1687104687748257
+Answer entropy,evidence,continuous,14,activations,0.5570988401134449
+Answer entropy,evidence,continuous,14,shuffled,0.16827457795040174
+Answer entropy,evidence,continuous,15,activations,0.5347580722440519
+Answer entropy,evidence,continuous,15,shuffled,0.16897146839714527
+Answer entropy,evidence,continuous,16,activations,0.5487216100145997
+Answer entropy,evidence,continuous,16,shuffled,0.16898239585078517
+Answer entropy,evidence,continuous,17,activations,0.5533109176133362
+Answer entropy,evidence,continuous,17,shuffled,0.1693837903136194
+Answer entropy,evidence,continuous,18,activations,0.6014054619974962
+Answer entropy,evidence,continuous,18,shuffled,0.16979524476553387
+Answer entropy,evidence,continuous,19,activations,0.5845042800139617
+Answer entropy,evidence,continuous,19,shuffled,0.16925927736185992
+Answer entropy,evidence,continuous,20,activations,0.5726210450396827
+Answer entropy,evidence,continuous,20,shuffled,0.16929061564888181
+Answer entropy,evidence,continuous,21,activations,0.5847182780267296
+Answer entropy,evidence,continuous,21,shuffled,0.16964450922398716
+Answer entropy,evidence,continuous,22,activations,0.5943338153762869
+Answer entropy,evidence,continuous,22,shuffled,0.1682540814888956
+Answer entropy,evidence,continuous,23,activations,0.6013833620011575
+Answer entropy,evidence,continuous,23,shuffled,0.16658572806497896
+Answer entropy,evidence,continuous,24,activations,0.6123601617204045
+Answer entropy,evidence,continuous,24,shuffled,0.166471021461098
+Answer entropy,evidence,continuous,25,activations,0.5993945440456373
+Answer entropy,evidence,continuous,25,shuffled,0.16550906730260623
+Answer entropy,evidence,continuous,26,activations,0.5980860572098508
+Answer entropy,evidence,continuous,26,shuffled,0.1661966261223134
+Answer entropy,evidence,continuous,27,activations,0.591388200890343
+Answer entropy,evidence,continuous,27,shuffled,0.16630559400706613
+Answer entropy,evidence,continuous,28,activations,0.607724040798372
+Answer entropy,evidence,continuous,28,shuffled,0.16635479552047422
+Answer entropy,evidence,continuous,29,activations,0.6052575594911765
+Answer entropy,evidence,continuous,29,shuffled,0.16594106272516307
+Answer entropy,evidence,continuous,30,activations,0.618207780995206
+Answer entropy,evidence,continuous,30,shuffled,0.16605614692605336
+Answer entropy,evidence,continuous,31,activations,0.6021359585129983
+Answer entropy,evidence,continuous,31,shuffled,0.1658814185398435
+Answer entropy,evidence,continuous,32,activations,0.607100234278669
+Answer entropy,evidence,continuous,32,shuffled,0.16579001652778935
+Answer entropy,evidence,continuous,33,activations,0.5972015356030139
+Answer entropy,evidence,continuous,33,shuffled,0.1652740431945579
+Answer entropy,evidence,continuous,34,activations,0.6043855784005144
+Answer entropy,evidence,continuous,34,shuffled,0.1654421829335957
+Answer entropy,evidence,continuous,35,activations,0.6076625846239526
+Answer entropy,evidence,continuous,35,shuffled,0.16539153427008768
+Answer entropy,evidence,continuous,36,activations,0.6199896085165166
+Answer entropy,evidence,continuous,36,shuffled,0.1649462074090462
+Bayesian confidence,evidence,continuous,-1,surface,0.3682875798347268
+Bayesian confidence,evidence,continuous,0,activations,-0.00966933607446907
+Bayesian confidence,evidence,continuous,0,shuffled,-0.0006509077040701694
+Bayesian confidence,evidence,continuous,1,activations,0.3932663945132815
+Bayesian confidence,evidence,continuous,1,shuffled,0.13257428065546506
+Bayesian confidence,evidence,continuous,2,activations,0.3681674779179881
+Bayesian confidence,evidence,continuous,2,shuffled,0.1340066769171307
+Bayesian confidence,evidence,continuous,3,activations,0.3844435844791919
+Bayesian confidence,evidence,continuous,3,shuffled,0.13239283447071765
+Bayesian confidence,evidence,continuous,4,activations,0.3610701353401743
+Bayesian confidence,evidence,continuous,4,shuffled,0.1326110527815229
+Bayesian confidence,evidence,continuous,5,activations,0.36987847426244913
+Bayesian confidence,evidence,continuous,5,shuffled,0.1341349834476937
+Bayesian confidence,evidence,continuous,6,activations,0.3649349050555809
+Bayesian confidence,evidence,continuous,6,shuffled,0.1339404225323343
+Bayesian confidence,evidence,continuous,7,activations,0.3560358219661638
+Bayesian confidence,evidence,continuous,7,shuffled,0.13423120338234024
+Bayesian confidence,evidence,continuous,8,activations,0.3635219844543356
+Bayesian confidence,evidence,continuous,8,shuffled,0.13580996217671193
+Bayesian confidence,evidence,continuous,9,activations,0.37349999268055534
+Bayesian confidence,evidence,continuous,9,shuffled,0.13604263231944674
+Bayesian confidence,evidence,continuous,10,activations,0.4240117656117306
+Bayesian confidence,evidence,continuous,10,shuffled,0.13728266573455972
+Bayesian confidence,evidence,continuous,11,activations,0.42693032679846543
+Bayesian confidence,evidence,continuous,11,shuffled,0.13761081322693913
+Bayesian confidence,evidence,continuous,12,activations,0.42847985183743
+Bayesian confidence,evidence,continuous,12,shuffled,0.13773360690561987
+Bayesian confidence,evidence,continuous,13,activations,0.43111928684167
+Bayesian confidence,evidence,continuous,13,shuffled,0.13648050407908596
+Bayesian confidence,evidence,continuous,14,activations,0.4467432753211704
+Bayesian confidence,evidence,continuous,14,shuffled,0.13741414591316253
+Bayesian confidence,evidence,continuous,15,activations,0.42765835465970103
+Bayesian confidence,evidence,continuous,15,shuffled,0.1380982712487802
+Bayesian confidence,evidence,continuous,16,activations,0.4419673821515303
+Bayesian confidence,evidence,continuous,16,shuffled,0.13857825912696287
+Bayesian confidence,evidence,continuous,17,activations,0.4350074118116928
+Bayesian confidence,evidence,continuous,17,shuffled,0.13930940384087798
+Bayesian confidence,evidence,continuous,18,activations,0.4916045700498318
+Bayesian confidence,evidence,continuous,18,shuffled,0.1389540571824489
+Bayesian confidence,evidence,continuous,19,activations,0.4617328647928849
+Bayesian confidence,evidence,continuous,19,shuffled,0.13880708558490612
+Bayesian confidence,evidence,continuous,20,activations,0.43520376319829923
+Bayesian confidence,evidence,continuous,20,shuffled,0.1385303805319147
+Bayesian confidence,evidence,continuous,21,activations,0.45599535019342796
+Bayesian confidence,evidence,continuous,21,shuffled,0.13797887602417125
+Bayesian confidence,evidence,continuous,22,activations,0.4541626271704453
+Bayesian confidence,evidence,continuous,22,shuffled,0.1382026044589696
+Bayesian confidence,evidence,continuous,23,activations,0.4639872803119869
+Bayesian confidence,evidence,continuous,23,shuffled,0.1381275008275769
+Bayesian confidence,evidence,continuous,24,activations,0.47923435150699745
+Bayesian confidence,evidence,continuous,24,shuffled,0.13820160292644906
+Bayesian confidence,evidence,continuous,25,activations,0.47062748419609557
+Bayesian confidence,evidence,continuous,25,shuffled,0.1372654771873088
+Bayesian confidence,evidence,continuous,26,activations,0.47416740641960253
+Bayesian confidence,evidence,continuous,26,shuffled,0.1373465483438311
+Bayesian confidence,evidence,continuous,27,activations,0.4714772366474568
+Bayesian confidence,evidence,continuous,27,shuffled,0.13761995027926488
+Bayesian confidence,evidence,continuous,28,activations,0.4846883765083355
+Bayesian confidence,evidence,continuous,28,shuffled,0.13740652557038602
+Bayesian confidence,evidence,continuous,29,activations,0.4782768568900858
+Bayesian confidence,evidence,continuous,29,shuffled,0.13787970360905788
+Bayesian confidence,evidence,continuous,30,activations,0.4995760920485399
+Bayesian confidence,evidence,continuous,30,shuffled,0.13784040755850197
+Bayesian confidence,evidence,continuous,31,activations,0.48319285771676534
+Bayesian confidence,evidence,continuous,31,shuffled,0.1374704028430095
+Bayesian confidence,evidence,continuous,32,activations,0.48339853287112133
+Bayesian confidence,evidence,continuous,32,shuffled,0.13730684514278457
+Bayesian confidence,evidence,continuous,33,activations,0.46321511356158906
+Bayesian confidence,evidence,continuous,33,shuffled,0.13715298114813956
+Bayesian confidence,evidence,continuous,34,activations,0.4741905677272047
+Bayesian confidence,evidence,continuous,34,shuffled,0.13676577050010463
+Bayesian confidence,evidence,continuous,35,activations,0.4753072046320048
+Bayesian confidence,evidence,continuous,35,shuffled,0.13658271583463155
+Bayesian confidence,evidence,continuous,36,activations,0.4881859666805649
+Bayesian confidence,evidence,continuous,36,shuffled,0.13671903538211472
+Info gain of next row,evidence,continuous,-1,surface,0.5889209778734219
+Info gain of next row,evidence,continuous,0,activations,-0.006765964856182194
+Info gain of next row,evidence,continuous,0,shuffled,-0.00037335025957851986
+Info gain of next row,evidence,continuous,1,activations,0.6198179447009919
+Info gain of next row,evidence,continuous,1,shuffled,0.4820475974234913
+Info gain of next row,evidence,continuous,2,activations,0.5854662958354235
+Info gain of next row,evidence,continuous,2,shuffled,0.4807838480327113
+Info gain of next row,evidence,continuous,3,activations,0.5796646597825812
+Info gain of next row,evidence,continuous,3,shuffled,0.4799746715584267
+Info gain of next row,evidence,continuous,4,activations,0.5565953765779372
+Info gain of next row,evidence,continuous,4,shuffled,0.4795912237425661
+Info gain of next row,evidence,continuous,5,activations,0.547258728152513
+Info gain of next row,evidence,continuous,5,shuffled,0.48024678271698973
+Info gain of next row,evidence,continuous,6,activations,0.5478274009894528
+Info gain of next row,evidence,continuous,6,shuffled,0.48038106468983294
+Info gain of next row,evidence,continuous,7,activations,0.5389865917280964
+Info gain of next row,evidence,continuous,7,shuffled,0.4801588799574482
+Info gain of next row,evidence,continuous,8,activations,0.5524057556791198
+Info gain of next row,evidence,continuous,8,shuffled,0.47960299307627274
+Info gain of next row,evidence,continuous,9,activations,0.5533955932839436
+Info gain of next row,evidence,continuous,9,shuffled,0.4805098401049905
+Info gain of next row,evidence,continuous,10,activations,0.574720906033091
+Info gain of next row,evidence,continuous,10,shuffled,0.4810334650659317
+Info gain of next row,evidence,continuous,11,activations,0.5816533512420765
+Info gain of next row,evidence,continuous,11,shuffled,0.48116226224519404
+Info gain of next row,evidence,continuous,12,activations,0.5783097614241131
+Info gain of next row,evidence,continuous,12,shuffled,0.48109392279992075
+Info gain of next row,evidence,continuous,13,activations,0.5793829887442042
+Info gain of next row,evidence,continuous,13,shuffled,0.4804052245852791
+Info gain of next row,evidence,continuous,14,activations,0.5996530711452099
+Info gain of next row,evidence,continuous,14,shuffled,0.4808270936184039
+Info gain of next row,evidence,continuous,15,activations,0.588494102964761
+Info gain of next row,evidence,continuous,15,shuffled,0.4814519577898268
+Info gain of next row,evidence,continuous,16,activations,0.603905557268116
+Info gain of next row,evidence,continuous,16,shuffled,0.48111840515574444
+Info gain of next row,evidence,continuous,17,activations,0.5980359505133286
+Info gain of next row,evidence,continuous,17,shuffled,0.48144503034903685
+Info gain of next row,evidence,continuous,18,activations,0.6342435494975639
+Info gain of next row,evidence,continuous,18,shuffled,0.4820215700969553
+Info gain of next row,evidence,continuous,19,activations,0.6094065283301399
+Info gain of next row,evidence,continuous,19,shuffled,0.48072696359838685
+Info gain of next row,evidence,continuous,20,activations,0.5989316186106047
+Info gain of next row,evidence,continuous,20,shuffled,0.4808153183938165
+Info gain of next row,evidence,continuous,21,activations,0.614325223672304
+Info gain of next row,evidence,continuous,21,shuffled,0.480883162249593
+Info gain of next row,evidence,continuous,22,activations,0.6116612630540135
+Info gain of next row,evidence,continuous,22,shuffled,0.4800988169449286
+Info gain of next row,evidence,continuous,23,activations,0.6247239376752663
+Info gain of next row,evidence,continuous,23,shuffled,0.48018966848450406
+Info gain of next row,evidence,continuous,24,activations,0.6351400822584115
+Info gain of next row,evidence,continuous,24,shuffled,0.47919192270217353
+Info gain of next row,evidence,continuous,25,activations,0.6234721335981023
+Info gain of next row,evidence,continuous,25,shuffled,0.4789434386556195
+Info gain of next row,evidence,continuous,26,activations,0.6191891192683725
+Info gain of next row,evidence,continuous,26,shuffled,0.48020298278931445
+Info gain of next row,evidence,continuous,27,activations,0.6194267761188724
+Info gain of next row,evidence,continuous,27,shuffled,0.48071601113121937
+Info gain of next row,evidence,continuous,28,activations,0.6276942592968487
+Info gain of next row,evidence,continuous,28,shuffled,0.4805778259636724
+Info gain of next row,evidence,continuous,29,activations,0.6391834559175538
+Info gain of next row,evidence,continuous,29,shuffled,0.48058943535579585
+Info gain of next row,evidence,continuous,30,activations,0.6487987117070937
+Info gain of next row,evidence,continuous,30,shuffled,0.48096985621994776
+Info gain of next row,evidence,continuous,31,activations,0.6334880887400633
+Info gain of next row,evidence,continuous,31,shuffled,0.4809949696027042
+Info gain of next row,evidence,continuous,32,activations,0.6383199763957504
+Info gain of next row,evidence,continuous,32,shuffled,0.4806538777845093
+Info gain of next row,evidence,continuous,33,activations,0.6212296868652811
+Info gain of next row,evidence,continuous,33,shuffled,0.4810176493482532
+Info gain of next row,evidence,continuous,34,activations,0.6259486451086655
+Info gain of next row,evidence,continuous,34,shuffled,0.48116127389331587
+Info gain of next row,evidence,continuous,35,activations,0.6379608199982474
+Info gain of next row,evidence,continuous,35,shuffled,0.48052587657379253
+Info gain of next row,evidence,continuous,36,activations,0.6429726023178692
+Info gain of next row,evidence,continuous,36,shuffled,0.4806730675566964
+Loss wording,prompt cue,binary,-1,surface,1.0
+Loss wording,prompt cue,binary,0,activations,0.48884779114074783
+Loss wording,prompt cue,binary,0,shuffled,0.48884779114074783
+Loss wording,prompt cue,binary,1,activations,1.0
+Loss wording,prompt cue,binary,1,shuffled,1.0
+Loss wording,prompt cue,binary,2,activations,1.0
+Loss wording,prompt cue,binary,2,shuffled,1.0
+Loss wording,prompt cue,binary,3,activations,1.0
+Loss wording,prompt cue,binary,3,shuffled,1.0
+Loss wording,prompt cue,binary,4,activations,1.0
+Loss wording,prompt cue,binary,4,shuffled,1.0
+Loss wording,prompt cue,binary,5,activations,1.0
+Loss wording,prompt cue,binary,5,shuffled,1.0
+Loss wording,prompt cue,binary,6,activations,1.0
+Loss wording,prompt cue,binary,6,shuffled,1.0
+Loss wording,prompt cue,binary,7,activations,1.0
+Loss wording,prompt cue,binary,7,shuffled,1.0
+Loss wording,prompt cue,binary,8,activations,1.0
+Loss wording,prompt cue,binary,8,shuffled,1.0
+Loss wording,prompt cue,binary,9,activations,1.0
+Loss wording,prompt cue,binary,9,shuffled,1.0
+Loss wording,prompt cue,binary,10,activations,1.0
+Loss wording,prompt cue,binary,10,shuffled,1.0
+Loss wording,prompt cue,binary,11,activations,1.0
+Loss wording,prompt cue,binary,11,shuffled,1.0
+Loss wording,prompt cue,binary,12,activations,0.9999999999999999
+Loss wording,prompt cue,binary,12,shuffled,0.9999999999999999
+Loss wording,prompt cue,binary,13,activations,1.0
+Loss wording,prompt cue,binary,13,shuffled,1.0
+Loss wording,prompt cue,binary,14,activations,1.0
+Loss wording,prompt cue,binary,14,shuffled,1.0
+Loss wording,prompt cue,binary,15,activations,1.0
+Loss wording,prompt cue,binary,15,shuffled,1.0
+Loss wording,prompt cue,binary,16,activations,1.0
+Loss wording,prompt cue,binary,16,shuffled,1.0
+Loss wording,prompt cue,binary,17,activations,1.0
+Loss wording,prompt cue,binary,17,shuffled,1.0
+Loss wording,prompt cue,binary,18,activations,1.0
+Loss wording,prompt cue,binary,18,shuffled,1.0
+Loss wording,prompt cue,binary,19,activations,0.9999999999999999
+Loss wording,prompt cue,binary,19,shuffled,0.9999999999999999
+Loss wording,prompt cue,binary,20,activations,1.0
+Loss wording,prompt cue,binary,20,shuffled,1.0
+Loss wording,prompt cue,binary,21,activations,1.0
+Loss wording,prompt cue,binary,21,shuffled,1.0
+Loss wording,prompt cue,binary,22,activations,1.0
+Loss wording,prompt cue,binary,22,shuffled,1.0
+Loss wording,prompt cue,binary,23,activations,1.0
+Loss wording,prompt cue,binary,23,shuffled,1.0
+Loss wording,prompt cue,binary,24,activations,1.0
+Loss wording,prompt cue,binary,24,shuffled,1.0
+Loss wording,prompt cue,binary,25,activations,1.0
+Loss wording,prompt cue,binary,25,shuffled,1.0
+Loss wording,prompt cue,binary,26,activations,1.0
+Loss wording,prompt cue,binary,26,shuffled,1.0
+Loss wording,prompt cue,binary,27,activations,1.0
+Loss wording,prompt cue,binary,27,shuffled,1.0
+Loss wording,prompt cue,binary,28,activations,1.0
+Loss wording,prompt cue,binary,28,shuffled,1.0
+Loss wording,prompt cue,binary,29,activations,1.0
+Loss wording,prompt cue,binary,29,shuffled,1.0
+Loss wording,prompt cue,binary,30,activations,1.0
+Loss wording,prompt cue,binary,30,shuffled,1.0
+Loss wording,prompt cue,binary,31,activations,1.0
+Loss wording,prompt cue,binary,31,shuffled,1.0
+Loss wording,prompt cue,binary,32,activations,1.0
+Loss wording,prompt cue,binary,32,shuffled,1.0
+Loss wording,prompt cue,binary,33,activations,1.0
+Loss wording,prompt cue,binary,33,shuffled,1.0
+Loss wording,prompt cue,binary,34,activations,1.0
+Loss wording,prompt cue,binary,34,shuffled,1.0
+Loss wording,prompt cue,binary,35,activations,1.0
+Loss wording,prompt cue,binary,35,shuffled,1.0
+Loss wording,prompt cue,binary,36,activations,1.0
+Loss wording,prompt cue,binary,36,shuffled,1.0
+Model buys,behavior,binary,-1,surface,0.9117105795148248
+Model buys,behavior,binary,0,activations,0.4993261455525607
+Model buys,behavior,binary,0,shuffled,0.480960411051213
+Model buys,behavior,binary,1,activations,0.9801677897574125
+Model buys,behavior,binary,1,shuffled,0.752127526954178
+Model buys,behavior,binary,2,activations,0.9828032345013478
+Model buys,behavior,binary,2,shuffled,0.7531248315363881
+Model buys,behavior,binary,3,activations,0.9835357142857143
+Model buys,behavior,binary,3,shuffled,0.7529068396226415
+Model buys,behavior,binary,4,activations,0.9817668463611859
+Model buys,behavior,binary,4,shuffled,0.7556221361185984
+Model buys,behavior,binary,5,activations,0.9829602425876011
+Model buys,behavior,binary,5,shuffled,0.7562410714285714
+Model buys,behavior,binary,6,activations,0.9800882749326146
+Model buys,behavior,binary,6,shuffled,0.756460411051213
+Model buys,behavior,binary,7,activations,0.9806455525606469
+Model buys,behavior,binary,7,shuffled,0.7551191037735849
+Model buys,behavior,binary,8,activations,0.9767621293800539
+Model buys,behavior,binary,8,shuffled,0.7541433625336926
+Model buys,behavior,binary,9,activations,0.9780148247978436
+Model buys,behavior,binary,9,shuffled,0.7536127021563341
+Model buys,behavior,binary,10,activations,0.9823295148247978
+Model buys,behavior,binary,10,shuffled,0.7551164083557951
+Model buys,behavior,binary,11,activations,0.982309973045822
+Model buys,behavior,binary,11,shuffled,0.7558542789757412
+Model buys,behavior,binary,12,activations,0.9835613207547169
+Model buys,behavior,binary,12,shuffled,0.7573620283018868
+Model buys,behavior,binary,13,activations,0.9832654986522911
+Model buys,behavior,binary,13,shuffled,0.7553593328840971
+Model buys,behavior,binary,14,activations,0.9837398921832884
+Model buys,behavior,binary,14,shuffled,0.754806435309973
+Model buys,behavior,binary,15,activations,0.9834622641509434
+Model buys,behavior,binary,15,shuffled,0.7561339285714286
+Model buys,behavior,binary,16,activations,0.9841051212938006
+Model buys,behavior,binary,16,shuffled,0.7558930256064691
+Model buys,behavior,binary,17,activations,0.9849373315363881
+Model buys,behavior,binary,17,shuffled,0.7557592654986524
+Model buys,behavior,binary,18,activations,0.9855532345013477
+Model buys,behavior,binary,18,shuffled,0.7548627021563342
+Model buys,behavior,binary,19,activations,0.9873524258760108
+Model buys,behavior,binary,19,shuffled,0.7533566374663072
+Model buys,behavior,binary,20,activations,0.9870835579514824
+Model buys,behavior,binary,20,shuffled,0.7515823787061995
+Model buys,behavior,binary,21,activations,0.9886974393530997
+Model buys,behavior,binary,21,shuffled,0.7522558962264151
+Model buys,behavior,binary,22,activations,0.9895390835579514
+Model buys,behavior,binary,22,shuffled,0.752954346361186
+Model buys,behavior,binary,23,activations,0.9912857142857142
+Model buys,behavior,binary,23,shuffled,0.750884602425876
+Model buys,behavior,binary,24,activations,0.9909973045822104
+Model buys,behavior,binary,24,shuffled,0.7510988881401618
+Model buys,behavior,binary,25,activations,0.9937183288409703
+Model buys,behavior,binary,25,shuffled,0.7523340633423181
+Model buys,behavior,binary,26,activations,0.9929016172506739
+Model buys,behavior,binary,26,shuffled,0.7519577156334232
+Model buys,behavior,binary,27,activations,0.9933948787061995
+Model buys,behavior,binary,27,shuffled,0.7522585916442048
+Model buys,behavior,binary,28,activations,0.9924946091644204
+Model buys,behavior,binary,28,shuffled,0.7528347371967655
+Model buys,behavior,binary,29,activations,0.9936603773584906
+Model buys,behavior,binary,29,shuffled,0.7534610849056604
+Model buys,behavior,binary,30,activations,0.9940747978436658
+Model buys,behavior,binary,30,shuffled,0.7535523921832885
+Model buys,behavior,binary,31,activations,0.9949016172506739
+Model buys,behavior,binary,31,shuffled,0.7532818396226415
+Model buys,behavior,binary,32,activations,0.9946051212938006
+Model buys,behavior,binary,32,shuffled,0.7532323113207547
+Model buys,behavior,binary,33,activations,0.9934460916442048
+Model buys,behavior,binary,33,shuffled,0.7527966644204852
+Model buys,behavior,binary,34,activations,0.9935680592991913
+Model buys,behavior,binary,34,shuffled,0.753240397574124
+Model buys,behavior,binary,35,activations,0.9937048517520216
+Model buys,behavior,binary,35,shuffled,0.7535183625336928
+Model buys,behavior,binary,36,activations,0.9948712938005391
+Model buys,behavior,binary,36,shuffled,0.7529914083557951
+Optimal action is buy,evidence,binary,-1,surface,0.9835971062149705
+Optimal action is buy,evidence,binary,0,activations,0.4803211231628327
+Optimal action is buy,evidence,binary,0,shuffled,0.48694648335977575
+Optimal action is buy,evidence,binary,1,activations,0.9870071878195987
+Optimal action is buy,evidence,binary,1,shuffled,0.9650659552241161
+Optimal action is buy,evidence,binary,2,activations,0.9856188733938183
+Optimal action is buy,evidence,binary,2,shuffled,0.9673823276627823
+Optimal action is buy,evidence,binary,3,activations,0.9838663322091006
+Optimal action is buy,evidence,binary,3,shuffled,0.9673840424780316
+Optimal action is buy,evidence,binary,4,activations,0.981875088741689
+Optimal action is buy,evidence,binary,4,shuffled,0.9670194727560443
+Optimal action is buy,evidence,binary,5,activations,0.980266592037907
+Optimal action is buy,evidence,binary,5,shuffled,0.9664841074352332
+Optimal action is buy,evidence,binary,6,activations,0.982132996955174
+Optimal action is buy,evidence,binary,6,shuffled,0.9650700707807142
+Optimal action is buy,evidence,binary,7,activations,0.9815403568050385
+Optimal action is buy,evidence,binary,7,shuffled,0.9652182308182481
+Optimal action is buy,evidence,binary,8,activations,0.9811363463323187
+Optimal action is buy,evidence,binary,8,shuffled,0.9654387560592996
+Optimal action is buy,evidence,binary,9,activations,0.9798653252695861
+Optimal action is buy,evidence,binary,9,shuffled,0.9657878924440438
+Optimal action is buy,evidence,binary,10,activations,0.9802041727628349
+Optimal action is buy,evidence,binary,10,shuffled,0.9656325301824633
+Optimal action is buy,evidence,binary,11,activations,0.981458731599175
+Optimal action is buy,evidence,binary,11,shuffled,0.9652460108252858
+Optimal action is buy,evidence,binary,12,activations,0.982818923054868
+Optimal action is buy,evidence,binary,12,shuffled,0.9652604152733792
+Optimal action is buy,evidence,binary,13,activations,0.9823559229375746
+Optimal action is buy,evidence,binary,13,shuffled,0.9661802421730687
+Optimal action is buy,evidence,binary,14,activations,0.9814354101117854
+Optimal action is buy,evidence,binary,14,shuffled,0.9664388363126533
+Optimal action is buy,evidence,binary,15,activations,0.9826865393176268
+Optimal action is buy,evidence,binary,15,shuffled,0.9669045801343454
+Optimal action is buy,evidence,binary,16,activations,0.9831214164648331
+Optimal action is buy,evidence,binary,16,shuffled,0.9672026150246624
+Optimal action is buy,evidence,binary,17,activations,0.9841194389398876
+Optimal action is buy,evidence,binary,17,shuffled,0.9675099099173252
+Optimal action is buy,evidence,binary,18,activations,0.9860393460929306
+Optimal action is buy,evidence,binary,18,shuffled,0.9681015211783113
+Optimal action is buy,evidence,binary,19,activations,0.9858856986465993
+Optimal action is buy,evidence,binary,19,shuffled,0.9680054915243541
+Optimal action is buy,evidence,binary,20,activations,0.986627870686468
+Optimal action is buy,evidence,binary,20,shuffled,0.9669069808756945
+Optimal action is buy,evidence,binary,21,activations,0.9856915815603858
+Optimal action is buy,evidence,binary,21,shuffled,0.9677993707313961
+Optimal action is buy,evidence,binary,22,activations,0.9861264587075917
+Optimal action is buy,evidence,binary,22,shuffled,0.9667317267572226
+Optimal action is buy,evidence,binary,23,activations,0.9857402823134641
+Optimal action is buy,evidence,binary,23,shuffled,0.9662052784757076
+Optimal action is buy,evidence,binary,24,activations,0.9863315506114002
+Optimal action is buy,evidence,binary,24,shuffled,0.9662440333003403
+Optimal action is buy,evidence,binary,25,activations,0.9841105219005913
+Optimal action is buy,evidence,binary,25,shuffled,0.9668243267806813
+Optimal action is buy,evidence,binary,26,activations,0.9836900492014791
+Optimal action is buy,evidence,binary,26,shuffled,0.9672904135654232
+Optimal action is buy,evidence,binary,27,activations,0.9833978446830096
+Optimal action is buy,evidence,binary,27,shuffled,0.9671998713202636
+Optimal action is buy,evidence,binary,28,activations,0.9831317053563283
+Optimal action is buy,evidence,binary,28,shuffled,0.9668792008686568
+Optimal action is buy,evidence,binary,29,activations,0.9846242805492622
+Optimal action is buy,evidence,binary,29,shuffled,0.9671957557636656
+Optimal action is buy,evidence,binary,30,activations,0.9840186078032325
+Optimal action is buy,evidence,binary,30,shuffled,0.9671281920428457
+Optimal action is buy,evidence,binary,31,activations,0.9836722151228872
+Optimal action is buy,evidence,binary,31,shuffled,0.9669940934903556
+Optimal action is buy,evidence,binary,32,activations,0.9835171958243564
+Optimal action is buy,evidence,binary,32,shuffled,0.9663819044463788
+Optimal action is buy,evidence,binary,33,activations,0.9822358858701282
+Optimal action is buy,evidence,binary,33,shuffled,0.9667540193554627
+Optimal action is buy,evidence,binary,34,activations,0.9841153233832894
+Optimal action is buy,evidence,binary,34,shuffled,0.9670163860885956
+Optimal action is buy,evidence,binary,35,activations,0.9847532346560047
+Optimal action is buy,evidence,binary,35,shuffled,0.966979689042262
+Optimal action is buy,evidence,binary,36,activations,0.985398005189717
+Optimal action is buy,evidence,binary,36,shuffled,0.9664323200147062
+Price,prompt cue,continuous,-1,surface,0.9999834289987277
+Price,prompt cue,continuous,0,activations,-0.0002609112407627734
+Price,prompt cue,continuous,0,shuffled,-0.0002609112407627734
+Price,prompt cue,continuous,1,activations,0.9904095409287057
+Price,prompt cue,continuous,1,shuffled,0.9904095409287057
+Price,prompt cue,continuous,2,activations,0.996273741396722
+Price,prompt cue,continuous,2,shuffled,0.996273741396722
+Price,prompt cue,continuous,3,activations,0.9980137034184903
+Price,prompt cue,continuous,3,shuffled,0.9980137034184903
+Price,prompt cue,continuous,4,activations,0.9983000300883129
+Price,prompt cue,continuous,4,shuffled,0.9983000300883129
+Price,prompt cue,continuous,5,activations,0.9989694416681644
+Price,prompt cue,continuous,5,shuffled,0.9989694416681644
+Price,prompt cue,continuous,6,activations,0.9988594306886308
+Price,prompt cue,continuous,6,shuffled,0.9988594306886308
+Price,prompt cue,continuous,7,activations,0.9985648398615234
+Price,prompt cue,continuous,7,shuffled,0.9985648398615234
+Price,prompt cue,continuous,8,activations,0.9989690903056468
+Price,prompt cue,continuous,8,shuffled,0.9989690903056468
+Price,prompt cue,continuous,9,activations,0.9989466280610373
+Price,prompt cue,continuous,9,shuffled,0.9989466280610373
+Price,prompt cue,continuous,10,activations,0.9993637111295454
+Price,prompt cue,continuous,10,shuffled,0.9993637111295454
+Price,prompt cue,continuous,11,activations,0.9993251347281438
+Price,prompt cue,continuous,11,shuffled,0.9993251347281438
+Price,prompt cue,continuous,12,activations,0.9991096405528259
+Price,prompt cue,continuous,12,shuffled,0.9991096405528259
+Price,prompt cue,continuous,13,activations,0.9990068006892892
+Price,prompt cue,continuous,13,shuffled,0.9990068006892892
+Price,prompt cue,continuous,14,activations,0.9989724114997747
+Price,prompt cue,continuous,14,shuffled,0.9989724114997747
+Price,prompt cue,continuous,15,activations,0.9987934360546622
+Price,prompt cue,continuous,15,shuffled,0.9987934360546622
+Price,prompt cue,continuous,16,activations,0.9988482488575631
+Price,prompt cue,continuous,16,shuffled,0.9988482488575631
+Price,prompt cue,continuous,17,activations,0.9989158428033778
+Price,prompt cue,continuous,17,shuffled,0.9989158428033778
+Price,prompt cue,continuous,18,activations,0.9987893145176981
+Price,prompt cue,continuous,18,shuffled,0.9987893145176981
+Price,prompt cue,continuous,19,activations,0.9987579109572282
+Price,prompt cue,continuous,19,shuffled,0.9987579109572282
+Price,prompt cue,continuous,20,activations,0.9988019623118906
+Price,prompt cue,continuous,20,shuffled,0.9988019623118906
+Price,prompt cue,continuous,21,activations,0.9991295524378648
+Price,prompt cue,continuous,21,shuffled,0.9991295524378648
+Price,prompt cue,continuous,22,activations,0.9988500838265959
+Price,prompt cue,continuous,22,shuffled,0.9988500838265959
+Price,prompt cue,continuous,23,activations,0.9986035357233518
+Price,prompt cue,continuous,23,shuffled,0.9986035357233518
+Price,prompt cue,continuous,24,activations,0.9985920490906182
+Price,prompt cue,continuous,24,shuffled,0.9985920490906182
+Price,prompt cue,continuous,25,activations,0.99839553116186
+Price,prompt cue,continuous,25,shuffled,0.99839553116186
+Price,prompt cue,continuous,26,activations,0.9982948031269688
+Price,prompt cue,continuous,26,shuffled,0.9982948031269688
+Price,prompt cue,continuous,27,activations,0.9981013852294239
+Price,prompt cue,continuous,27,shuffled,0.9981013852294239
+Price,prompt cue,continuous,28,activations,0.9978413539789245
+Price,prompt cue,continuous,28,shuffled,0.9978413539789245
+Price,prompt cue,continuous,29,activations,0.9977283535637789
+Price,prompt cue,continuous,29,shuffled,0.9977283535637789
+Price,prompt cue,continuous,30,activations,0.997644740006471
+Price,prompt cue,continuous,30,shuffled,0.997644740006471
+Price,prompt cue,continuous,31,activations,0.9973588291708761
+Price,prompt cue,continuous,31,shuffled,0.9973588291708761
+Price,prompt cue,continuous,32,activations,0.9971958431594607
+Price,prompt cue,continuous,32,shuffled,0.9971958431594607
+Price,prompt cue,continuous,33,activations,0.9972454342357242
+Price,prompt cue,continuous,33,shuffled,0.9972454342357242
+Price,prompt cue,continuous,34,activations,0.9972255397345584
+Price,prompt cue,continuous,34,shuffled,0.9972255397345584
+Price,prompt cue,continuous,35,activations,0.9970099882618344
+Price,prompt cue,continuous,35,shuffled,0.9970099882618344
+Price,prompt cue,continuous,36,activations,0.9966214080870892
+Price,prompt cue,continuous,36,shuffled,0.9966214080870892
+Rows seen,prompt cue,continuous,-1,surface,0.9999214804663343
+Rows seen,prompt cue,continuous,0,activations,-0.00021737369592211842
+Rows seen,prompt cue,continuous,0,shuffled,-0.0005836785764128383
+Rows seen,prompt cue,continuous,1,activations,0.9999586361694263
+Rows seen,prompt cue,continuous,1,shuffled,0.30176438620697255
+Rows seen,prompt cue,continuous,2,activations,0.9999371428719854
+Rows seen,prompt cue,continuous,2,shuffled,0.3027547803056119
+Rows seen,prompt cue,continuous,3,activations,0.9999048897013858
+Rows seen,prompt cue,continuous,3,shuffled,0.3032344187750951
+Rows seen,prompt cue,continuous,4,activations,0.9998621781301511
+Rows seen,prompt cue,continuous,4,shuffled,0.30293413071251873
+Rows seen,prompt cue,continuous,5,activations,0.9998084433776183
+Rows seen,prompt cue,continuous,5,shuffled,0.2990071596613506
+Rows seen,prompt cue,continuous,6,activations,0.9997445231469614
+Rows seen,prompt cue,continuous,6,shuffled,0.29844492996164523
+Rows seen,prompt cue,continuous,7,activations,0.9996723102769431
+Rows seen,prompt cue,continuous,7,shuffled,0.3002558381321069
+Rows seen,prompt cue,continuous,8,activations,0.9995687458724152
+Rows seen,prompt cue,continuous,8,shuffled,0.30390939652242516
+Rows seen,prompt cue,continuous,9,activations,0.9995912269948629
+Rows seen,prompt cue,continuous,9,shuffled,0.3072499778878691
+Rows seen,prompt cue,continuous,10,activations,0.9995509718217223
+Rows seen,prompt cue,continuous,10,shuffled,0.30545501467361436
+Rows seen,prompt cue,continuous,11,activations,0.9995640673563133
+Rows seen,prompt cue,continuous,11,shuffled,0.306101767235377
+Rows seen,prompt cue,continuous,12,activations,0.999517867140828
+Rows seen,prompt cue,continuous,12,shuffled,0.30342660082879297
+Rows seen,prompt cue,continuous,13,activations,0.9995339336848713
+Rows seen,prompt cue,continuous,13,shuffled,0.3042209054831258
+Rows seen,prompt cue,continuous,14,activations,0.9994919923756664
+Rows seen,prompt cue,continuous,14,shuffled,0.3063734296834929
+Rows seen,prompt cue,continuous,15,activations,0.9994078663208263
+Rows seen,prompt cue,continuous,15,shuffled,0.3078113630649975
+Rows seen,prompt cue,continuous,16,activations,0.9993628608633535
+Rows seen,prompt cue,continuous,16,shuffled,0.30714186799856436
+Rows seen,prompt cue,continuous,17,activations,0.9993695853930513
+Rows seen,prompt cue,continuous,17,shuffled,0.30775961228710663
+Rows seen,prompt cue,continuous,18,activations,0.999305372773641
+Rows seen,prompt cue,continuous,18,shuffled,0.3085574861995337
+Rows seen,prompt cue,continuous,19,activations,0.9993297531536999
+Rows seen,prompt cue,continuous,19,shuffled,0.3079608150564411
+Rows seen,prompt cue,continuous,20,activations,0.9992670642175735
+Rows seen,prompt cue,continuous,20,shuffled,0.30696028291640937
+Rows seen,prompt cue,continuous,21,activations,0.9991553981639083
+Rows seen,prompt cue,continuous,21,shuffled,0.30920268356846736
+Rows seen,prompt cue,continuous,22,activations,0.9991948865933904
+Rows seen,prompt cue,continuous,22,shuffled,0.3091489557992095
+Rows seen,prompt cue,continuous,23,activations,0.999200186575982
+Rows seen,prompt cue,continuous,23,shuffled,0.30913707439058635
+Rows seen,prompt cue,continuous,24,activations,0.999135138898172
+Rows seen,prompt cue,continuous,24,shuffled,0.30844852847903736
+Rows seen,prompt cue,continuous,25,activations,0.9991210011758491
+Rows seen,prompt cue,continuous,25,shuffled,0.3059950264314738
+Rows seen,prompt cue,continuous,26,activations,0.9989816297884209
+Rows seen,prompt cue,continuous,26,shuffled,0.30604200410638227
+Rows seen,prompt cue,continuous,27,activations,0.9990035133386569
+Rows seen,prompt cue,continuous,27,shuffled,0.3055277699025887
+Rows seen,prompt cue,continuous,28,activations,0.9989560593300267
+Rows seen,prompt cue,continuous,28,shuffled,0.3052553520242854
+Rows seen,prompt cue,continuous,29,activations,0.9988737549392118
+Rows seen,prompt cue,continuous,29,shuffled,0.305203968472962
+Rows seen,prompt cue,continuous,30,activations,0.9988561153277584
+Rows seen,prompt cue,continuous,30,shuffled,0.3043393761072876
+Rows seen,prompt cue,continuous,31,activations,0.9988130118424198
+Rows seen,prompt cue,continuous,31,shuffled,0.30436051603540787
+Rows seen,prompt cue,continuous,32,activations,0.9987502527633516
+Rows seen,prompt cue,continuous,32,shuffled,0.30387334818973744
+Rows seen,prompt cue,continuous,33,activations,0.9987533083381038
+Rows seen,prompt cue,continuous,33,shuffled,0.3047948890859256
+Rows seen,prompt cue,continuous,34,activations,0.9987933180722479
+Rows seen,prompt cue,continuous,34,shuffled,0.3049330064894475
+Rows seen,prompt cue,continuous,35,activations,0.9987570050656926
+Rows seen,prompt cue,continuous,35,shuffled,0.305865781250705
+Rows seen,prompt cue,continuous,36,activations,0.9984916883027782
+Rows seen,prompt cue,continuous,36,shuffled,0.306713752249879
+Value of buying,evidence,continuous,-1,surface,0.945445027758807
+Value of buying,evidence,continuous,0,activations,-0.0005199717949959659
+Value of buying,evidence,continuous,0,shuffled,-0.000380973529228279
+Value of buying,evidence,continuous,1,activations,0.9511627863699332
+Value of buying,evidence,continuous,1,shuffled,0.9257977740040766
+Value of buying,evidence,continuous,2,activations,0.9509035791128014
+Value of buying,evidence,continuous,2,shuffled,0.9316458264754865
+Value of buying,evidence,continuous,3,activations,0.9509780359186711
+Value of buying,evidence,continuous,3,shuffled,0.932102891128948
+Value of buying,evidence,continuous,4,activations,0.9478936071013562
+Value of buying,evidence,continuous,4,shuffled,0.933199505666757
+Value of buying,evidence,continuous,5,activations,0.9484385297736049
+Value of buying,evidence,continuous,5,shuffled,0.9347524182955482
+Value of buying,evidence,continuous,6,activations,0.9485523376902073
+Value of buying,evidence,continuous,6,shuffled,0.9342611467428041
+Value of buying,evidence,continuous,7,activations,0.9486102606311055
+Value of buying,evidence,continuous,7,shuffled,0.933741648714765
+Value of buying,evidence,continuous,8,activations,0.9486354318861556
+Value of buying,evidence,continuous,8,shuffled,0.9340574149405925
+Value of buying,evidence,continuous,9,activations,0.9483371419978689
+Value of buying,evidence,continuous,9,shuffled,0.9345870117976991
+Value of buying,evidence,continuous,10,activations,0.9504346988837268
+Value of buying,evidence,continuous,10,shuffled,0.9353597737276725
+Value of buying,evidence,continuous,11,activations,0.9511067732501784
+Value of buying,evidence,continuous,11,shuffled,0.9354778701316886
+Value of buying,evidence,continuous,12,activations,0.9502014393523713
+Value of buying,evidence,continuous,12,shuffled,0.9351350564796973
+Value of buying,evidence,continuous,13,activations,0.9507272269942948
+Value of buying,evidence,continuous,13,shuffled,0.9350165621289307
+Value of buying,evidence,continuous,14,activations,0.9522236576546513
+Value of buying,evidence,continuous,14,shuffled,0.9351794335427747
+Value of buying,evidence,continuous,15,activations,0.952330330597129
+Value of buying,evidence,continuous,15,shuffled,0.9345701774934043
+Value of buying,evidence,continuous,16,activations,0.9531997366636051
+Value of buying,evidence,continuous,16,shuffled,0.9339433904342604
+Value of buying,evidence,continuous,17,activations,0.9555086088231104
+Value of buying,evidence,continuous,17,shuffled,0.9347155159917664
+Value of buying,evidence,continuous,18,activations,0.9571529229610736
+Value of buying,evidence,continuous,18,shuffled,0.9347560737617908
+Value of buying,evidence,continuous,19,activations,0.9563141009700857
+Value of buying,evidence,continuous,19,shuffled,0.934324108829783
+Value of buying,evidence,continuous,20,activations,0.9545893572428437
+Value of buying,evidence,continuous,20,shuffled,0.9341471042004088
+Value of buying,evidence,continuous,21,activations,0.955795198893411
+Value of buying,evidence,continuous,21,shuffled,0.9345034951874143
+Value of buying,evidence,continuous,22,activations,0.956640750058922
+Value of buying,evidence,continuous,22,shuffled,0.9342175154597769
+Value of buying,evidence,continuous,23,activations,0.957478565853171
+Value of buying,evidence,continuous,23,shuffled,0.933507334409913
+Value of buying,evidence,continuous,24,activations,0.9581448244130002
+Value of buying,evidence,continuous,24,shuffled,0.9323762054881676
+Value of buying,evidence,continuous,25,activations,0.9566750020011481
+Value of buying,evidence,continuous,25,shuffled,0.9316965099111056
+Value of buying,evidence,continuous,26,activations,0.9564923146980497
+Value of buying,evidence,continuous,26,shuffled,0.931189862678969
+Value of buying,evidence,continuous,27,activations,0.9550339537414911
+Value of buying,evidence,continuous,27,shuffled,0.9307056826394305
+Value of buying,evidence,continuous,28,activations,0.9549774802226745
+Value of buying,evidence,continuous,28,shuffled,0.9303009353410753
+Value of buying,evidence,continuous,29,activations,0.9553138180344661
+Value of buying,evidence,continuous,29,shuffled,0.9303646799916404
+Value of buying,evidence,continuous,30,activations,0.9562226437957596
+Value of buying,evidence,continuous,30,shuffled,0.9303503286530287
+Value of buying,evidence,continuous,31,activations,0.955641287416473
+Value of buying,evidence,continuous,31,shuffled,0.9300561487527669
+Value of buying,evidence,continuous,32,activations,0.9555138869744262
+Value of buying,evidence,continuous,32,shuffled,0.9300606558641431
+Value of buying,evidence,continuous,33,activations,0.9543415857942166
+Value of buying,evidence,continuous,33,shuffled,0.930695072572642
+Value of buying,evidence,continuous,34,activations,0.9537958868771297
+Value of buying,evidence,continuous,34,shuffled,0.9309488970673221
+Value of buying,evidence,continuous,35,activations,0.954441900078294
+Value of buying,evidence,continuous,35,shuffled,0.9303821194459087
+Value of buying,evidence,continuous,36,activations,0.9548693730663683
+Value of buying,evidence,continuous,36,shuffled,0.9303284305952049
