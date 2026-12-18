@@ -4,142 +4,93 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paper figures review</title>
-<meta name="claude:search" content="A review page of draft figures for a CogSci paper on whether language models buy information rationally in a variable attribution task. Each figure is shown with what it shows, why that chart form was chosen, and open questions for the team. Reads like a journal article with wide figures and short notes.">
+<meta name="claude:search" content="Review page for the final figures of a CogSci paper on whether a language model buys evidence rationally. Each figure sits in its paper section with what it shows and what it took from the team's draft versus the redesign. Plain black on white.">
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:#000;font:16px/1.55 Helvetica,Arial,sans-serif;overflow-x:clip}
-header,section,footer{max-width:960px;margin:0 auto;padding:0 20px}
-header{padding-top:36px;padding-bottom:20px;border-bottom:1px solid #000}
-h1{font-size:28px;line-height:1.2;margin:0 0 10px}
+header,section{max-width:980px;margin:0 auto;padding:0 20px}
+header{padding-top:34px;padding-bottom:18px;border-bottom:1px solid #000}
+h1{font-size:27px;line-height:1.2;margin:0 0 10px}
 h2{font-size:20px;line-height:1.25;margin:0 0 4px}
 h3{font-size:15px;margin:0 0 2px}
-p{margin:0 0 8px;max-width:75ch}
-.lede{max-width:75ch}
-.status{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:10px;font-size:14px}
-nav{border-bottom:1px solid #ccc}
-nav .scroll{max-width:960px;margin:0 auto;padding:8px 20px;display:flex;gap:16px;overflow-x:auto;font-size:14px}
+p,li{max-width:76ch}
+p{margin:0 0 8px}
+nav .scroll{max-width:980px;margin:0 auto;padding:8px 20px;display:flex;gap:16px;overflow-x:auto;font-size:14px;border-bottom:1px solid #ccc}
 nav a{flex:none;color:#000}
-section{padding-top:28px;padding-bottom:24px;border-bottom:1px solid #ccc}
-.num{font-size:13px;margin-bottom:2px}
-figure{margin:14px 0}
+section{padding-top:26px;padding-bottom:22px;border-bottom:1px solid #ccc}
+.num{font-size:13px;color:#444;margin-bottom:2px}
+figure{margin:12px 0}
 figure img{display:block;width:100%;height:auto}
 figure.col img{max-width:520px}
-.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 28px}
-.notes p,.ask{font-size:15px}
-.ask{margin-top:6px}
-.ask ul{margin:2px 0 0;padding-left:20px}
-.pending{border:1px dashed #999;padding:20px;text-align:center;margin:12px 0}
-table{border-collapse:collapse;font-size:14px;margin:6px 0}
-td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid #ccc}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:8px 28px;font-size:15px}
+.warn{border-left:3px solid #d55e00;padding:4px 10px;margin:8px 0;font-size:15px}
+ul{padding-left:20px}
+table{border-collapse:collapse;font-size:14px}
+td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid #ddd;vertical-align:top}
 .scroll{overflow-x:auto}
-footer{padding-top:20px;padding-bottom:40px;font-size:14px}
 </style>
 </head>
 <body>
 <header>
-  <h1>Qwen3-4B encodes the evidence but buys on price and wording</h1>
-  <p class="lede">Draft figures for the CogSci paper, in story order. Each has what it shows, why it is drawn this way, and what we still need to decide. Edit requests can reference the figure number.</p>
-  <div class="status">
-    <span><b>5</b> figures drafted</span>
-    <span>Figure 1 (task) comes from the slides</span>
-    <span>Captions: <b>figures/latex/figures.tex</b></span>
-    <span>Branch <b>viz/paper-figures</b></span>
-  </div>
+<h1>Final figures: six figures, one style, mapped to the paper</h1>
+<p>Each of the team's three draft figures is kept for what it does well and redrawn in the shared style; two of mine are added where the draft had no figure. Captions and LaTeX blocks are in <code>figures/latex/figures.tex</code>.</p>
 </header>
-<nav><div class="scroll">
-  <a href="#accuracy">3 Accuracy</a><a href="#purchases">2 Purchases vs price</a><a href="#framing">4 Framing</a><a href="#probes">5 Probes by layer</a><a href="#encoded">6 Encoded vs used</a><a href="#thinking">Thinking (future work)</a><a href="#style">Shared style</a>
-</div></nav>
+<nav><div class="scroll"><a href="#f2">2 Stopping</a><a href="#f3">3 Purchases</a><a href="#f4">4 Framing</a><a href="#f5">5 Full information</a><a href="#f6">6 Internal</a><a href="#map">Section map</a></div></nav>
 
-<section id="accuracy">
-  <div class="num">Figure 3 · full width (figure*) · Results › Model behavior</div>
-  <h2>Without reasoning, every model answers at chance</h2>
-  <figure><img src="fig_accuracy.png" alt="Dot plot of accuracy per model and condition, each with a chance tick; direct conditions sit near chance, thinking conditions near 100%"></figure>
-  <div class="notes">
-    <div><h3>What it shows</h3><p>Accuracy per condition, each with its own chance mark (chance differs because the number of answer options differs). Qwen3-4B direct sits at 18–24%, about chance, even with all 16 rows free. With thinking on, it reaches 92% (39 puzzles). Hu et al.'s models show the same split: 10–15% forced-direct, about 100% with reasoning.</p></div>
-    <div><h3>Why this form</h3><p>Dot plot with capped 95% Wilson intervals and a grey chance tick per row, so distance from chance is read on one axis. Hollow = direct answer, filled = thinking; legend above the plot.</p></div>
-  </div>
-  <div class="ask"><b>To decide</b><ul>
-    <li>Caption footnotes: * thinking pilot includes forced answers; † earlier 8-cap bank, letter choice.</li>
-    <li>Keep the Hu et al. block, or move it to the text? It is the strongest external anchor.</li>
-  </ul></div>
+<section id="f2">
+<div class="num">Figure 2 · full width · Results › Model behavior against the benchmarks</div>
+<h2>Qwen3-4B stops after a few rows on both circuits but solves no more than guessing</h2>
+<figure><img src="fig_stopping.png" alt="Cumulative stopped and solved curves for four policies on two circuits"></figure>
+<div class="notes"><div><h3>Kept from the draft</h3><p>Cumulative stopped/solved step curves at price 2 and the same three baselines. It is the only figure that shows <i>when</i> each policy stops.</p></div>
+<div><h3>Changed</h3><p>One row instead of a 2×2 page-wide grid (a third of the height), baselines in greys with line styles, Qwen3-4B as the only colour, plain-language legend, panel letters.</p></div></div>
 </section>
 
-<section id="purchases">
-  <div class="num">Figure 2 · column · Results › Cost levels (replaces Table 2)</div>
-  <h2>As rows get pricier, the optimum buys less and Qwen3-4B buys more</h2>
-  <figure class="col"><img src="fig_purchases.png" alt="Two panels, AND and AND-OR, mean rows bought by price for optimal policy and two models"></figure>
-  <div class="notes">
-    <div><h3>What it shows</h3><p>Mean rows bought at price 0, 2 and 10. The optimal policy buys 4.5 → 4.5 → 0 (AND) and 6.9 → 2.7 → 0 (AND–OR). Qwen3-4B goes the wrong way: about 2.1 → 3.6 → 3.8 (AND). Qwen3.5-9B mostly stops buying once rows cost anything (n = 10 per cell, so wide intervals).</p></div>
-    <div><h3>Why this form</h3><p>Standard point plot with prices at their true spacing (0, 2, 10): mean rows bought on y, capped 95% bootstrap bars over puzzles, one line per agent and a legend. Black = optimal; seaborn colorblind palette for the models.</p></div>
-  </div>
-  <div class="ask"><b>To decide</b><ul>
-    <li>Table 2 in the template is outdated; replace with these optimal values.</li>
-    <li>Add the myopic policy? It differs from optimal only at AND–OR, price 2 (buys 0).</li>
-  </ul></div>
+<section id="f3">
+<div class="num">Figure 3 · column · Results › The cost levels call for different behavior (replaces Table 2)</div>
+<h2>The optimum buys less as rows get pricier; Qwen3-4B buys more under either wording</h2>
+<figure class="col"><img src="fig_purchases.png" alt="Rows bought by price for optimal and Qwen3-4B gain and loss"></figure>
+<div class="notes"><div><h3>Why it's added</h3><p>The abstract's headline numbers (4.55 rows at price 10 against 0 optimal; loss wording up for AND, down for AND–OR) had no figure. This shows both.</p></div>
+<div><h3>Choices</h3><p>Prices at true spacing; wording split into green/vermilion lines that share the neutral price-0 point. Qwen3.5-9B dropped: not in Methods, 10 puzzles per cell.</p></div></div>
 </section>
 
-<section id="framing">
-  <div class="num">Figure 4 · column · Results › Framing</div>
-  <h2>Loss wording drives buying, but only when the model picks a letter</h2>
-  <figure class="col"><img src="fig_framing.png" alt="Dumbbell chart of gain versus loss wording purchases at price 2 and 10 for two protocols, with optimal tick"></figure>
-  <div class="notes">
-    <div><h3>What it shows</h3><p>Gain and loss wordings have identical payoffs, so the optimum (dashed black line) cannot differ. With the earlier letter-choice protocol, loss wording raises buying sharply: AND–OR at price 10 goes from 0.9 to 4.8 rows, against an optimum of 0. With JSON actions on the matched bank the gap nearly vanishes, but the model overbuys at price 10 under both wordings.</p></div>
-    <div><h3>Why this form</h3><p>2×2 point plots (rows = response format, columns = gate), gain vs loss in two palette colours with different markers, optimum as a dashed black segment at each price. Shared axes so all four panels compare directly.</p></div>
-  </div>
-  <div class="ask"><b>To decide</b><ul>
-    <li>The two blocks use different banks (cap 14 vs 8). Keep both, or show only letter choice and mention JSON in text?</li>
-    <li>Framing story: is it a wording bias, or a response-format artifact? The figure currently supports the second.</li>
-  </ul></div>
+<section id="f4">
+<div class="num">Figure 4 · full width · Results › Effect of gain vs. loss framing</div>
+<h2>Loss wording raises P(buy) at the first decision for nearly every puzzle</h2>
+<div class="warn"><b>Stand-in data.</b> The team's 12,000-prompt results (paraphrases, "+ total") are not pushed to any branch. This uses the first decision of the earlier letter-choice games so the design can be judged. Push <code>data/framing/first_decision.csv</code> (schema in <code>figures/fig_framing_first.py</code>) and it regenerates with the real data, including the "+ total" columns as open points.</div>
+<figure><img src="fig_framing_first.png" alt="Per-puzzle P(buy) lines from gain to loss in four panels"></figure>
+<div class="notes"><div><h3>Kept from the draft</h3><p>One line per puzzle joining matched gain and loss: it shows the effect holds puzzle by puzzle, not just on average.</p></div>
+<div><h3>Changed</h3><p>One row of four panels, means with 95% intervals instead of "mean ± SD" text under the ticks, y-axis from 0 so the size of the effect is honest, wording colours shared with Figure 3.</p></div></div>
 </section>
 
-<section id="probes">
-  <div class="num">Figure 5 · full width (figure*) · Results › Internal analyses</div>
-  <h2>The activations carry evidence beyond what the prompt spells out</h2>
-  <figure><img src="fig_probes.png" alt="Small multiples of probe R squared by layer for four Bayesian quantities, raw on top and residualized on bottom"></figure>
-  <div class="notes">
-    <div><h3>What it shows</h3><p>Top row: linear probes on the decision-token activation, by layer (5-fold, grouped by puzzle). Dashed = surface features alone (rows seen, price, wording, gate, number of 1-outputs); dotted = shuffled-label floor. Bottom row: the same probes after removing everything surface features and the identity of each visible row explain. Entropy, confidence and value of buying stay decodable (R² 0.15–0.30, best around layers 22–23); the floor is ≤ 0.003.</p></div>
-    <div><h3>Why this form</h3><p>Line plots of R² by layer from layer 1 (layer 0 is the token embedding and carries nothing), the usual form in probing papers, with two reference lines: surface features only (dashed) and shuffled labels (dotted). The raw row alone would mislead (value of buying is almost all price), so the residual row is the real test.</p></div>
-  </div>
-  <div class="ask"><b>To decide</b><ul>
-    <li>Drop the top row to save space, keeping only the residual row and stating raw numbers in text?</li><li>The bottom row uses the strict control (surface features plus which rows are visible), so values are lower than earlier drafts: best 0.15–0.30.</li>
-    <li>Add a PCA panel at layer 23 coloured by wording, then by confidence? Intuitive, but redundant with this.</li>
-  </ul></div>
+<section id="f5">
+<div class="num">Figure 5 · column · Results › Reasoning</div>
+<h2>With all rows shown, direct answers sit at chance; thinking solves nearly all</h2>
+<figure class="col"><img src="fig_fullinfo.png" alt="Accuracy dot plot and thinking-token strip plot"></figure>
+<div class="notes"><div><h3>Kept from the draft</h3><p>Accuracy by mode and circuit next to thinking tokens per answer, with forced answers marked. Same numbers: 21%, 24%, 100%, 84%.</p></div>
+<div><h3>Changed</h3><p>Column width instead of page width; dots with Wilson intervals instead of bars; colour now means correct (blue) vs wrong (vermilion) instead of open = correct, filled = wrong.</p></div></div>
 </section>
 
-<section id="encoded">
-  <div class="num">Figure 6 · column · Results › Internal analyses (or fold into 5c)</div>
-  <h2>Encoded, but not used: the buy choice ignores the evidence</h2>
-  <figure class="col"><img src="fig_encoded_used.png" alt="Paired bars per Bayesian quantity: decodable R squared versus share of buy choice explained"></figure>
-  <div class="notes">
-    <div><h3>What it shows</h3><p>Blue: how much of each quantity the activations carry beyond the controls (best layer). Black: how much of the model's buy-vs-guess log-odds that quantity explains beyond the same controls. Value of buying explains 1.8%; the others round to 0%. Surface features alone explain 78% of the buy preference.</p></div>
-    <div><h3>Why this form</h3><p>Grouped bar chart with values printed on the bars: decodable vs used, side by side per quantity on one R² axis. It is the paper's central claim, so it gets its own figure.</p></div>
-  </div>
-  <div class="ask"><b>To decide</b><ul>
-    <li>The dark bars are near zero. Fine as is, or a small table instead?</li>
-    <li>Wording: "used" means linear, within-condition. Say so in the caption.</li>
-  </ul></div>
+<section id="f6">
+<div class="num">Figure 6 · full width · Results › Reasoning and internal analyses</div>
+<h2>The activations encode the evidence, but the buy decision doesn't use it</h2>
+<figure><img src="fig_internal.png" alt="Residual probe curves by layer and encoded versus used bars"></figure>
+<div class="notes"><div><h3>What it shows</h3><p>Beyond surface features and row identity, entropy and value of buying are decodable (R² up to 0.26 and 0.30, layers 22–23); shuffled labels stay at 0. Yet these quantities explain at most 2% of the buy preference.</p></div>
+<div><h3>Needs</h3><p>A short Methods paragraph (drafted in the .tex file): these come from the letter-choice games with thinking off on the earlier 8-purchase bank.</p></div></div>
 </section>
 
-<section id="thinking">
-  <div class="num">Not in this paper: thinking run could not get a GPU</div>
-  <h2>Does thinking connect the evidence to the choice?</h2>
-  <p>The thinking run plays the pilot puzzles again with reasoning on, saving activations along the reasoning trace (every 16th token, 7 layers).</p>
-  <div class="pending">Figure 6: probe readout of confidence across reasoning tokens, aligned to the final answer</div>
-  <div class="pending">Figure 7: direct vs thinking on identical prompts: purchases, accuracy, and encoded-vs-used side by side</div>
+<section id="map">
+<h2>Section map</h2>
+<div class="scroll"><table>
+<tr><th>#</th><th>File</th><th>Section</th><th>Width</th></tr>
+<tr><td>1</td><td>fig_task.pdf (slides)</td><td>Methods › Task</td><td>column</td></tr>
+<tr><td>2</td><td>fig_stopping.pdf</td><td>Results › Model behavior against the benchmarks</td><td>full</td></tr>
+<tr><td>3</td><td>fig_purchases.pdf</td><td>Results › The cost levels call for different behavior</td><td>column</td></tr>
+<tr><td>4</td><td>fig_framing_first.pdf</td><td>Results › Effect of gain vs. loss framing</td><td>full</td></tr>
+<tr><td>5</td><td>fig_fullinfo.pdf</td><td>Results › Reasoning</td><td>column</td></tr>
+<tr><td>6</td><td>fig_internal.pdf</td><td>Results › Reasoning and internal analyses</td><td>full</td></tr>
+</table></div>
+<p>Dropped: my accuracy-vs-chance dot plot (its Hu et al. comparison goes in the text) and my two-protocol framing figure. Also fix Table 1 ("at most 14 purchases") and remove Table 2.</p>
 </section>
-
-<section id="style">
-  <h2>Shared style</h2>
-  <div class="scroll"><table>
-    <tr><th>Encoding</th><th>Rule</th></tr>
-    <tr><td>Theme</td><td>Nature style: seaborn <code>ticks</code>, despined, 0.5 pt axes, bold lowercase panel letters</td></tr><tr><td>Colour</td><td>seaborn <code>colorblind</code> palette (Okabe–Ito): Qwen3-4B slot 0, Qwen3.5-9B slot 1, outside models grey, optimal black; gain/loss wording slots 2/3</td></tr>
-    <tr><td>Fill</td><td>Hollow = direct, filled = thinking</td></tr>
-    <tr><td>Intervals</td><td>Capped 95% bars: bootstrap over puzzles, Wilson for pooled proportions</td></tr>
-    <tr><td>Type</td><td>Helvetica 7 pt (6.5 pt ticks), as in most reference figures even under Times body text; column 3.25 in, full 6.875 in; PDFs embed fonts</td></tr>
-    <tr><td>Legends</td><td>Ordinary legends, no floating annotations</td></tr><tr><td>Tooling</td><td>matplotlib + seaborn, one script per figure in <code>figures/</code></td></tr>
-  </table></div>
-</section>
-<footer>Regenerate any figure with <code>PYTHONPATH=. .venv/bin/python -m figures.fig_&lt;name&gt;</code>; PDFs for LaTeX are in <code>figures/out/</code>.</footer>
 </body>
 </html>

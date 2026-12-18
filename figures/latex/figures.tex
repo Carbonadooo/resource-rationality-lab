@@ -1,96 +1,101 @@
-%% Figure and table blocks for main.tex, in order of first mention.
-%% Upload figures/out/*.pdf next to main.tex (or set \graphicspath{{figures/}}).
-%% figure* floats span both columns and LaTeX places them at the top of a page,
-%% so put each one in the source just BEFORE the paragraph that first cites it.
+%% FINAL figure set for main.tex, in order of first mention. Upload figures/out/<name>.pdf
+%% next to main.tex. figure* floats span both columns and land at the top of a page, so
+%% put each one in the source just BEFORE the paragraph that first cites it.
+%% All figures share figures/style.py: Helvetica 7 pt, despined axes, bold panel letters,
+%% Bayes-optimal in black, Qwen3-4B blue, gain wording green, loss wording vermilion.
 
-%% ===================== Methods > Task  (Figure 1, from the slides) =====================
+%% ---------------- Methods > Task: Figure 1 (task diagram from the slides) ----------------
 \begin{figure}[t]
 \begin{center}
 \includegraphics[width=\columnwidth]{fig_task.pdf}
 \end{center}
-\caption{The Variable Attribution Task with costly observations. Four binary switches
-feed a hidden circuit (here A AND B). The agent starts with one free row (input
-pattern and output light) and, at each step, either buys another row at the stated
-price or stops and names the relevant switches. A correct answer pays 20 points.}
+\caption{The Variable Attribution Task with costly observations. Four binary switches feed
+a hidden circuit (here A AND B). The agent starts with one free row (input pattern and
+output) and at each step either buys another row at the stated price or stops and names
+the relevant switches. A correct answer pays 20 points.}
 \label{fig:task}
 \end{figure}
 
-%% ===================== Methods > Design  (Table 1, corrected) =====================
-%% Change the Payoffs row to:
-%%   Correct answer 20, wrong answer 0; 1 free observation, at most 14 purchases
-%%   (the earlier letter-choice runs and the activation analyses use a bank with at most 8)
+%% ---------------- Results > Model behavior against the benchmarks: Figure 2 ----------------
+\begin{figure*}[t]
+\begin{center}
+\includegraphics[width=\textwidth]{fig_stopping.pdf}
+\end{center}
+\caption{When each policy stops, and how much it has solved by then, at a price of 2 points
+per row. For each number of rows bought, the share of games already stopped (a, c) and the
+share already answered correctly (b, d), as tie-averaged accuracy credit over all games.
+Qwen3-4B stops after 2--6 rows on both circuits, whereas the Bayes-optimal policy buys
+longer for A AND B and stops sooner for (A AND B) OR C; Qwen3-4B solves no more puzzles than
+guessing after the free row. Qwen3-4B:
+200 games per circuit (gain and loss wording pooled); baselines: 100 puzzles per circuit.}
+\label{fig:stopping}
+\end{figure*}
 
-%% ===================== Results > Cost levels  (Figure 2; replaces Table 2) =====================
-%% Table 2 is redundant with the black line in Figure 2. If you keep it, use the
-%% Bayes-optimal policy values (same planner as the figures):
-%%   AND            4.54  4.54  0.00
-%%   (X AND Y) OR Z 6.94  2.68  0.00
+%% ---------------- Results > The cost levels call for different behavior: Figure 3 ----------------
+%% Replaces Table 2. If Table 2 is kept, use: AND 4.54 / 4.54 / 0.00; (X AND Y) OR Z 6.94 / 2.68 / 0.00.
 \begin{figure}[t]
 \begin{center}
 \includegraphics[width=\columnwidth]{fig_purchases.pdf}
 \end{center}
-\caption{Rows bought by price. The Bayes-optimal policy (black) buys fewer rows as the
-price rises and none at 10 points; Qwen3-4B buys more. Gain and loss wordings are pooled
-at prices 2 and 10. Qwen3-4B: 100 puzzles per circuit and price; Qwen3.5-9B: 10. Error
-bars: 95\% bootstrap intervals over puzzles.}
+\caption{Rows bought at each price. The Bayes-optimal policy (black) buys fewer rows as
+the price rises and none at 10 points; Qwen3-4B buys more under either wording. Price 0 has
+neutral wording only, so both wording lines start from the same point. At price 10 loss
+wording raises purchases for A AND B (3.9 vs.\ 3.7) but lowers them for (A AND B) OR C
+(4.8 vs.\ 5.8). 100 puzzles per point; error bars are 95\% bootstrap intervals over puzzles.}
 \label{fig:purchases}
 \end{figure}
 
-%% ===================== Results > Model behavior  (Figure 3, full width) =====================
+%% ---------------- Results > Effect of gain vs. loss framing: Figure 4 ----------------
+%% NOTE: fig_framing_first.pdf currently shows STAND-IN data until the 12,000-prompt
+%% results are pushed as data/framing/first_decision.csv (schema in figures/fig_framing_first.py).
 \begin{figure*}[t]
 \begin{center}
-\includegraphics[width=\textwidth]{fig_accuracy.pdf}
+\includegraphics[width=\textwidth]{fig_framing_first.pdf}
 \end{center}
-\caption{Accuracy against chance. Each row is one condition, pooled over circuits; the
-grey tick is that row's chance level (1/6 for A AND B, 1/4 for (A AND B) OR C, and
-$1/\binom{n}{2}$ for Hu et al.'s items with $n$ variables). Hollow markers answer
-directly; filled markers reason first. Numbers on the right give accuracy and the number
-of puzzles. Error bars: 95\% Wilson intervals. ``Sentences'' shows the same rows as
-English sentences instead of a 0/1 table. *Thinking pilot (39 puzzles); 14 hit the
-6{,}144-token limit and were forced to answer, and 11 of those were still correct.
-$\dagger$Earlier puzzle bank (at most 8 purchases), answering by choosing a letter.}
-\label{fig:accuracy}
-\end{figure*}
-
-%% ===================== Results > Framing  (Figure 4) =====================
-\begin{figure}[t]
-\begin{center}
-\includegraphics[width=\columnwidth]{fig_framing.pdf}
-\end{center}
-\caption{Gain vs.\ loss wording at equal payoffs (Qwen3-4B). Dashed: the optimal policy,
-which cannot depend on wording. (a, b) Matched bank, answers as JSON actions: wording
-makes little difference. (c, d) Earlier bank (at most 8 purchases), answers as letter
-choices: loss wording raises purchases, most for (A AND B) OR C at price 10 (4.8 vs.\ 0.9
-rows, optimal 0). Error bars: 95\% bootstrap intervals over puzzles.}
+\caption{Probability of buying at the first decision under payoff-equivalent wordings. Each
+thin line joins one puzzle's matched gain and loss conditions (averaged over three
+paraphrases and two option orders); coloured points are means with 95\% bootstrap
+intervals over 100 puzzles. Open points: wordings that also state the maximum total gain or
+loss. Loss wording raises P(buy) for nearly every puzzle at both prices.}
 \label{fig:framing}
-\end{figure}
-
-%% ===================== Results > Internal analyses  (Figure 5, full width) =====================
-\begin{figure*}[t]
-\begin{center}
-\includegraphics[width=\textwidth]{fig_probes.pdf}
-\end{center}
-\caption{What Qwen3-4B's activations encode about the evidence. Linear (ridge) probes on
-the residual stream at the token that predicts the action, layers 1--36, for 2{,}484
-decisions from the letter-choice runs (thinking off); out-of-sample $R^2$ from 5-fold
-cross-validation grouped by puzzle. (a) Raw probes. Dashed: prediction from surface
-features alone (rows seen, price, wording, circuit, number of lit outputs). Dotted: probe
-trained on labels shuffled within condition. (b) Probes on the part of each quantity that
-surface features and the identity of every visible row cannot explain. Entropy and value
-of buying remain decodable ($R^2$ up to 0.26 and 0.30, layers 22--23).}
-\label{fig:probes}
 \end{figure*}
 
-%% ===================== Results > Internal analyses  (Figure 6) =====================
-%% Optional to save space: fold this in as panel (c) of Figure 5 and report it in text.
+%% ---------------- Results > Reasoning: Figure 5 ----------------
 \begin{figure}[t]
 \begin{center}
-\includegraphics[width=\columnwidth]{fig_encoded_used.pdf}
+\includegraphics[width=\columnwidth]{fig_fullinfo.pdf}
 \end{center}
-\caption{Encoded but not used. Blue: variance in each Bayesian quantity decodable from
-activations beyond surface features (best layer, Figure~\ref{fig:probes}b). Dark: variance
-in the model's buy-vs.-guess log-odds explained by that quantity beyond the same features.
-Surface features and row identity alone explain 79\% of the buy preference; value of buying adds 2\%, the
-others none.}
-\label{fig:encoded}
+\caption{Accuracy and reasoning effort with all 16 rows shown. (a) Exact-match accuracy
+answering directly (thinking off; 100 puzzles per circuit) and after thinking (two pilot
+runs; 20 and 19 scored answers), with 95\% Wilson intervals; dotted lines mark chance.
+(b) Thinking tokens per scored answer. Triangles hit the 6{,}144-token budget (dashed) and
+were forced to answer; all 3 wrong answers were forced.}
+\label{fig:fullinfo}
 \end{figure}
+
+%% ---------------- Results > Reasoning and internal analyses: Figure 6 ----------------
+%% Needs a short Methods paragraph, e.g.:
+%% "Activations. We recorded the residual stream of Qwen3-4B (embedding plus 36 layers) at
+%% the token that predicts the action letter for 2,484 decisions from 1,000 letter-choice
+%% games (thinking off; earlier bank with at most 8 purchases). For each decision we
+%% computed Bayesian confidence, answer entropy, expected information gain of the next row,
+%% and the value of buying under the optimal policy. Ridge probes were scored with 5-fold
+%% cross-validation grouped by puzzle. To test for information beyond the prompt's surface,
+%% we residualized each quantity on rows seen, price, wording, circuit, number of lit
+%% outputs, and 32 indicators for which rows were visible and their outputs."
+\begin{figure*}[t]
+\begin{center}
+\includegraphics[width=\textwidth]{fig_internal.pdf}
+\end{center}
+\caption{Qwen3-4B encodes the evidence but does not use it to decide whether to buy.
+(a--d) Out-of-sample $R^2$ of linear probes, by layer, for the part of each Bayesian
+quantity that surface features and row identity cannot explain; dotted: the same probe on
+labels shuffled within condition. (e) Best-layer $R^2$ from (a--d) next to the share of the
+model's buy-vs.-guess log-odds each quantity explains beyond the same controls. Surface
+features and row identity alone explain 79\% of the buy preference.}
+\label{fig:internal}
+\end{figure*}
+
+%% ---------------- Table 1 fix ----------------
+%% Payoffs row: "Correct answer 20, wrong answer 0; 1 free observation, at most 14 purchases
+%% (8 in the letter-choice games used for Figure 6)".
