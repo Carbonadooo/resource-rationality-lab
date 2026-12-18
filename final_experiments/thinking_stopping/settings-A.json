@@ -1,0 +1,87 @@
+{
+  "model": "unsloth/Qwen3.5-9B-GGUF",
+  "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+  "digest": "dc2a39aef291f91a9116ad214058da0d86eb648743a124bd8c333787c4b9c91c",
+  "gpu_layers": "auto",
+  "split": "full",
+  "condition": "sequential",
+  "encoding": "digits",
+  "think": true,
+  "force_answer": false,
+  "parallel": 4,
+  "options": {
+    "seed": 42,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repeat_penalty": 1.0,
+    "num_predict": 16384,
+    "num_ctx": 17408
+  },
+  "bank_sha256": {
+    "manifest": "ba16e16d922aa9b36b0932d316b5722d629548ba2c0f15160da1394d6b3a459b",
+    "answer_key": "76d1c5562f1e81e7b9b94c94c381510dcab6d80345a9d6b29fd3f2d25176282e",
+    "runs": "06d8a83d774437544873ce10cb503f2c081581f784a8a0ddba92d3ae85da6411"
+  },
+  "source_sha256": {
+    "run_qwen35.py": "4195b81af1059186e97926167badcae24224e0ae71745b4bf7a8333584adeede",
+    "run_local.py": "d757ede9f69211d6cd6c5600c8424709e97fb9e43e20707a4b2a0ac10d038a7b",
+    "run_reasoning.py": "7f343f996c9c0c9545b0d6b77169dd92fcb898fdbeb4ccd4f0280770e84e0af4"
+  },
+  "format": "direct_action",
+  "grammar": "root ::= action",
+  "action_reserve": 0,
+  "reasoning_budget": 14336,
+  "budget_includes_action": true,
+  "decoder": "native_think_then_json",
+  "wrapper_sha256": "24342c79a7c498488e9bf574fc2f997c9eea43c96e207081630915f08106c71c",
+  "decoder_sha256": "e5e06fd96ddbb0157147a89cb5a6b509bf7398aa016c2d6c53e75de3dedadb3a",
+  "variant": "A",
+  "selection_seed": 42,
+  "selection": "Balanced full100. Includes 20 previously sampled games.",
+  "pilot_selection_seed": 4231,
+  "pilot_ids": [
+    "1b91e6e5ae776f8b98d50a53ad77f21a8f47da3f4d1c90ef2227329e277d9bbf",
+    "1f969eee702d0e1236674ac61af765ddc902ddcd8f80e2d2268ac61fc995ee00",
+    "2781e2bab05f4132700926ff6bd4b92cff0515245625b4896b44ebdf159b43cc",
+    "345a9b98b3e85b54238ce11b2c74ca30ac602004131c64d55ab778228f26f825",
+    "37ddb75ff2d20ee1664bfc1e3db75471a1fc8b6ea28d46f8fa25aa4e8dd6d0de",
+    "3d5fc66832d554b63ff15e83956ee61f8772361fb05aa003be8690df0e4d8ebf",
+    "4b6f0ce23c7fcb86923190d68696a6625dff02dbb7656ba7dfcd344481779bf2",
+    "52ca46ba651a735fbe1cbe3e972b85977f3b99b0b9f36b893e3b7d02bddb1b85",
+    "6b5d0a38162626511684beb95184c367a3630dbdb25faecbb8cb8f868181a065",
+    "717e0dac895c13f807910288c5669822d5ddf18014729aa2522fe9877f39c128",
+    "756d06ed634d1200deb6dd7290a1685b5e24095dbb18e2d1a16d549982870cf4",
+    "7e90084a60ffba541e230c5eb5de9ff0e71a654fe9a413b9522794e72af5c2a3",
+    "86a52fc9b29bd2ff4dd263916f847624adc3219dfbab5e659979c682d984d062",
+    "9d09f1b92f821f3da296eb47c38d0bcffae292d77c0d1769b9c1b03a5847dd51",
+    "adf6600688c989785a1243d6184da72653ecb18f3dba2e24cfff67ca936f1ce6",
+    "b6278a38d41561fbabfda5409f95b3e151ec5aba604bc10331ccde2ac0406846",
+    "d803f9fd25579148b4a06ee65364fab16fbaf62955f69398dd402287d23ad4ba",
+    "e07549595d48a9a9ac1adfef468d1d3098d2315b9b55b29698c055c10f8411e0",
+    "e97d31727734e8697ed31e3e918b1914f063ec3e4073f929aba96fabae08dbd5",
+    "ecca890a7b9684bb87a652fff370326349dd730df342f816854700745f3c7477"
+  ],
+  "partition_sha256": "ab40336875c05b34ebb66aeb173471098de5612e994b61ac9baf55968d044656",
+  "runtime_release": "b13407",
+  "backends": {
+    "local": {
+      "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU, 616.92",
+      "server_sha256": "cef626b24cf0173e3cc31106f7db2ad964545d2c1eaad199e1ab42296c692262"
+    },
+    "b1": {
+      "gpu": "NVIDIA B200, 610.43.02",
+      "server_sha256": "fd35bff509964cf82e75b9d63135a384ec09fd6036001843ccb33815a2753e99"
+    },
+    "b2": {
+      "gpu": "NVIDIA B200, 610.43.02",
+      "server_sha256": "fd35bff509964cf82e75b9d63135a384ec09fd6036001843ccb33815a2753e99"
+    },
+    "b3": {
+      "gpu": "NVIDIA B200, 610.43.02",
+      "server_sha256": "fd35bff509964cf82e75b9d63135a384ec09fd6036001843ccb33815a2753e99"
+    }
+  }
+}
