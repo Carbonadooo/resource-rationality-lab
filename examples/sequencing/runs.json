@@ -1,0 +1,82 @@
+[
+  {
+    "run_id": "example-AND-loss-2",
+    "experiment_id": "AND",
+    "cost": 2,
+    "framing": "loss",
+    "payoff_text": "A correct guess earns 20 points and a wrong guess earns 0. You lose 2 points for each additional observation taken.",
+    "initial_observations": 1
+  },
+  {
+    "run_id": "example-AND-gain-2",
+    "experiment_id": "AND",
+    "cost": 2,
+    "framing": "gain",
+    "payoff_text": "A correct guess earns 20 points and a wrong guess earns 0. Start at -16 points and gain 2 points for each of the 8 additional observations left unused.",
+    "initial_observations": 1
+  },
+  {
+    "run_id": "example-AND-neutral-0",
+    "experiment_id": "AND",
+    "cost": 0,
+    "framing": "neutral",
+    "payoff_text": "A correct guess earns 20 points and a wrong guess earns 0. Additional observations cost 0 points.",
+    "initial_observations": 1
+  },
+  {
+    "run_id": "example-AND-loss-10",
+    "experiment_id": "AND",
+    "cost": 10,
+    "framing": "loss",
+    "payoff_text": "A correct guess earns 20 points and a wrong guess earns 0. You lose 10 points for each additional observation taken.",
+    "initial_observations": 1
+  },
+  {
+    "run_id": "example-AND-gain-10",
+    "experiment_id": "AND",
+    "cost": 10,
+    "framing": "gain",
+    "payoff_text": "A correct guess earns 20 points and a wrong guess earns 0. Start at -80 points and gain 10 points for each of the 8 additional observations left unused.",
+    "initial_observations": 1
+  },
+  {
+    "run_id": "example-AND_OR-loss-2",
+    "experiment_id": "AND_OR",
+    "cost": 2,
+    "framing": "loss",
+    "payoff_text": "A correct guess earns 20 points and a wrong guess earns 0. You lose 2 points for each additional observation taken.",
+    "initial_observations": 1
+  },
+  {
+    "run_id": "example-AND_OR-gain-2",
+    "experiment_id": "AND_OR",
+    "cost": 2,
+    "framing": "gain",
+    "payoff_text": "A correct guess earns 20 points and a wrong guess earns 0. Start at -16 points and gain 2 points for each of the 8 additional observations left unused.",
+    "initial_observations": 1
+  },
+  {
+    "run_id": "example-AND_OR-neutral-0",
+    "experiment_id": "AND_OR",
+    "cost": 0,
+    "framing": "neutral",
+    "payoff_text": "A correct guess earns 20 points and a wrong guess earns 0. Additional observations cost 0 points.",
+    "initial_observations": 1
+  },
+  {
+    "run_id": "example-AND_OR-loss-10",
+    "experiment_id": "AND_OR",
+    "cost": 10,
+    "framing": "loss",
+    "payoff_text": "A correct guess earns 20 points and a wrong guess earns 0. You lose 10 points for each additional observation taken.",
+    "initial_observations": 1
+  },
+  {
+    "run_id": "example-AND_OR-gain-10",
+    "experiment_id": "AND_OR",
+    "cost": 10,
+    "framing": "gain",
+    "payoff_text": "A correct guess earns 20 points and a wrong guess earns 0. Start at -80 points and gain 10 points for each of the 8 additional observations left unused.",
+    "initial_observations": 1
+  }
+]

@@ -18,3 +18,6 @@ generated/
 /models/
 /.runtime/
 /data/qwen35-9b/
+
+# Local activation archives and model runs (large)
+data/activations/
