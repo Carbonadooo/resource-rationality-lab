@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import ast
 import importlib.util
+import zipfile
 from functools import lru_cache
 from pathlib import Path
 
@@ -20,6 +21,10 @@ MODEL_RUNS = {
     # label: results.csv on the matched bank (14 purchases, one free row)
     "Qwen3-4B": ROOT / "data/qwen3-4b/full/direct/results.csv",
     "Qwen3.5-9B": ROOT / "results/qwen35-9b/full100/results.csv",
+    # Shaoyu's thinking run B (temperature 0.6, no presence penalty), same 100 games as
+    # the thinking-off run. Settings were picked on 20 of the 100 games; 37/80 held out correct.
+    "Qwen3.5-9B thinking": (ROOT / "results/qwen35-9b/qwen35-thinking100-B-accuracy-48pct.zip",
+                            "games.csv"),
 }
 POLICIES = ["Optimal", "Myopic", "Random"]
 
@@ -34,7 +39,11 @@ def _baselines():
 def model_runs() -> pd.DataFrame:
     frames = []
     for label, path in MODEL_RUNS.items():
-        df = pd.read_csv(path)
+        if isinstance(path, tuple):
+            with zipfile.ZipFile(path[0]) as z, z.open(path[1]) as f:
+                df = pd.read_csv(f)
+        else:
+            df = pd.read_csv(path)
         df["model"] = label
         frames.append(df)
     df = pd.concat(frames, ignore_index=True)

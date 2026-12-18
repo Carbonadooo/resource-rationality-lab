@@ -1,7 +1,8 @@
 """Figure: rows bought at each price, Qwen3-4B by wording against the Bayes-optimal policy.
 
 Claim: the optimal policy buys less as rows get more expensive and stops buying at
-price 10; Qwen3-4B buys more under either wording. Price 0 has neutral wording only,
+price 10; Qwen3-4B buys more under either wording. Qwen3.5-9B with thinking (wordings
+pooled, 10-20 games per point) cuts purchases with price, to none at 10. Price 0 has neutral wording only,
 so both wording lines start from the same point. Error bars: 95% bootstrap over puzzles.
 """
 import matplotlib.pyplot as plt
@@ -14,6 +15,7 @@ from figures.data import outcomes
 
 PRICES = [0, 2, 10]
 GATES = {"and": "A AND B", "and_or": "(A AND B) OR C"}
+THINK = style.PALETTE[4]  # gain/loss already use slots 2 and 3
 
 
 def stat(d):
@@ -39,6 +41,8 @@ def main():
         for w, mk in (("gain", "o"), ("loss", "^")):
             draw(ax, PRICES, [neutral] + [stat(q[(q.cost == c) & (q.framing == w)]) for c in (2, 10)],
                  style.COLORS[w], mk)
+        t = o[(o.gate == gate) & (o.agent == "Qwen3.5-9B thinking")]
+        draw(ax, PRICES, [stat(t[t.cost == c]) for c in PRICES], THINK, "D")
         ax.set_title(title)
         ax.set_xticks(PRICES)
         ax.set_xlim(-1, 11)
@@ -47,9 +51,10 @@ def main():
     axes[0].set_ylabel("Rows bought (mean)")
     axes[0].set_ylim(-0.3, 8)
     handles = [Line2D([], [], color="black", marker="s", ms=3.5, label="Bayes-optimal"),
+               Line2D([], [], color=THINK, marker="D", ms=3.0, label="Qwen3.5-9B thinking"),
                Line2D([], [], color=style.COLORS["gain"], marker="o", ms=3.5, label="Qwen3-4B gain"),
                Line2D([], [], color=style.COLORS["loss"], marker="^", ms=3.5, label="Qwen3-4B loss")]
-    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.53, 0.97), ncol=3,
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.53, 0.97), ncol=2,
                handlelength=1.5, columnspacing=0.9, handletextpad=0.4)
     sns.despine(fig)
     print(style.save(fig, "fig_purchases"))

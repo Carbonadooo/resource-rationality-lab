@@ -1,6 +1,6 @@
 \begin{table}[t]
 \begin{center}
-\caption{Rows bought and accuracy at a price of 2 points per row. Qwen3-4B buys as many rows as the benchmark policies but is no more accurate than Immediate MAP, which answers after the free row. Qwen3-4B: 200 games per circuit (gain and loss wording pooled); benchmarks: 100 puzzles.}
+\caption{Rows bought and accuracy at a price of 2 points per row. Qwen3-4B buys as many rows as the benchmark policies but is no more accurate than Immediate MAP, which answers after the free row. Without thinking, Qwen3.5-9B answers almost without buying; with thinking it buys on A AND B and matches Early stop there, but still answers (A AND B) OR C almost without buying. Qwen3-4B: 200 games per circuit; Qwen3.5-9B: 20 games per circuit; gain and loss wording pooled. Benchmarks: 100 puzzles. Thinking sampling settings were chosen on 20 of the 100 Qwen3.5-9B games.}
 \label{tab:benchmarks}
 \begin{tabular}{lcccc}
 \hline
@@ -10,7 +10,10 @@ Policy & Rows & Correct & Rows & Correct \\
 Immediate MAP & 0.0 & 26\% & 0.0 & 28\% \\
 Early stop & 2.8 & 64\% & 3.2 & 60\% \\
 Bayes-optimal DP & 4.5 & 100\% & 2.7 & 57\% \\
-\textbf{Qwen3-4B} & 3.6 & 20\% & 5.4 & 25\% \\
+\hline
+Qwen3-4B & 3.6 & 20\% & 5.4 & 25\% \\
+Qwen3.5-9B & 0.4 & 20\% & 0.3 & 15\% \\
+Qwen3.5-9B thinking & 2.2 & 60\% & 0.3 & 30\% \\
 \hline
 \end{tabular}
 \end{center}

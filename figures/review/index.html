@@ -42,16 +42,17 @@ td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid #ddd;vertic
 <div class="num">Table 2 · column · Results › Model behavior against the benchmarks</div>
 <h2>Qwen3-4B buys like the benchmarks but is only as accurate as answering immediately</h2>
 <div class="scroll"><table><tr><th></th><th colspan="2">A AND B</th><th colspan="2">(A AND B) OR C</th></tr>
-<tr><th>Policy</th><th>Rows</th><th>Correct</th><th>Rows</th><th>Correct</th></tr><tr><td>Immediate MAP</td><td>0.0</td><td>26%</td><td>0.0</td><td>28%</td></tr><tr><td>Early stop</td><td>2.8</td><td>64%</td><td>3.2</td><td>60%</td></tr><tr><td>Bayes-optimal DP</td><td>4.5</td><td>100%</td><td>2.7</td><td>57%</td></tr><tr><td><b>Qwen3-4B</b></td><td>3.6</td><td>20%</td><td>5.4</td><td>25%</td></tr></table></div>
-<div class="notes"><div><h3>Why a table</h3><p>Four policies × two numbers per circuit is easier to read than any of the three chart versions we tried; the team draft's cumulative curves needed the same explanation. Price 2.</p></div></div>
+<tr><th>Policy</th><th>Rows</th><th>Correct</th><th>Rows</th><th>Correct</th></tr><tr><td>Immediate MAP</td><td>0.0</td><td>26%</td><td>0.0</td><td>28%</td></tr><tr><td>Early stop</td><td>2.8</td><td>64%</td><td>3.2</td><td>60%</td></tr><tr><td>Bayes-optimal DP</td><td>4.5</td><td>100%</td><td>2.7</td><td>57%</td></tr><tr><td>Qwen3-4B</td><td>3.6</td><td>20%</td><td>5.4</td><td>25%</td></tr><tr><td>Qwen3.5-9B</td><td>0.4</td><td>20%</td><td>0.3</td><td>15%</td></tr><tr><td>Qwen3.5-9B thinking</td><td>2.2</td><td>60%</td><td>0.3</td><td>30%</td></tr></table></div>
+<div class="notes"><div><h3>Why a table</h3><p>Policies × two numbers per circuit is easier to read than any of the three chart versions we tried; the team draft's cumulative curves needed the same explanation. Price 2.</p></div>
+<div><h3>New: Qwen3.5-9B</h3><p>From Shaoyu's branch (dev_shaoyu_qwen35): thinking off, and thinking run B (temperature 0.6, no presence penalty). 20 games per circuit at price 2. Run B's settings were picked on 20 of its 100 games; on the 80 held-out games it scored 37/80. Run A (34/100) and the temperature-1 run (27/100) are in the repo too.</p></div></div>
 </section>
 
 <section id="f3">
 <div class="num">Figure 2 · column · Results › The cost levels call for different behavior (replaces the old optimal-purchases table)</div>
-<h2>The optimum buys less as rows get pricier; Qwen3-4B buys more under either wording</h2>
-<figure class="col"><img src="fig_purchases.png" alt="Rows bought by price for optimal and Qwen3-4B gain and loss"></figure>
+<h2>The optimum buys less as rows get pricier; Qwen3-4B buys more under either wording; Qwen3.5-9B thinking cuts back</h2>
+<figure class="col"><img src="fig_purchases.png" alt="Rows bought by price for optimal, Qwen3-4B gain and loss, and Qwen3.5-9B thinking"></figure>
 <div class="notes"><div><h3>Why it's added</h3><p>The abstract's headline numbers (4.55 rows at price 10 against 0 optimal; loss wording up for AND, down for AND–OR) had no figure. This shows both.</p></div>
-<div><h3>Choices</h3><p>Prices at true spacing; wording split into green/vermilion lines that share the neutral price-0 point. Qwen3.5-9B dropped: not in Methods, 10 puzzles per cell.</p></div></div>
+<div><h3>Choices</h3><p>Prices at true spacing; wording split into green/vermilion lines that share the neutral price-0 point. Qwen3.5-9B thinking added in purple (wordings pooled, 10–20 games per point): it cuts buying with price, but buys almost nothing at price 2 on (A AND B) OR C. Methods will need a line on the Qwen3.5-9B runs.</p></div></div>
 </section>
 
 <section id="f4">
