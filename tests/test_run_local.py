@@ -117,6 +117,16 @@ class LocalRunTests(unittest.TestCase):
         self.assertEqual((step["action"], step["forced"], step["generated_tokens"], step["duration_ns"]),
                          ("guess 0 1", True, 11, 7))
         self.assertEqual(step["trace"]["thinking"], "Row one rules out")
+        bare = dict(done_reason="stop", eval_count=2, total_duration=1, message=dict(content='guess"}'))
+        rest = dict(done_reason="stop", eval_count=4, total_duration=1, message=dict(content='0 1"}'))
+        with patch.object(runner, "request", side_effect=[long, bare, rest]) as call:
+            step = runner.infer("prompt", ["buy", "guess 0 1"], settings)
+        self.assertEqual(call.call_args_list[2].args[1]["messages"][-1]["content"], runner.FORCE_PREFIX + "guess ")
+        self.assertEqual((step["action"], step["generated_tokens"]), ("guess 0 1", 14))
+        shuffled = dict(done_reason="stop", eval_count=4, total_duration=1, message=dict(content='guess 3 1 2"}'))
+        with patch.object(runner, "request", side_effect=[long, shuffled]):
+            step = runner.infer("prompt", ["buy", "guess 0 1 2", "guess 1 2 3"], settings)
+        self.assertEqual(step["action"], "guess 1 2 3")
         with patch.object(runner, "request", return_value=long), self.assertRaises(ValueError):
             runner.infer("prompt", ["guess 0 1"], dict(settings, force_answer=False))
 

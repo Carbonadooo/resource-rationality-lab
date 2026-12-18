@@ -2,6 +2,41 @@
 
 This **Human and Machine Learning** course project studies how the price of evidence affects a large language model’s decision to buy another observation, guess which two variables determine the output, or stop for a fixed payoff. We also test whether changes in prompt wording or task-irrelevant context affect that choice when the evidence, price, and payoffs stay the same.
 
+**[RESULTS.md](RESULTS.md) indexes every experiment, its data location and its headline result.**
+
+## Qwen3.5-9B · 100 sequential games
+
+[Scores](results/qwen35-9b/full100/results.csv) · [Settings](results/qwen35-9b/full100/settings.json) · [Prompts, replies and actions](results/qwen35-9b/full100/turns.csv.gz)
+
+**23/100 correct** (AND 10/50, AND_OR 13/50). All 156 decisions were legal, with 56 buys and 100 final guesses. The model used every possible answer set but often picked the first listed guess, choosing `0 1` on 28/50 AND games and `0 1 2` on 22/50 AND_OR games.
+
+`--full100` samples one of ten conditions per ordering from the 1,000-game full bank, with ten games per gate and price/framing combination (seed 42). One row is free. A correct set earns 20 points, a wrong set 0, plus the unused value of up to 14 purchases.
+
+The runner uses Ethan’s numeric table and payoff wording, asks for an explanation and lists legal actions. Qwen3.5-9B Q5_K_M samples with thinking off, temperature 1, top-p 0.95, top-k 20 and presence penalty 1.5. The decoder structures the text into evidence, points and rationale, then a JSON action. In two turns the explanation hit 8,192 tokens. The model got up to 32 more tokens for the action alone (`length+stop`, counted under `forced_answers`). One other reply left its rationale field blank.
+
+Run from the repository root with Python 3.12. Tested on Windows with NVIDIA.
+
+```sh
+python -m vat.dataset --config configs/dataset.json --output generated
+python -m vat.setup_qwen35
+python -m vat.run_qwen35 --full100
+```
+
+Use `--parallel 1` for less VRAM (default 6). Samples can vary with hardware and batching. New scores and raw logs go to `data/qwen35-9b/full/analysis100/`. The archived settings preserve the original source hashes from `c136003` and the local script now integrated into the runner. To inspect the published traces, decompress `turns.csv.gz` and join by `run_id`. Candidate counts and guess consistency were computed after play.
+
+<details>
+<summary>Earlier six-game smoke test on full-000</summary>
+
+[Six correct](results/qwen35-9b/results.csv) on a single ordering with a 16,384-token budget and free-form output. One multiline JSON reply was scored on replay after a parser fix. Reproduce after setup with these commands.
+
+```sh
+python -m vat.run_qwen35 --split full --experiment-id full-000 --cost 2 --framing gain --parallel 2
+python -m vat.run_qwen35 --split full --experiment-id full-000 --cost 2 --framing loss --parallel 2
+python -m vat.run_qwen35 --split full --experiment-id full-000 --condition all16 --parallel 2
+```
+
+</details>
+
 ## Run locally
 
 Install Python 3.10 or newer and Git, then run these commands in a terminal.

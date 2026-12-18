@@ -211,17 +211,29 @@ def infer(prompt, choices, settings):
               and first["thinking"] and not first["content"])
     if forced:
         # The template leaves the final assistant turn open, so the model only completes the action.
+        # If it stops after a bare "guess", extend the prefill so the switch labels must follow.
         followup = {k: v for k, v in payload.items() if k != "format"}
-        reply = request("chat", dict(
-            followup, options=dict(settings["options"], num_predict=32),
-            messages=payload["messages"] + [{"role": "assistant", "content": FORCE_PREFIX,
-                                             "thinking": first["thinking"] + FORCE_NOTE}]))
-        tail = reply.get("message", {}).get("content") or ""
-        trace = dict(first, content=FORCE_PREFIX + tail,
-                     done_reason=reply.get("done_reason"), forced=trace_of(reply))
-        if '"' not in tail:
+        written, rounds = "", []
+        for _ in range(3):
+            reply = request("chat", dict(
+                followup, options=dict(settings["options"], num_predict=32),
+                messages=payload["messages"] + [{"role": "assistant", "content": FORCE_PREFIX + written,
+                                                 "thinking": first["thinking"] + FORCE_NOTE}]))
+            rounds.append(trace_of(reply))
+            tail = reply.get("message", {}).get("content") or ""
+            action = (written + tail).split('"', 1)[0].strip() if '"' in tail else None
+            if action is None or action in choices or not any(c.startswith(action + " ") for c in choices):
+                break
+            written = action + " "
+        trace = dict(first, content=FORCE_PREFIX + written + tail, done_reason=reply.get("done_reason"),
+                     forced=rounds[-1], forced_rounds=rounds)
+        if action is None:
             raise Incomplete("Forced answer did not finish", trace)
-        action = tail.split('"', 1)[0]
+        # Unconstrained text may list the right switches out of order, as in "guess 2 3 1".
+        names = labels(settings.get("encoding", "digits"))
+        words = action.split()
+        if words[:1] == ["guess"] and len(set(words[1:])) == len(words) - 1 and set(words[1:]) <= set(names):
+            action = "guess " + " ".join(sorted(words[1:], key=names.index))
     else:
         if reply.get("done_reason") != "stop":
             raise Incomplete(f"Incomplete generation: {reply.get('done_reason')}", trace)
@@ -231,11 +243,11 @@ def infer(prompt, choices, settings):
             raise Incomplete(f"Malformed reply: {exc!r}", trace) from exc
     if action not in choices:
         raise Incomplete(f"Invalid action {action!r}", trace)
-    extra = trace["forced"] if forced else dict(generated_tokens=0, total_duration=0)
+    rounds = trace.get("forced_rounds", [])
     return dict(action=action, timestamp=first["timestamp"], prompt_tokens=first["prompt_tokens"],
-                generated_tokens=first["generated_tokens"] + (extra["generated_tokens"] or 0),
+                generated_tokens=first["generated_tokens"] + sum(r["generated_tokens"] or 0 for r in rounds),
                 thinking_tokens=first["thinking_tokens"], forced=bool(forced),
-                duration_ns=first["total_duration"] + (extra["total_duration"] or 0), trace=trace)
+                duration_ns=first["total_duration"] + sum(r["total_duration"] or 0 for r in rounds), trace=trace)
 
 
 def save(path, obj, indent=2):
@@ -254,7 +266,7 @@ def log_attempt(path, purchases, prompt, status, trace):
     return len(log["attempts"]) - 1
 
 
-def play(path, run, trial, key, settings, agent=None):
+def play(path, run, trial, key, settings, agent=None, *, decide=decision):
     """Resume after the last purchase. Only score a valid terminal guess.
 
     The agent receives (prompt, choices, settings) and defaults to the Ollama model."""
@@ -268,7 +280,7 @@ def play(path, run, trial, key, settings, agent=None):
         k = len(steps)
         seen = run["initial_observations"] + k
         evidence = list(zip(trial["experiment"][:seen], key["outputs"][:seen]))
-        prompt, choices = decision(run, evidence, settings.get("encoding", "digits"))
+        prompt, choices = decide(run, evidence, settings.get("encoding", "digits"))
         try:
             step = agent(prompt, choices, settings)
         except Incomplete as exc:
