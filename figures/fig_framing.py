@@ -1,10 +1,10 @@
-"""Figure: gain vs loss wording at identical prices and payoffs (dumbbells).
+"""Figure: gain vs loss wording at identical prices and payoffs, Qwen3-4B.
 
-Each row joins mean rows bought under gain wording (light) and loss wording
-(dark). Segment length is the framing effect. The black tick is the optimal
-policy's purchases, which cannot depend on wording because payoffs are equal.
-Top block: matched bank (JSON actions, 14-purchase cap). Bottom block:
+Point plot of mean rows bought by price, one color per wording; the black dashed
+segment is the optimal policy, which cannot depend on wording because payoffs
+are equal. Top row: matched bank (JSON actions, 14-purchase cap). Bottom row:
 Boyuan's letter-choice protocol on the earlier bank (8-purchase cap).
+Error bars: 95% bootstrap over puzzles.
 """
 import json
 from types import SimpleNamespace
@@ -12,6 +12,7 @@ from types import SimpleNamespace
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import seaborn as sns
 
 from figures import style
 from figures.data import ROOT, _baselines, outcomes
@@ -46,50 +47,36 @@ def letter_optimal() -> pd.DataFrame:
 
 
 def main():
+    from matplotlib.lines import Line2D
     style.setup()
     o = outcomes()
     matched = o[(o.agent == "Qwen3-4B") & (o.cost > 0)]
     matched_opt = o[(o.agent == "Optimal") & (o.cost > 0)]
     letters, letters_opt = letter_games(), letter_optimal()
-    blocks = [("Matched bank · JSON actions", matched, matched_opt),
-              ("Earlier bank · letter choice", letters[letters.cost > 0], letters_opt)]
-    fig, axes = plt.subplots(1, 2, figsize=(style.COLUMN, 2.0), sharey=True)
-    for ax, (gate, title) in zip(axes, GATES.items()):
-        y, ticks, labels = 0, [], []
-        for bi, (block, df, opt) in enumerate(blocks):
-            for cost in (2, 10):
-                d = df[(df.gate == gate) & (df.cost == cost)]
-                g = style.boot_mean(d[d.framing == "gain"], "purchases")
-                l = style.boot_mean(d[d.framing == "loss"], "purchases")
+    blocks = [("JSON actions", matched, matched_opt),
+              ("Letter choice", letters[letters.cost > 0], letters_opt)]
+    fig, axes = plt.subplots(2, 2, figsize=(style.COLUMN, 2.9), sharex=True, sharey=True)
+    for r, (block, df, opt) in enumerate(blocks):
+        for c, (gate, title) in enumerate(GATES.items()):
+            ax = axes[r, c]
+            for k, (w, mk) in enumerate((("gain", "o"), ("loss", "s"))):
+                style.points(ax, df[(df.gate == gate) & (df.framing == w)], "cost", [2, 10],
+                             offset=(k - 0.5) * 0.2, color=style.COLORS[w], marker=mk)
+            for i, cost in enumerate((2, 10)):
                 best = opt[(opt.gate == gate) & (opt.cost == cost)]["purchases"].mean()
-                ax.plot([g[0], l[0]], [y, y], color="#c9c9c9", lw=2.2, solid_capstyle="round", zorder=1)
-                for (m, lo, hi), c in ((g, LIGHT), (l, style.COLORS["Qwen3-4B"])):
-                    ax.plot([lo, hi], [y, y], color=c, lw=0.8, zorder=2)
-                    ax.plot([m], [y], "o", color=c, markeredgecolor="white", markeredgewidth=0.6, ms=5.5, zorder=3)
-                ax.plot([best, best], [y - .3, y + .3], color=style.INK, lw=1.3, zorder=4)
-                if gate == "and_or" and bi == 1 and cost == 10:  # one-time key next to the biggest effect
-                    ax.annotate("gain", (g[0], y), xytext=(0, -7), textcoords="offset points", ha="center",
-                                fontsize=6.5, color=style.INK2)
-                    ax.annotate("loss", (l[0], y), xytext=(0, -7), textcoords="offset points", ha="center",
-                                fontsize=6.5, color=style.INK2)
-                    ax.annotate("optimal", (best, y), xytext=(2, 7), textcoords="offset points", ha="left",
-                                fontsize=6.5, color=style.INK2)
-                ticks.append(y)
-                labels.append(f"price {cost}")
-                y += 1
-            if gate == "and":
-                ax.text(-0.04, y - 2.55, block, transform=ax.get_yaxis_transform(), ha="right",
-                        va="center", fontsize=7, fontweight="bold", color=style.INK)
-            y += 0.6
-        ax.set_yticks(ticks, labels)
-        ax.tick_params(axis="y", length=0)
-        ax.set_title(title, loc="left", color=style.INK)
-        ax.set_xlim(-0.3, 8)
-        ax.xaxis.grid(True)
-        ax.set_axisbelow(True)
-        ax.spines["left"].set_visible(False)
-        ax.set_xlabel("Rows bought (mean)")
-    axes[0].invert_yaxis()
+                ax.plot([i - 0.3, i + 0.3], [best, best], color="black", ls="--", lw=0.9)
+            if r == 0:
+                ax.set_title(title)
+            ax.set_xlabel("Price per row (points)" if r == 1 else "")
+            ax.set_ylabel(f"{block}\nRows bought (mean)" if c == 0 else "")
+    handles = [Line2D([], [], color=style.COLORS["gain"], marker="o", label="gain wording"),
+               Line2D([], [], color=style.COLORS["loss"], marker="s", label="loss wording"),
+               Line2D([], [], color="black", ls="--", label="optimal")]
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.55, 0.98), ncol=3,
+               handlelength=1.6, columnspacing=1.0)
+    axes[0, 0].set_ylim(-0.3, 8)
+    sns.despine(fig)
+    fig.tight_layout(h_pad=0.6, w_pad=0.6)
     print(style.save(fig, "fig_framing"))
 
 

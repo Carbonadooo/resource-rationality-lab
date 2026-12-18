@@ -10,6 +10,7 @@ from math import comb
 
 import matplotlib.pyplot as plt
 import pandas as pd
+import seaborn as sns
 
 from figures import style
 from figures.data import ROOT
@@ -60,37 +61,42 @@ def rows():
 
 
 def main():
+    from matplotlib.lines import Line2D
     style.setup()
     items = rows()
-    fig, ax = plt.subplots(figsize=(4.7, 2.75))  # full-width (figure*): labels add ~2.1 in
+    fig, ax = plt.subplots(figsize=(4.7, 2.9))  # full-width (figure*): labels add ~2.1 in
     y = 0
-    ticks, labels = [], []
+    ticks, labels, heads = [], [], []
     for label, spec in items:
-        if spec is None:  # section header
-            y += 0.35 if y else 0
-            ax.text(-0.02, y, label, transform=ax.get_yaxis_transform(), ha="right", va="center",
-                    fontsize=7, fontweight="bold", color=style.INK)
+        if spec is None:  # section header row
+            y += 0.4 if y else 0
+            heads.append((y, label))
             y += 1
             continue
         (k, n, chance), color, filled, mk = spec
         p, lo, hi = style.wilson(k, n)
-        ax.plot([chance, chance], [y - 0.32, y + 0.32], color=style.REF, lw=1.2, solid_capstyle="butt")
-        ax.plot([lo, hi], [y, y], color=color, lw=1.0)
-        ax.plot([p], [y], linestyle="none", **style.marker(color, filled, marker=mk))
-        ax.annotate(f"{p:.0%}  (n={n})", (1.0, y), xycoords=("axes fraction", "data"), xytext=(4, 0),
-                    textcoords="offset points", va="center", fontsize=6.5, color=style.INK2)
+        ax.plot([chance], [y], marker="|", color=style.REF, ms=7, mew=1.2, linestyle="none")
+        ax.errorbar([p], [y], xerr=[[p - lo], [hi - p]], fmt=mk, color=color, ecolor=color, elinewidth=0.8,
+                    capsize=2, mfc=color if filled else "white", mec=color, mew=0.9, ms=4)
+        ax.annotate(f"{p:.0%} ({n})", (1.0, y), xycoords=("axes fraction", "data"), xytext=(4, 0),
+                    textcoords="offset points", va="center", fontsize=6.5)
         ticks.append(y)
         labels.append(label)
         y += 1
     ax.set_yticks(ticks, labels)
-    ax.tick_params(axis="y", length=0)
+    for hy, text in heads:
+        ax.text(-0.02, hy, text, transform=ax.get_yaxis_transform(), ha="right", va="center",
+                fontsize=7, fontweight="bold")
     ax.invert_yaxis()
-    ax.set_xlim(0, 1.025)  # room for markers at 100%
-    ax.set_xticks([0, .25, .5, .75, 1], ["0%", "25%", "50%", "75%", "100%"])
-    ax.xaxis.grid(True)
-    ax.set_axisbelow(True)
-    ax.spines["left"].set_visible(False)
-    ax.set_xlabel("Correct answers  (gray tick = chance for that row)")
+    ax.set_xlim(0, 1.03)
+    ax.set_xticks([0, .25, .5, .75, 1], ["0", "25", "50", "75", "100"])
+    ax.set_xlabel("Correct answers (%)")
+    handles = [Line2D([], [], marker="o", color="0.3", mfc="white", ls="none", label="direct answer"),
+               Line2D([], [], marker="o", color="0.3", ls="none", label="thinking"),
+               Line2D([], [], marker="|", color=style.REF, ms=7, mew=1.2, ls="none", label="chance")]
+    ax.legend(handles=handles, loc="lower right", bbox_to_anchor=(1.0, 1.0), ncol=3, handletextpad=0.3,
+              columnspacing=1.0, borderaxespad=0.2)
+    sns.despine(ax=ax)
     print(style.save(fig, "fig_accuracy"))
 
 

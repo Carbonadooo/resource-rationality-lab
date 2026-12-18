@@ -1,11 +1,14 @@
 """Shared figure style for the CogSci paper (pdfLaTeX, Times body text).
 
-Encoding used in every figure, so a reader learns it once:
-- color = model identity (Qwen3-4B blue, Qwen3.5-9B orange, outside models gray),
-  black = Bayesian optimal policy, mid-gray = chance or other references;
+Standard seaborn "paper" theme with the "ticks" style and seaborn's colorblind
+palette (Okabe-Ito based), Times to match cogsci.sty, black text and axes,
+ordinary legends and capped 95% error bars.
+
+Encoding used in every figure:
+- color = model identity (palette slot 0 Qwen3-4B, slot 1 Qwen3.5-9B, gray for
+  outside models), black = Bayesian optimal policy, gray = chance/reference;
 - marker fill = mode (hollow = direct answer, filled = thinking);
 - intervals are 95% (bootstrap over puzzles, or Wilson for pooled proportions).
-Colors are slots 1-2 of the validated reference palette (colorblind-safe pair).
 """
 from __future__ import annotations
 
@@ -15,40 +18,37 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import seaborn as sns
 
 OUT = Path(__file__).resolve().parent / "out"
 
 COLUMN = 3.25      # CogSci single-column width, inches
 FULL = 6.875       # two-column width
 
-INK = "#191919"
-INK2 = "#666666"
-GRID = "#e4e4e4"
-REF = "#9a9a9a"
+PALETTE = sns.color_palette("colorblind")
+INK = "black"
+INK2 = "black"
+REF = "0.55"
 COLORS = {
-    "Qwen3-4B": "#257de0",
-    "Qwen3.5-9B": "#f47230",
-    "Optimal": INK,
-    "Myopic": "#7a7a7a",
+    "Qwen3-4B": PALETTE[0],
+    "Qwen3.5-9B": PALETTE[1],
+    "Optimal": "black",
+    "Myopic": PALETTE[7],
     "Random": REF,
-    "external": "#7a7a7a",
+    "external": PALETTE[7],
+    "gain": PALETTE[2],
+    "loss": PALETTE[3],
 }
 
 
 def setup():
-    mpl.rcParams.update({
-        "font.family": "serif",
+    sns.set_theme(context="paper", style="ticks", palette="colorblind", font="serif", rc={
         "font.serif": ["Times New Roman", "Times", "Nimbus Roman", "TeX Gyre Termes", "DejaVu Serif"],
         "mathtext.fontset": "stix",
         "font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8,
-        "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7,
-        "axes.edgecolor": INK2, "axes.labelcolor": INK, "text.color": INK,
-        "xtick.color": INK2, "ytick.color": INK2,
+        "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7, "legend.title_fontsize": 7,
         "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
-        "xtick.major.size": 2.5, "ytick.major.size": 2.5,
-        "axes.spines.top": False, "axes.spines.right": False,
-        "axes.grid": False, "grid.color": GRID, "grid.linewidth": 0.5,
-        "lines.linewidth": 1.4, "lines.markersize": 4.5,
+        "lines.linewidth": 1.0, "lines.markersize": 4, "errorbar.capsize": 2,
         "legend.frameon": False, "figure.dpi": 150,
         "savefig.bbox": "tight", "savefig.pad_inches": 0.02,
         "pdf.fonttype": 42, "ps.fonttype": 42,  # embed TrueType so text stays text
@@ -84,3 +84,18 @@ def wilson(k: float, n: float, z: float = 1.96):
 def marker(color, filled, **kw):
     return dict(marker=kw.pop("marker", "o"), markerfacecolor=color if filled else "white",
                 markeredgecolor=color, markeredgewidth=1.0, color=color, **kw)
+
+
+def points(ax, df, x, xs, y="purchases", offset=0.0, label=None, color="black", marker="o",
+           filled=True, cluster="experiment_id"):
+    """Seaborn-pointplot look (joined means, capped 95% bootstrap bars over puzzles),
+    using the fast vectorized cluster bootstrap above."""
+    stats = [boot_mean(df[df[x] == v], y, cluster) for v in xs]
+    pos = np.arange(len(xs)) + offset
+    m = np.array([s[0] for s in stats])
+    err = np.array([[s[0] - s[1] for s in stats], [s[2] - s[0] for s in stats]])
+    ax.errorbar(pos, m, yerr=err, color=color, marker=marker, mfc=color if filled else "white",
+                mec=color, mew=0.9, ms=4, lw=1.0, elinewidth=0.8, capsize=2, label=label)
+    ax.set_xticks(np.arange(len(xs)), [str(v) for v in xs])
+    ax.set_xlim(-0.5, len(xs) - 0.5)
+    return m

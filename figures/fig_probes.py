@@ -14,6 +14,7 @@ beyond surface features (partial R^2). Encoded (bottom curves) vs used (bars).
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import seaborn as sns
 from sklearn.linear_model import LinearRegression
 
 from analysis.probes import surface_features
@@ -40,46 +41,38 @@ def used():
 
 
 def main():
+    from matplotlib.lines import Line2D
     style.setup()
     raw = pd.read_csv(OUT / "probes.csv")
     resid = pd.read_csv(OUT / RESIDUAL)
     blue = style.COLORS["Qwen3-4B"]
-    fig = plt.figure(figsize=(style.FULL, 2.9))
-    gs = fig.add_gridspec(2, 4, wspace=0.12, hspace=0.5)
+    fig, axes = plt.subplots(2, 4, figsize=(style.FULL, 3.0), sharex=True, sharey="row")
     for j, (name, _) in enumerate(TARGETS):
-        for i, (df, ylab) in enumerate(((raw, "Probe $R^2$"), (resid, "$R^2$ beyond surface"))):
-            ax = fig.add_subplot(gs[i, j])
+        for i, df in enumerate((raw, resid)):
+            ax = axes[i, j]
             t = df[df.target == name]
             act = t[t.source == "activations"].sort_values("layer")
             shuf = t[t.source == "shuffled"].sort_values("layer")
-            ax.fill_between(shuf.layer, 0, shuf.score.clip(lower=0), color="#ececec", lw=0, zorder=0)
+            ax.plot(shuf.layer, shuf.score, color=style.REF, ls=":", lw=1.0)
             if i == 0:
-                surf = t[t.source == "surface"].score.iloc[0]
-                ax.axhline(surf, color=style.INK, lw=1.0, ls=(0, (3, 2)), zorder=1)
-            else:
-                ax.axhline(0, color=style.INK2, lw=0.6)
-            ax.plot(act.layer, act.score, color=blue, lw=1.4, zorder=2)
-            best = act.loc[act.score.idxmax()]
-            ax.plot([best.layer], [best.score], "o", color=blue, ms=3.5, zorder=3)
+                ax.axhline(t[t.source == "surface"].score.iloc[0], color="black", ls="--", lw=0.9)
+            ax.plot(act.layer, act.score, color=blue, lw=1.2)
             ax.set_xlim(0, 36)
             ax.set_xticks([0, 12, 24, 36])
-            ax.set_ylim(*( (0, 1) if i == 0 else (-0.05, 0.45)))
-            ax.yaxis.grid(True)
-            ax.set_axisbelow(True)
-            if i == 0 and j == 0:  # one-time key, labels in text ink next to their marks
-                ax.annotate("probe on activations", (8, act.set_index("layer").score.get(8, .4)),
-                            xytext=(0, 9), textcoords="offset points", fontsize=6.5, color=style.INK)
-                ax.annotate("surface features only", (14, surf), xytext=(0, -8), textcoords="offset points",
-                            fontsize=6.5, color=style.INK, va="top")
-                ax.annotate("shuffled floor", (14, 0.03), fontsize=6.5, color=style.INK2)
             if i == 0:
-                ax.set_title(SHORT[name], loc="left", color=style.INK)
+                ax.set_title(SHORT[name])
             else:
                 ax.set_xlabel("Layer")
-            if j == 0:
-                ax.set_ylabel(ylab)
-            else:
-                ax.tick_params(labelleft=False)
+    axes[0, 0].set_ylim(0, 1)
+    axes[1, 0].set_ylim(-0.02, 0.4)
+    axes[0, 0].set_ylabel("Probe $R^2$")
+    axes[1, 0].set_ylabel("$R^2$ after removing\nsurface features")
+    handles = [Line2D([], [], color=blue, lw=1.2, label="linear probe on activations"),
+               Line2D([], [], color="black", ls="--", lw=0.9, label="surface features only"),
+               Line2D([], [], color=style.REF, ls=":", lw=1.0, label="probe, shuffled labels")]
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.97), ncol=3)
+    sns.despine(fig)
+    fig.tight_layout(h_pad=0.8, w_pad=0.5)
     print(style.save(fig, "fig_probes"))
 
 
@@ -88,30 +81,22 @@ def encoded_vs_used():
     style.setup()
     resid = pd.read_csv(OUT / RESIDUAL)
     u = used()
-    enc = {n: resid[(resid.target == n) & (resid.source == "activations")].score.max() for n, _ in TARGETS}
-    fig, ax = plt.subplots(figsize=(style.COLUMN, 1.55))
-    y = np.arange(len(TARGETS))
-    ax.barh(y - 0.19, [enc[n] for n, _ in TARGETS], height=0.36, color=style.COLORS["Qwen3-4B"])
-    ax.barh(y + 0.19, [u[n] for n, _ in TARGETS], height=0.36, color=style.INK)
-    for k, (n, _) in enumerate(TARGETS):
-        ax.annotate(f"{enc[n]:.2f}", (enc[n], k - 0.19), xytext=(3, 0), textcoords="offset points",
-                    va="center", fontsize=6.5, color=style.INK2)
-        ax.annotate(f"{u[n]:.3f}", (u[n], k + 0.19), xytext=(3, 0), textcoords="offset points",
-                    va="center", fontsize=6.5, color=style.INK2)
-    k0 = 1  # direct labels on the entropy pair instead of a legend
-    ax.annotate("decodable from activations (best layer)", (enc[TARGETS[k0][0]], k0 - 0.19), xytext=(24, 0),
-                textcoords="offset points", va="center", fontsize=6.5, color=style.INK)
-    ax.annotate("explains the model's buy choice", (u[TARGETS[k0][0]], k0 + 0.19), xytext=(24, 0),
-                textcoords="offset points", va="center", fontsize=6.5, color=style.INK)
-    ax.set_yticks(y, [SHORT[n] for n, _ in TARGETS])
-    ax.invert_yaxis()
-    ax.set_xlim(0, 0.75)
-    ax.set_xticks([0, .2, .4])
-    ax.set_xlabel("$R^2$ beyond surface features")
-    ax.tick_params(axis="y", length=0)
-    ax.spines["left"].set_visible(False)
-    ax.xaxis.grid(True)
-    ax.set_axisbelow(True)
+    rows = []
+    for n, _ in TARGETS:
+        rows.append({"quantity": SHORT[n], "measure": "Decodable from activations",
+                     "r2": resid[(resid.target == n) & (resid.source == "activations")].score.max()})
+        rows.append({"quantity": SHORT[n], "measure": "Explains buy choice", "r2": u[n]})
+    d = pd.DataFrame(rows)
+    fig, ax = plt.subplots(figsize=(style.COLUMN, 1.8))
+    sns.barplot(data=d, x="quantity", y="r2", hue="measure",
+                palette=[style.COLORS["Qwen3-4B"], "0.25"], width=0.7, ax=ax)
+    for c in ax.containers:
+        ax.bar_label(c, fmt="%.2f", fontsize=6.5, padding=1)
+    ax.set_xlabel("")
+    ax.set_ylabel("$R^2$ after removing\nsurface features")
+    ax.set_ylim(0, 0.4)
+    ax.legend(title=None, loc="upper left")
+    sns.despine(ax=ax)
     print(style.save(fig, "fig_encoded_used"))
 
 
