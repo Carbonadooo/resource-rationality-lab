@@ -9,7 +9,7 @@ purchase count. Differences, all recorded in `settings`:
   The seed depends only on run ID and purchase count.
 - After generation, one teacher-forced pass over prompt + reasoning + "Answer:"
   reads the letter logits and stores hidden states: all 37 layers at the
-  decision token, and every 4th layer at every `--stride`th reasoning token.
+  decision token, and every 6th layer at every `--stride`th reasoning token.
   A trace that reaches the budget is closed with </think> (budget forcing),
   flagged as `forced_thinking_end`.
 
@@ -29,7 +29,7 @@ import numpy as np
 from play_qwen import load_qwen
 from run_sequencing import decision, load_tasks, read_json, relevant_inputs, score
 
-TRACE_LAYERS = list(range(0, 37, 4))  # embedding, 4, 8, ..., 36
+TRACE_LAYERS = list(range(0, 37, 6))  # embedding, 6, 12, ..., 36 (keeps files ~7 MB per decision)
 
 
 def think_and_read(model, tokenizer, prompt, choices, budget, seed, stride):
@@ -119,7 +119,8 @@ def main():
     ap.add_argument("--manifest", type=Path, required=True)
     ap.add_argument("--output", type=Path, required=True)
     ap.add_argument("--budget", type=int, default=2048)
-    ap.add_argument("--stride", type=int, default=8)
+    ap.add_argument("--stride", type=int, default=16)
+    ap.add_argument("--shard", default="0/1", help="i/n: play every nth game starting at i (parallel workers)")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--order", choices=["bank", "interleave"], default="interleave",
                     help="interleave cycles conditions so a partial run still covers all of them")
@@ -130,6 +131,8 @@ def main():
         for t in tasks:
             by_exp.setdefault(t[0]["experiment_id"], []).append(t)
         tasks = [t for group in zip(*by_exp.values()) for t in group]
+    i, n = map(int, args.shard.split("/"))
+    tasks = tasks[:args.limit][i::n]
     args.output.mkdir(parents=True, exist_ok=True)
     import torch
     import transformers
@@ -140,7 +143,7 @@ def main():
                 {"temperature": 0.6, "top_p": 0.95, "top_k": 20}, "trace_layers": TRACE_LAYERS,
                 "trace_stride": args.stride, "protocol": "sequencing-letter-v1+trace"}
     with torch.inference_mode():
-        for task, rows in tasks[:args.limit]:
+        for task, rows in tasks:
             play(task, rows, args.output,
                  lambda p, c, s: think_and_read(model, tokenizer, p, c, args.budget, s, args.stride),
                  settings)

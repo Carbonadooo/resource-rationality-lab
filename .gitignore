@@ -21,3 +21,4 @@ generated/
 
 # Local activation archives and model runs (large)
 data/activations/
+analysis/cloud/project.env
