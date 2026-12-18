@@ -33,21 +33,21 @@ td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid #ddd;vertic
 </head>
 <body>
 <header>
-<h1>Final figures: five figures, one style, mapped to the paper</h1>
+<h1>Final figures and tables, one style, mapped to the paper</h1>
 <p>Each of the team's three draft figures is kept for what it does well and redrawn in the shared style; two of mine are added where the draft had no figure. Captions and LaTeX blocks are in <code>figures/latex/figures.tex</code>.</p>
 </header>
-<nav><div class="scroll"><a href="#f2">2 Benchmarks</a><a href="#f3">3 Purchases</a><a href="#f4">4 Framing</a><a href="#f5">5 Full information</a><a href="#f6">6 Internal</a><a href="#map">Section map</a></div></nav>
+<nav><div class="scroll"><a href="#f2">Table 2</a><a href="#f3">2 Purchases</a><a href="#f4">3 Framing</a><a href="#f5">4 Full information</a><a href="#f6">5 Internal</a><a href="#map">Section map</a></div></nav>
 
 <section id="f2">
-<div class="num">Figure 2 · column · Results › Model behavior against the benchmarks</div>
-<h2>Qwen3-4B buys like the benchmarks but is only as accurate as guessing</h2>
-<figure class="col"><img src="fig_stopping.png" alt="Rows bought against accuracy for four policies on two circuits"></figure>
-<div class="notes"><div><h3>Read it as</h3><p>Right is more rows bought, up is more correct. Qwen3-4B (blue) sits at the level of guessing after the free row while buying 3.6 and 5.4 rows.</p></div>
-<div><h3>Changed</h3><p>Four panels of cumulative step curves became one point per policy, labeled on the plot. No legend. Column width.</p></div></div>
+<div class="num">Table 2 · column · Results › Model behavior against the benchmarks</div>
+<h2>Qwen3-4B buys like the benchmarks but is only as accurate as answering immediately</h2>
+<div class="scroll"><table><tr><th></th><th colspan="2">A AND B</th><th colspan="2">(A AND B) OR C</th></tr>
+<tr><th>Policy</th><th>Rows</th><th>Correct</th><th>Rows</th><th>Correct</th></tr><tr><td>Immediate MAP</td><td>0.0</td><td>26%</td><td>0.0</td><td>28%</td></tr><tr><td>Early stop</td><td>2.8</td><td>64%</td><td>3.2</td><td>60%</td></tr><tr><td>Bayes-optimal DP</td><td>4.5</td><td>100%</td><td>2.7</td><td>57%</td></tr><tr><td><b>Qwen3-4B</b></td><td>3.6</td><td>20%</td><td>5.4</td><td>25%</td></tr></table></div>
+<div class="notes"><div><h3>Why a table</h3><p>Four policies × two numbers per circuit is easier to read than any of the three chart versions we tried; the team draft's cumulative curves needed the same explanation. Price 2.</p></div></div>
 </section>
 
 <section id="f3">
-<div class="num">Figure 3 · column · Results › The cost levels call for different behavior (replaces Table 2)</div>
+<div class="num">Figure 2 · column · Results › The cost levels call for different behavior (replaces the old optimal-purchases table)</div>
 <h2>The optimum buys less as rows get pricier; Qwen3-4B buys more under either wording</h2>
 <figure class="col"><img src="fig_purchases.png" alt="Rows bought by price for optimal and Qwen3-4B gain and loss"></figure>
 <div class="notes"><div><h3>Why it's added</h3><p>The abstract's headline numbers (4.55 rows at price 10 against 0 optimal; loss wording up for AND, down for AND–OR) had no figure. This shows both.</p></div>
@@ -55,7 +55,7 @@ td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid #ddd;vertic
 </section>
 
 <section id="f4">
-<div class="num">Figure 4 · column · Results › Effect of gain vs. loss framing</div>
+<div class="num">Figure 3 · column · Results › Effect of gain vs. loss framing</div>
 <h2>Every puzzle buys more under loss wording</h2>
 <div class="warn"><b>Stand-in data</b> until the 12,000-prompt results are pushed as <code>data/framing/first_decision.csv</code>; the figure says so in its corner.</div>
 <figure class="col"><img src="fig_framing_first.png" alt="Paired scatter of P(buy) under gain against loss wording"></figure>
@@ -64,15 +64,14 @@ td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid #ddd;vertic
 </section>
 
 <section id="f5">
-<div class="num">Figure 5 · column · Results › Reasoning</div>
+<div class="num">Figure 4 · 0.7 column · Results › Reasoning</div>
 <h2>With all rows shown, direct answers sit at chance; thinking solves nearly all</h2>
-<figure class="col"><img src="fig_fullinfo.png" alt="Slope chart of accuracy from direct to thinking, and thinking tokens per answer"></figure>
-<div class="notes"><div><h3>Read it as</h3><p>(a) Each line is a circuit going from direct answers to thinking; the gray band is chance. (b) Each dot is one thinking answer; the three wrong ones (vermilion) all ran out of budget.</p></div>
-<div><h3>Changed</h3><p>No legend or percent labels; lines named at their ends; forced answers shown by position on the budget line instead of a separate marker.</p></div></div>
+<figure class="col"><img src="fig_fullinfo.png" alt="Slope chart of accuracy from direct to thinking" style="max-width:380px"></figure>
+<div class="notes"><div><h3>Changed</h3><p>The thinking-token panel is gone; its one finding (all 3 wrong answers ran out of budget) is a sentence in the caption.</p></div></div>
 </section>
 
 <section id="f6">
-<div class="num">Figure 6 · full width · Results › Reasoning and internal analyses</div>
+<div class="num">Figure 5 · full width · Results › Reasoning and internal analyses</div>
 <h2>The activations encode the evidence, but the buy decision doesn't use it</h2>
 <figure><img src="fig_internal.png" alt="Residual probe curves by layer and encoded versus used bars"></figure>
 <div class="notes"><div><h3>What it shows</h3><p>Beyond surface features and row identity, entropy and value of buying are decodable (R² up to 0.26 and 0.30, layers 22–23); shuffled labels stay at 0. Yet these quantities explain at most 2% of the buy preference.</p></div>
@@ -84,13 +83,13 @@ td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid #ddd;vertic
 <div class="scroll"><table>
 <tr><th>#</th><th>File</th><th>Section</th><th>Width</th></tr>
 <tr><td>1</td><td>fig_task.pdf (team, from slides)</td><td>Methods › Task</td><td>column</td></tr>
-<tr><td>2</td><td>fig_stopping.pdf</td><td>Results › Model behavior against the benchmarks</td><td>column</td></tr>
-<tr><td>3</td><td>fig_purchases.pdf</td><td>Results › The cost levels call for different behavior</td><td>column</td></tr>
-<tr><td>4</td><td>fig_framing_first.pdf</td><td>Results › Effect of gain vs. loss framing</td><td>column</td></tr>
-<tr><td>5</td><td>fig_fullinfo.pdf</td><td>Results › Reasoning</td><td>column</td></tr>
-<tr><td>6</td><td>fig_internal.pdf</td><td>Results › Reasoning and internal analyses</td><td>full</td></tr>
+<tr><td>Table 2</td><td>table_benchmarks.tex</td><td>Results › Model behavior against the benchmarks</td><td>column</td></tr>
+<tr><td>2</td><td>fig_purchases.pdf</td><td>Results › The cost levels call for different behavior</td><td>column</td></tr>
+<tr><td>3</td><td>fig_framing_first.pdf</td><td>Results › Effect of gain vs. loss framing</td><td>column</td></tr>
+<tr><td>4</td><td>fig_fullinfo.pdf</td><td>Results › Reasoning</td><td>0.7 column</td></tr>
+<tr><td>5</td><td>fig_internal.pdf</td><td>Results › Reasoning and internal analyses</td><td>full</td></tr>
 </table></div>
-<p>Dropped: my accuracy-vs-chance dot plot (its Hu et al. comparison goes in the text) and my two-protocol framing figure. Also fix Table 1 ("at most 14 purchases") and remove Table 2.</p>
+<p>Dropped: my accuracy-vs-chance dot plot (its Hu et al. comparison goes in the text) and my two-protocol framing figure. Also fix Table 1 ("at most 14 purchases") and replace Table 2 with the generated one.</p>
 </section>
 </body>
 </html>

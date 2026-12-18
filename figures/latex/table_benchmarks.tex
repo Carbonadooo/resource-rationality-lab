@@ -1,0 +1,17 @@
+\begin{table}[t]
+\begin{center}
+\caption{Rows bought and accuracy at a price of 2 points per row. Qwen3-4B buys as many rows as the benchmark policies but is no more accurate than Immediate MAP, which answers after the free row. Qwen3-4B: 200 games per circuit (gain and loss wording pooled); benchmarks: 100 puzzles.}
+\label{tab:benchmarks}
+\begin{tabular}{lcccc}
+\hline
+ & \multicolumn{2}{c}{A AND B} & \multicolumn{2}{c}{(A AND B) OR C} \\
+Policy & Rows & Correct & Rows & Correct \\
+\hline
+Immediate MAP & 0.0 & 26\% & 0.0 & 28\% \\
+Early stop & 2.8 & 64\% & 3.2 & 60\% \\
+Bayes-optimal DP & 4.5 & 100\% & 2.7 & 57\% \\
+\textbf{Qwen3-4B} & 3.6 & 20\% & 5.4 & 25\% \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
