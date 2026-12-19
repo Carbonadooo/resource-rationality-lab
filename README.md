@@ -2,6 +2,17 @@
 
 This **Human and Machine Learning** course project studies how the price of evidence affects a large language model’s decision to buy another observation, guess which two variables determine the output, or stop for a fixed payoff. We also test whether changes in prompt wording or task-irrelevant context affect that choice when the evidence, price, and payoffs stay the same.
 
+## Qwen3.5-9B Thinking B | 1,000 games
+
+[Download the complete dataset and replay script](results/qwen35-9b/qwen35-thinking1000-B-accuracy-44.7pct.zip)
+
+**447/1,000 correct (44.7%)** across the full bank, with 250/500 correct on AND and 197/500 on AND-OR. Each of 100 evidence orderings appears under both gates and all five price and framing conditions. A correct guess matches the full set of active variables. This is full-bank accuracy, including games used to choose the settings.
+
+Join `games.csv` to `turns.csv` by `run_id` and sort by `step` to follow all 2,336 decisions. The archive includes the prompts, generated reasoning, actions, settings and replay instructions.
+
+<details>
+<summary>Earlier Qwen3.5-9B experiments</summary>
+
 ## Qwen3.5-9B · Thinking on, 100 sequential games
 
 [Download the Thinking dataset and reproduction scripts](results/qwen35-9b/qwen35-thinking100.zip) (1.9 MB). Join `games.csv` and `turns.csv` by `run_id` and sort by `step` to follow each prompt, generated reasoning trace and final JSON action.
@@ -42,6 +53,8 @@ python -m vat.run_qwen35 --split full --experiment-id full-000 --cost 2 --framin
 python -m vat.run_qwen35 --split full --experiment-id full-000 --cost 2 --framing loss --parallel 2
 python -m vat.run_qwen35 --split full --experiment-id full-000 --condition all16 --parallel 2
 ```
+
+</details>
 
 </details>
 
