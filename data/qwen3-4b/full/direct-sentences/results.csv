@@ -1,0 +1,1001 @@
+run_id,experiment_id,gate,framing,cost,max_purchases,initial_observations,split,model,think,encoding,seed,purchases,observations,capped,guess,correct,reward,spent,net,score,first_solvable,initial_evidence,generated_tokens,thinking_tokens,duration_ns
+e90ee8892e432b2a3ca566d9f0c2709077e053894472b0cd80d6ebdceb70df11,full-000,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,20,9,partial,9,0,274488915
+d82a1ef769a86231951da6830460f894794ef67b0ba38ee7d05831aa0c128cf5,full-000,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,9,partial,9,0,226964412
+02530c9958c93a103e9b6e7f1d3bbeff96c723d5566549c0aae89ad6a4f5d7f2,full-000,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,9,partial,12,0,286642315
+28d8b3a36045e4b902e29e80a4cb740faa373d154a4bca89b29823bfdb738be2,full-000,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,9,partial,9,0,248705913
+72d668c422da0aef918f89dcc03e49add21b09d7ec6c93a751f07d5ef66f8a39,full-000,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,9,partial,12,0,300298115
+ba63f06451b90498214d97ebc3a759b606bfa34f85a982c9c86be910955aeb3c,full-000,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,7,partial,10,0,276681714
+c53b1cb649f95df7c48c1e6a9d1b26b92810bb423db73371d181efe2209b7d4d,full-000,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,7,partial,10,0,244653813
+4c0f24bac1fe5870f978c1834745858def63a648dbadc109999d62188a7d82d2,full-000,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,7,partial,13,0,337250918
+1ba6c8e5c807b00efb9704ee4f24ec61be78b2b3b9fe81333a935c52356a97c9,full-000,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,7,partial,10,0,262744414
+0ca1943e03afa49b4e40f7086292f84385d223d2364b4c8f34dc7178a0465b7d,full-000,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,7,partial,10,0,280654714
+2c0292366a81fab05440d0cf9d5621d2ba7dc49f84e0c4f1d00255d45f39c2b2,full-001,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,5,uninformative,9,0,359661819
+7844d9505177676bb6e29586e08e54aca44c209abd753b46bf5679ef3bcf8be7,full-001,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,uninformative,12,0,409558922
+939f0255f47f04e59c33fad4a7d62e765e6601ef9504f14c50d443aa2ee486a3,full-001,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,uninformative,12,0,338500918
+dbf2bb0c06aad5704a9effd75d8457fffa16bb0b6f7caf97f47e8f889edb9d80,full-001,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,uninformative,9,0,224768311
+9fe16df824c003263d3828c6c946ab9f65deed90dbadac2064bf118343327acf,full-001,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,uninformative,12,0,549285229
+652a7ca63ac6bf1d522e2d48f7f4b956b53645f6283e1a7bc2df0abc08198a9d,full-001,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,6,uninformative,10,0,232997609
+6ee5c81865d4428cf9c3fa2bf0ff6d3b51e7f021af990703ac3c74f2981c5ce3,full-001,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,6,uninformative,10,0,248920107
+184a9f630311dfd3c721e11dd4588fdd3a60a6f4f369dab2453042d24277b2ed,full-001,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,6,uninformative,10,0,248229707
+a38de21936cc34067652f030add09a9d862911db7e410a0ffa63d4b7dd76be97,full-001,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,6,uninformative,10,0,239258007
+decc6223235eb41501172cd9b84366f71fbbce2ab9058652f9d74cbf71fd737a,full-001,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,6,uninformative,10,0,246436807
+e8f3a728b574bef3decc9cb51305e13e270288ffd5f534f20929c5f092abc158,full-002,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,2,uninformative,9,0,231922206
+ef5ccf7f62ec5141a6c7b5d28ffaa00ff4ebe70aa73646aafa1b637df05ea12e,full-002,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,2,uninformative,9,0,219942507
+3f4602d0167a52208f37f575175ce3cdc3e980765e94f5f002896f46d71bbedf,full-002,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,2,uninformative,12,0,324716509
+109825777a08c4dbfa46acf32acc2cf79cd92d45a28af9cf2f93779a0cdcbd7e,full-002,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,2,uninformative,9,0,233309507
+7e890a1883e035d17124634e20d4dea650027c230a07abeb2845f8db9b9bc971,full-002,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,2,uninformative,12,0,504023714
+ef362c9439050b7b8894523527ea9e1e4c1318f95d14352576adb1994a0c8cdc,full-002,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,6,partial,10,0,316791409
+cc4bd46067eee5d67692c905fc237698f75b862bc301a9268327a7bfff67326b,full-002,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,6,partial,10,0,240614507
+c3d396058b2f61fe1ef7322f4c87717de961a3a07d2e153f52b288077e7928e4,full-002,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,6,partial,10,0,267875408
+8a2b0a694ecb5cccea2d10c13c32c2a9e5815c95a69e5e0a8a4fd30701740a22,full-002,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,6,partial,10,0,412648412
+881d5b72ac1734fdc953f99529fd8fd9de05192daacd3ee97628ce0b0e0e4e93,full-002,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,6,partial,13,0,458241913
+59e4383cceef4a7864e4eaa124713a51107288dbcc88024ca6cfd6f49b62ebce,full-003,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,4,partial,12,0,304291708
+55712a5090cd056196294b44e339053da0ddee8c72f9718c9061dc4999863b2e,full-003,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,partial,9,0,232085806
+a05813321ebc93e1a45d3310c68ad3e0e9b1fd3d07449548b715c71bbf48a3b7,full-003,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,partial,12,0,293463309
+8a4183e8ef5bb2ceacd0a72ed163727bd190a6cc9a76955cd05e0358e9c9553d,full-003,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,partial,9,0,229952006
+84527d23ae6779da418be3e97867c87d61558188fa5cb1e3ac1113892ebd0457,full-003,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,partial,12,0,284666008
+f7d3d7f8abc6ca496c2c0b3d0d8826c9eda0c17d02abd4f87f6847d9b6c56aa3,full-003,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,1,partial,10,0,246590707
+f63e8a724a120753951566552c90eab069e41f95625f1225aa4a5fad7a05b777,full-003,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,1,partial,10,0,248682907
+0f3656c0ab7a99e8239e13d5478ddf57742117afa58be377cdc4c6386c49395b,full-003,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,1,partial,13,0,319467709
+db4a6f2dae69284b0d5e5631ccb21a3890fe7c7afb9ee0b2af58d5a11b7ee230,full-003,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,1,partial,10,0,247184007
+5385f8871ef80a1ddd8b245917d3abfb228f086b57eb2b063ba0c865e6e6bc6a,full-003,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,1,partial,10,0,246551807
+6eeb25ff282449aaee21fd71b4ab9acf286d445d3a61f511ad827d6d8ae6d579,full-004,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,6,partial,9,0,199876206
+978c7a2d9c3828bafcb360d04127779b3c888cd1979ebdd82b84f5091294670c,full-004,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,6,partial,9,0,188788605
+50ed70f2e7b9403766c67a10ea2f153b61502b131ba8e1c8ce70a9fe2aad857a,full-004,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,6,partial,12,0,250464907
+bb0645ee7824b769f1c4d9c4a7dac03532159912f589d0fd0bf21903b30f6150,full-004,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,6,partial,9,0,205027906
+e9e9b2ecef28236f0a73d1e40eff385f5e2a38a36df5260bdb5f1980e061bc2f,full-004,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,6,partial,12,0,246634824
+f3b968b595577e53caeb9747a057f56a68a07d568e6b8f1f2c8eb74f9536b621,full-004,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,3,partial,10,0,216733933
+2311e5a4c8fba36b940619193af55d204beb93a8d7a0c0cba9a32d2a7eda3dd1,full-004,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,3,partial,10,0,210214633
+2a782075ed456b0ef58777cd341361b839aa12356937a8281ff55758bdcde844,full-004,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,3,partial,13,0,285601144
+f6bce1c140a54e29e28a50cca3c637128908d7acd8c85d6b223f85adf05944d1,full-004,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,3,partial,10,0,223245435
+0e75ff44b022738efed9812e09d1dfac813e6f7dafd8dc7b4f5231d07e5f552b,full-004,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,3,partial,10,0,210713832
+d49c6d7b7e84d529a1d8b87989fbf1a2617b4dbc030139229d1443102956a421,full-005,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,1,partial,12,0,290060345
+6ffe06392df4a3d23c90123490402baba4433576d4caa92f84183de6dc1ecd90,full-005,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,1,partial,9,0,231449236
+6b12bb99abcdc0b586fbdc4823f6e7fa6448d1887e0bb06e77236938023ab908,full-005,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,1,partial,12,0,271447642
+129af48725bd3260592601e9bc388bd76a8ea48bebe9c5109a49c57f339e166c,full-005,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,1,partial,9,0,231944136
+b39234276d1bb5206078f84430f6127a954b4dadbb8938dd7666dc2af6a99db0,full-005,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,1,partial,12,0,276587143
+274daac3e847674d9b983206fe8d4539b85d78a917661a9516d9e3bbb521ffb8,full-005,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,6,uninformative,10,0,246820338
+fb032168a0168e2c67e8f3838e86ad13aa71f60f507f1587e2a115a3f16a8453,full-005,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,6,uninformative,10,0,250271839
+4f50cba228a6c34da027bd521405b1958cb9e39d0663a5e1e5805f8ca8937428,full-005,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,6,uninformative,13,0,294403445
+a75491d7e7210dcb724074e32f15d118191dd69b69d8f0bb25c51388bd011cc6,full-005,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,6,uninformative,10,0,242001038
+cd29e7b41003e56218f307a4f1b1d11c5f895981733c6c4eb73e114925297937,full-005,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,6,uninformative,10,0,241682637
+cb3d2ccd98325fb1a0764d85e8087db570c47b640e238eb740a90de9f975e65d,full-006,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,6,partial,9,0,223921935
+578fe4583981eddccb1bfc4db387f3409068c5db90d372cc86d9b99a812298f6,full-006,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,28,6,partial,9,0,223665134
+ce85168eadba025e22106444155a89f9f07cc819d4952a477c5409660d1b35a3,full-006,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,28,6,partial,12,0,275960043
+1677fcc3649b5e5071af4d1c853dd573b9874b2208fd52f745d17b6c890141ad,full-006,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,140,6,partial,9,0,242323637
+351e5711b1e8f7092f431cbd8c19906f803e7810166b0de4462b5c3bc2ba9311,full-006,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,140,6,partial,12,0,287975744
+85f5b74c6a26113eaa43ad97496f81e8842ba4d90de83f580de3ecc57b351c0c,full-006,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,20,4,partial,10,0,258424440
+2832810f54da384e128fc1a0e1a951fee9ce25151263242b7dace42ce6e68e07,full-006,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,48,4,partial,10,0,241146537
+3975e08a29557af52bdd39902075a93c32cb636b1c42f98e78ecc4cc62ef82c1,full-006,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,48,4,partial,13,0,318420749
+bb59a3a77c54fe6b0011b3aeadbfedead8c3d18f67a367316b7dd19676e234fd,full-006,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,160,4,partial,10,0,239524637
+960f4ae1cdf5b38bb8b06642c9e28d9edc8a79f135dbed96b0f9cb71eee159d8,full-006,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,160,4,partial,10,0,245164438
+1ea3405385a10a0749810e271048acece16ac945b88555e194cebd28b1d8e65f,full-007,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,1,partial,9,0,222955634
+83214e1056dfc53027476785ee92878e2ec06c072d2e60f99894cb8d44d45d35,full-007,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,28,1,partial,9,0,230001036
+2697631e3eac45340951afb2b02b5bfefa2144991eed2db0881b2adead3fb4d4,full-007,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,28,1,partial,9,0,230227935
+059c30a43f28ff246076b5762f24487651ff87b249fdb2f82eec93982b2afc88,full-007,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,140,1,partial,9,0,224949434
+4d38c36981a0027e861da5946bd7994e4837ef75ef0ec5ce887326aeea0672ac,full-007,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,140,1,partial,9,0,236193437
+54246437c3e230dccd08dc314d7fed4f155b096253bf013622407baf3c48e56c,full-007,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,0,9,uninformative,10,0,247057638
+0ba5490f9a9abce3191cf0991f28dab884cfafef901066217b1f5a888e300578,full-007,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,28,9,uninformative,10,0,240763334
+e88f539cc36862add4c0e1bbac63df39f574090335e1b200cfbe1c36c77ac332,full-007,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,28,9,uninformative,13,0,306252733
+7227af3b1839acd0fc803043e6aff2c9760e6400447766caf5d58f97b34e889e,full-007,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,140,9,uninformative,10,0,248177926
+6c829f4ba8473faf292d84bb5851994a340f5c0f21056edf3db6be40a915b09b,full-007,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,140,9,uninformative,10,0,246273327
+53c75feaf1f10eb21da6c1e4a1cb2ffcb95084883f1c2b33120d0ec3ac59365b,full-008,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,6,uninformative,9,0,227225024
+a4301b0c6920ed9d80ac8e2b7cc80e15056f74728e20eacb24542d0ffaa4e79b,full-008,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,6,uninformative,9,0,227769125
+17668d19c5afae4c943ebff7e8ce67e4619d0913308a964337f939d6e1930a73,full-008,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,6,uninformative,12,0,297980632
+12d0e16687d6d793f637e8977f5a9a06766f25eae85235e08f6c0d8d554a6bd6,full-008,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,6,uninformative,9,0,230354724
+7ae746a213aef06896996e202d8c54bc52f604531a309f30807befc8168d5519,full-008,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,6,uninformative,12,0,290134831
+c44dd3515442a492412d2462e31d6e01ee34bc3ee5ed38f8be406fbe148ee4a8,full-008,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,11,partial,10,0,241625526
+3f7301d3223b0e191aae358567ab5b133b0df5046b356d190c1225f3ed30c5ce,full-008,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,11,partial,10,0,241681526
+763a0143255d339c6cbd345c6ab6de6cd2433f767c683518327cf87c891997ce,full-008,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,11,partial,10,0,248206727
+c90c8bc6df9b8df9c7db480dca1721c81b875ee4cce652b2f9d528a41c96cf22,full-008,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,11,partial,10,0,246382226
+91e85a0335326fdc389d68293680a1a2b1464e3e59dbc5da737ec56c4d7b40f7,full-008,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,11,partial,13,0,300754333
+a6e2e638a86169f5ae7c007e536d0e2e1d02db51819cde99f445e49110f5209b,full-009,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,0,resolved,9,0,226022724
+9686b2175d9320ef56e26f51d02e27112a4bb6b9413b83d80b5ec0baa450b16e,full-009,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,0,resolved,9,0,228279424
+67078b7b24bc88b06487a7aaf70df5f828101144eee0c494c845d63853e464c6,full-009,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,0,resolved,12,0,271903229
+63162dfe60f94294d42b22d751c2b0aa4f909e989694bf27a2c3d2b1702a0ae2,full-009,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,0,resolved,9,0,230038524
+28418c01795e9b5f2fd79a4af428bb3186b14a719bba7e4ecd0b9bcd7596a245,full-009,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,0,resolved,12,0,273077230
+3dba7ad710a06cc8ef4dd8e09cd7dc2fca6932b21646e471d1559b67305677d9,full-009,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,0,5,partial,10,0,240305225
+61cdd075191a314770b5cd863088deae075bb3e87234ea69aa16dc6b9d36aca0,full-009,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,5,partial,10,0,253457027
+435512bc104802ad13c8b1159828df2bc08ea0f8bcb9912ea4125e7360cb3a30,full-009,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,5,partial,13,0,316575034
+808bb825b2af22d76cf8364d70acbde6d072924ca22f4d7e12e7faec8771da1e,full-009,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,5,partial,10,0,263530228
+b7b2d0d9caf404b11a2142fe5768b6142d100a25589a708717a30f7649cb6c56,full-009,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,5,partial,10,0,252021527
+ddf55dbf866f31fb5b25683c1e8ffdd4f625c1811b5d82be2fa330d4692066a5,full-010,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,8,uninformative,9,0,223472324
+40cf8aa1a2f716ec8e6a7d68d45a84cf44efbcf9b27188905bd2b61604bc810a,full-010,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,8,uninformative,9,0,220210924
+15460b5b026334a7e87f8ce3962c2f5cde9a63da357f8886fdd753f476c8388d,full-010,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,8,uninformative,12,0,275455929
+dcb87e1c32cc7fa74d1c03f68260ff0b7f7907901cce4208bd183dfa138bc1fe,full-010,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,8,uninformative,9,0,232622324
+cc36c7ec11641fb6f1b5705787031f6f5b4b7bbeb9594c0b26b2f3ae755ea37b,full-010,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,8,uninformative,12,0,272261229
+134fef3dca36a1dff088ecdbcb6605423ebe61f3d60891e02f30a37d5d6941ef,full-010,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,7,uninformative,10,0,243175325
+be921fc8ef4470340b9427a0dd9ac53d7f2f8d2053973b43e7dde6407e1076ad,full-010,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,7,uninformative,10,0,242046425
+a5b744ab24f42b001b4b259c6b4a39bc326676f484842efae25d0dd75a9578a9,full-010,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,7,uninformative,10,0,254498027
+379ead7b0925eca71e6369cf1a297a32c03a198deafac640d6c86ef7763c49a4,full-010,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,7,uninformative,10,0,243298221
+9bcb4204d995d01eccadbdf169d679669f4e23b7267293a3bdbf96b10a6bfccf,full-010,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,7,uninformative,10,0,238312421
+b95b1278c5ab4fdfde06c05063667898644704d6b0b051281c9f4cdb9029424f,full-011,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,6,uninformative,9,0,219672219
+2d5780357c00726e680caf9abd7ca320e451c7718e486f90ed3b14392074e1cb,full-011,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,6,uninformative,12,0,268036923
+206b37f1c7b877b6f15183de4ba8a1ceda5013433294edd5ce703164baa5e666,full-011,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,6,uninformative,12,0,269018023
+3d01a5e7523466e8ad5944fced3ba25820d067a9796988deeddd1fd51faf4d22,full-011,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,6,uninformative,12,0,273800723
+9106b6148f8e5ea020f0a893f4dafddda8a2de1646f20aad0789140ed4fb1ab3,full-011,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,6,uninformative,12,0,273466923
+5420b623e4016cb54da0c1e7381402366455455b32db03b9c93142150ddc7368,full-011,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,9,uninformative,10,0,241320921
+b2ad02c6329f6bcf29945d8d59213057a6418af9e32de3734b23b5ba476d983e,full-011,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,9,uninformative,10,0,251026022
+c0e2a087b6e462bd930239b3f8de6f6fdc5269372c728d21e490c52e07dc21b3,full-011,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,9,uninformative,10,0,241792320
+7b38f373051309652c163febe93ec89635849026e2e7e0ff6d267cf88b0b27f6,full-011,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,9,uninformative,10,0,236007821
+6e4c107d53f14e223e0207ce72508461063da8a7bebe414b6e7f02255866d98d,full-011,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,9,uninformative,10,0,239938920
+e03812beee8e0ddde7eae35a816349960d39dfd2b5a4634a68d29588c35fd3cc,full-012,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,8,partial,9,0,224562219
+9ddf252c4079f32f209abbe053fec5b3af1a7a3723769d90b092a8b4a883dc38,full-012,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,8,partial,9,0,225456419
+8a021e0f67db9e973c3b9179896fb138198f1c1091d1484d0a59ffb32a32e55a,full-012,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,8,partial,12,0,279878024
+f092b21d0c83340af1086a2398153a03e52e41bb0970b96b7d2a6c04776d9f7b,full-012,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,8,partial,9,0,242036820
+f698304094736b9206921daef1ddeb7f733fbdd95d3d540b3a26fa87b5fd86ac,full-012,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,8,partial,12,0,275229924
+80636f85390e97c6b16cc79d177c4edabca2475395bd66145df6cb3efe3b6af1,full-012,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,5,uninformative,10,0,252855722
+9762690d16b4c33bad5b29f2373ace5b0d24d6d9989bd99d1161d9ac17fcf915,full-012,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,5,uninformative,10,0,251142121
+76848b3c18a920445b0e880ab97eb2dd7cdd485366bedd6fabc84a2a46175175,full-012,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,5,uninformative,13,0,311153727
+bf6383707887bff1904b713c2a378e073d6b75273bd68e5c0fe135376e57b9f3,full-012,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,5,uninformative,10,0,257548822
+dba8bdc8ae4e1dc583190593b917799039d440de1d71711d0eae94d15eb3ebe4,full-012,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,5,uninformative,10,0,252127222
+a8d0c52b6f82a452b6f108b90b329242b87f30f0cd5558c5888cdc43d1141128,full-013,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,7,uninformative,9,0,227943520
+b834342693d780ffbb1181d7872137c466672a819a835bfd972143a197081bc0,full-013,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,7,uninformative,9,0,227226519
+f1538a04248125fc62d08a590a70f5a9bed7660374c4b7ae13b80335f1483e9b,full-013,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,7,uninformative,12,0,280508324
+50da7337041fc4dce51cec9b24c251d8409fc3c7bcedca43c2226d08f471ada7,full-013,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,7,uninformative,9,0,230944320
+dd020642a3d867d9f96627ad8adab3a83446d29853e42fbc366fcf77e4ee9fb4,full-013,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,7,uninformative,12,0,291775825
+973d65ba945d552238a09b5559dc415b031771db6d965ee55136c693d00b0314,full-013,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,3,partial,10,0,245027321
+51dd947e1907f9c743a6612affb268f2bfff715dc1ff730f97536fb8476ee125,full-013,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,28,3,partial,10,0,251993722
+cff80e09d0898354491bffe6753f376509656e07e8e0adb22088b02da8acb6da,full-013,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,3,partial,10,0,246813721
+f78ac94df9c249966a2cb0ffe84de88682b6202b6009da7624822e237290d0a7,full-013,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,3,partial,10,0,244453921
+f0d9b93be2e0d16911c96bb1c7d9dc11ca257015199b03c7a5f78117d7b72dbe,full-013,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,3,partial,10,0,240040418
+883b0c62635fbcab0935e946493ee9671949ac002d2a019e6b16511fb1856fa0,full-014,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,0,resolved,12,0,284645415
+613d9e275307990418571039c27dc56b0046443fff9032225045fcaaae70a67e,full-014,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,0,resolved,9,0,225556712
+65fbed194ba3a25437453297447d12b74f51f813419622c9fbd7e111525811b6,full-014,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,0,resolved,12,0,275017514
+523859dc5eff0be53bb1b7ae8bff1c5cbed9cb66ccb0be0336a92bd98bc566e6,full-014,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,0,resolved,9,0,234826212
+f5664ee6a2fdd1881a87e691bff0c59e81dcd4ab5f0213c7704b3fa3fcb4c683,full-014,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,0,resolved,12,0,277444914
+d87f104a09b45648da7cfbbef57039472e1b6ea8af7d97cc1116c9429111c56c,full-014,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,7,partial,10,0,244154713
+d216aad3e8c1dc829a462eba2e9b8c7145f4712c8255171da255ea85c9ee175c,full-014,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,7,partial,10,0,242378713
+b1ece75d32bee9e862a8aae864efc4f23c3b117f41896dcf9ac3877bc89417fa,full-014,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,7,partial,13,0,306995516
+ce6370d907509bd8b85f5795f203d8eb8462483e2af92266eb3b851a291053bf,full-014,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,7,partial,10,0,242974813
+81e055e1772e4d00f918b025199f4d02e0f5b0d03089b4b4d4efc0bc90af8d53,full-014,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,7,partial,10,0,238516512
+0850b59e5ca944ef105481ac46a8316745eb8b1b3b8afb101aeb111a68e017fb,full-015,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,0,resolved,12,0,296444716
+5af9c9d57abc35b836e0c5e2f4899244871130b585de93c1c43a358d2573e587,full-015,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,0,resolved,9,0,223603212
+1096582181c07430cd65f25cc19b0d7d8f049787d56cc06722b08003ed3fea3d,full-015,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,0,resolved,12,0,277802614
+ce7456ab1de72d9222be2bdc64ad6493f2374fcab03c47d1db9db72280b2d539,full-015,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,0,resolved,9,0,232207912
+7719c30836b2ee62ca54412e5ef2f35f45745499e08c9fe90f2101e0549f2a23,full-015,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,0,resolved,12,0,275831315
+6e1ae66ef3fa093e9b66bf5e893d65e5d575ee8f4a63c7c8838c2fb7e760393a,full-015,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,8,partial,10,0,249796213
+23e5ee95118a6bc0180fd82059d64d83d4059a93fe4fba74450634f38b55cf1c,full-015,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,8,partial,10,0,248967013
+ccb8a76857c7ea1993907ac7908e350c55870fffef5e549d874cd2f7a966a6f6,full-015,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,8,partial,13,0,309567716
+f05c8e036f6d0707e806e5ad855e739da0728c213307ffe6a2a010df839b6e8d,full-015,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,8,partial,10,0,536299628
+e565c79ee0942d9f15359ddac93bdea723222e867d8be580df6fbdb17cea17f4,full-015,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,8,partial,10,0,250974514
+0964763aff800ec14e14d0a966cc55c6f31827cced4d218b339c93c9b2da2ac5,full-016,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,3,uninformative,9,0,222056311
+c9ba31d0915a286d4ef0b4b139ca5c31105bdb8b638a640e83b792dd89001b15,full-016,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,3,uninformative,9,0,218731812
+b78f0a2cff6e82065ee5c133e877070d7a528356f7a36c9066bcfd4e39afb8ec,full-016,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,3,uninformative,12,0,272801614
+797b880779468a3d507cba0188cbd005efb0ae9f0c251734ac90897a1a07955d,full-016,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,3,uninformative,9,0,230389012
+234bcf6f877466cf9f2bd1dfc85f3ac9535bc43a8f93e68d65a7ebe282d1d503,full-016,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,3,uninformative,12,0,276700215
+df8a81a6e0264bed98f82cec4fa9f73f03c8d7cc686027c2f8db9d06f5e5a3e4,full-016,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,7,uninformative,10,0,237479712
+fbd517da12a807cf39be6103c240acf9dd1f3936d20211a871f0156aeeae4882,full-016,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,7,uninformative,10,0,243866913
+0d78e6e4f6aa94a392a2712f04170fa83938b8c168bda1e10af00d1974786494,full-016,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,7,uninformative,10,0,246010113
+c114fe3c7492a1927392e5d3dc712a7e95fc2661e60d7656e6c3f0a1784546eb,full-016,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,7,uninformative,10,0,252716013
+43d3ad6107797f7a5e85db11028061578bd1c701ef5c5815f2dd53d9c9c05aaf,full-016,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,7,uninformative,10,0,238487700
+86a457fc6fee6db1ee8c418cd6e7358c2f8b0cbe85c95b5d7ece0e08a12eb595,full-017,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,4,uninformative,9,0,222924935
+2b07438b7260cecfe5e0da1f155a7a28451b0dc78ff3d3b47ccaf1af0ccf50f3,full-017,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,uninformative,9,0,229362033
+0aa8633096da013fb92e3fc911cc01cdb75c160e634fdf4906825535727da30f,full-017,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,uninformative,12,0,291251816
+6575de564c8809875ff33f3222f484a395e28e200dc8a1e6e3d0a1f345a6b47c,full-017,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,uninformative,9,0,226409235
+7ac74c13f8cd086f2f6773c8d26254aed3ed29f6164497568e26192e51606fdd,full-017,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,uninformative,12,0,299709414
+b95fd7a4543481fbaf16e4184fda0746e85725203b7c845f8ec7cb992033ebc7,full-017,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,9,partial,10,0,246336129
+03f038354e8eb84189fab9fa8cad1d5e26dfdad1dd76a1a381967e04f64b6aa4,full-017,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,9,partial,10,0,246916528
+093812d5d35f2ccacfefa75abc0085a31d0b07e4950290246acb0884ba647a18,full-017,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,9,partial,10,0,255819326
+5558d65f101cdaf9b64d83abd3e7d2ef109bef82767225edd9fded796207119a,full-017,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,9,partial,10,0,247551029
+f9347ab7994a905a3ddc38a753ae77ecf83bcbbec0c4610918f67908baa596d7,full-017,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,9,partial,13,0,303441112
+c711c9f15ee793460ec7953ce0a2b43c7bc1a5dbdf5f7c7e02dead61d8b82a9a,full-018,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,5,uninformative,9,0,232921132
+58edecc316c361454506f340298806d91cc8d4e745c01f93c0be473a6b716fea,full-018,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,5,uninformative,9,0,224007835
+b3d72177cf795b3e4ea26603fe503c90b175deb1787bcc824f62b02acbba864e,full-018,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,5,uninformative,12,0,279526519
+c795081e1c85212c6c0842cfde129eed47216e697bb82ff9cd2f83f31a5b9a35,full-018,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,5,uninformative,9,0,235091332
+ac27956127086d21a2de46749d809980670189cb5a9a21bc8f6f92cdec954ab5,full-018,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,5,uninformative,12,0,281024319
+4e0b2b70277e969ae5d46f4e42501706867d80824aa474774ae64414f44cc50d,full-018,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,10,partial,10,0,242539530
+73fa29629cd9981340edfdacecee5a3e801c91df95415381260c6e211c845ade,full-018,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,10,partial,10,0,247354428
+9f5c3d1c6f247f8c6ff5858af5ceb6727a548878f4b96a2f6ac7338f911ef704,full-018,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,10,partial,10,0,255339026
+2b35336a7c10e07e47ea861176d2496c70d3d9ceabda975e23bbeafed6576709,full-018,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,10,partial,10,0,246093628
+8419f4859265c3200b59d72e57d34eb82120ab9e3e615ca37908152c6b618e13,full-018,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,10,partial,10,0,243070230
+02a769d1eb67f6585528cf51d3298580511ed26b69cd20aaed155ad202627073,full-019,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,5,partial,9,0,225484335
+44794e5d95b864d096f9297470829b611b0da8b3a55d4f4d365c19df62b7f759,full-019,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,partial,9,0,233064433
+472da758a585789b8bf89d648c82fc4b69e82c44b28ee8319cff81ed921a3f67,full-019,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,partial,12,0,278290620
+9067d9ef8422974ce3a478d1101b45f2eae6a5bdc70aa812d1085daac0633469,full-019,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,partial,9,0,237818832
+242bd6f870ab8e319ea533513a94c6d260021f1b8a7ead19cd28408559fb6e40,full-019,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,partial,12,0,269262422
+28b8d8656c27abf3882a033a48a23d36d57aab0d763a4423ffcd032d08e92038,full-019,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,9,partial,10,0,252650327
+b5fb39317fdcd56e61d946748f153f8adb54a5e024fd2f2293ad8c95feea21ec,full-019,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,9,partial,10,0,242609229
+21cde4a7db98468ac89be2efe405dd35ac3392115bb628b11cbee6518b4ead3d,full-019,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,9,partial,13,0,306061811
+1c7e18e1358039439ed941e608b65caeb84dce1f0e4f2000965d4dbc075e44c9,full-019,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,9,partial,10,0,246181329
+ed42a9b19934ad56ea5e1d0738be11cf47ece5aaba526750d3228765bc7baced,full-019,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,9,partial,10,0,241443930
+d0506dda10544f6aed97132af4f34a67db71022f4260115480dd80c44741bc2f,full-020,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,5,partial,12,0,292398615
+af15e5d782117553fb91b8eb9980ea893b9381166cb7ec637f226d4d53e80697,full-020,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,partial,9,0,226466484
+c94632511480a7998ecc845c12d228d808edd5280cbeb9c52fdc96e97a4c70d3,full-020,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,partial,12,0,281227893
+0526d9c9ba5aeb4a101d6fdc821a9e95a3dd12f003e9b19114f8f28d41ccdc9a,full-020,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,partial,9,0,223635295
+41ed5e4184065953479c10ae79b65c88298b2f60082fc92f366ceedcc7316b9e,full-020,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,partial,12,0,280867193
+baa9d6c7e83bd1fcf88a88a8b22696d4241de462aa403e38c1bb996ac6383c0e,full-020,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,8,uninformative,10,0,241825494
+d85696d021da469bc44375455845b9ccea3e3f9ec9fef05a06c3dff247ab3fd5,full-020,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,8,uninformative,10,0,256540194
+90587a108751bc0604668bbf401e3e26cb341897c935ce12d186b2e5a42fc558,full-020,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,8,uninformative,13,0,315696993
+4a4516f82e5c5f2be05fb0be2c8227859882b06b721c164934115dc430308b2a,full-020,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,8,uninformative,10,0,335641492
+000df3d5fb15df8244bc37eb72281b897830cce185bbfbe22982c82f381f30c5,full-020,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,8,uninformative,10,0,290470993
+95ed011cf5b1149f14f0e4c29160953324fc6ff5f317b77ab92f66581e21b121,full-021,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,8,partial,9,0,375168691
+9904743381fc7947c147be6e0de148e9ca3c1d1bd1f3eaedb427b28414bdbbc9,full-021,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,8,partial,9,0,226425994
+885fcafded4310a4880bbf94ff96ec2b1d8ddec04ef92f5f78809fcfa35d1341,full-021,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,8,partial,12,0,280893694
+68cdda153cd5e60e04998931c8905d88d7eef288c484b6c9b4d6b3aee7002ee4,full-021,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,8,partial,9,0,262479493
+504f8d3069bd76e99a7e235f37da47707ba1251f096b36b66c0bcb95536dbe7e,full-021,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,8,partial,12,0,278755494
+fb633dd68419c5e68d0abbfdb962c48c387efb46cf6c0cb58755d9bb8d43b58e,full-021,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,6,partial,10,0,249140394
+ba138193575f5c224bf3dba535cd17914d5b9f852933abc9bd92847ab44b5dab,full-021,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,6,partial,10,0,245128994
+fce5867b25163cde538aa70bb7cc64c6913958bc71eba6f40a95ffa523e74980,full-021,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,6,partial,13,0,463045689
+80f714b5653424af72a861e0e67466bbc9820bdd7e6d3bd9730561ab5ca5311d,full-021,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,6,partial,10,0,248775594
+6a992778cfce7cc1a107ba045bf5b006239eed8cb45e1320e7d535b9fcedcc36,full-021,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,6,partial,10,0,248342394
+a9fcdd6d98666788497f87807562929236b069b1b95a20a794b58f022d19ed01,full-022,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,5,partial,9,0,229773795
+3f67c5b3f50cc1c75cf07e20bf50b8c401615eeac112a13d0becf98c4cfd0250,full-022,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,partial,9,0,229553494
+0a960c1ef2667677a1d1ff3fded2b3b170f1f324d7c778d4bd2d15455980bdae,full-022,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,partial,12,0,277394393
+b091c58b3510d6bfe3b1ac4437599082277a380ca28aa6de297348d55a7be898,full-022,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,partial,9,0,390164491
+6b2e1046d301428441dff4e35c0768a6ebe6ddc709fa5e7fda1e3188d15c72ed,full-022,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,partial,12,0,286833493
+e0902494d4e78506c495d104e06d904d48f0574ba07061ffcea37ab7e01e7850,full-022,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,3,partial,10,0,261039394
+c64a8142c67c67202c3d5e27756449d5e7673f9b7ee81f98284dedb5f1ea3c93,full-022,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,3,partial,10,0,246750994
+41b12cd8f7c1f05abf846b81e9b7a179979da0f97b4ab606504bf66d1746dabd,full-022,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,3,partial,13,0,312769393
+4ab8dfd5fcdaa69bc58b197558ac320dcf711235986b26e9967050183db127a9,full-022,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,3,partial,10,0,240308894
+fd1dab20870379dff14841f65fbfb1cf36efa552bddd84e511ee71355928087b,full-022,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,3,partial,10,0,252558696
+22e27a99ef5a81f391d64e87f28faabe88185785b5c3c013fa45f550766fbe36,full-023,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",True,20,0,20,20,5,uninformative,9,0,221747304
+78bc1405cd983e29df319f11640a856a776efbf9feaa4b24a395af0665b95b79,full-023,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,uninformative,9,0,226315803
+1095260d34834accea071df31eff60944e90ec54decdf19e69638fc09dc946d6,full-023,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,uninformative,12,0,303077405
+36ab45faf77aebd3de051a58c9a8aacb228b7b8fcf44bc9571e717dc88379c38,full-023,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,uninformative,9,0,232962603
+1f079114668f146c108ded235e89495ba234d65848c3df416db99aacf92184ab,full-023,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,uninformative,12,0,295670705
+d62bbb2e3aed068e0d22569d93400e099524b6dabb1ddad01ad5cd0d39514116,full-023,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,8,partial,10,0,247519604
+5a042e9b3068bf71d965f2b0ab8a7f87147f9813616329ba2c1cab81e9b89729,full-023,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,8,partial,10,0,251303403
+eaacce7557d4c5b04497705b879ff737db2885051ebb5db27b85ee9bd294f713,full-023,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,8,partial,10,0,240972204
+3f896c2c7c5837f4c8524aebdf0790965668b3580abe7a5979cfe9646880c383,full-023,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,8,partial,10,0,245975604
+79be760a4351498f58cfc5ea24c8b2caa52a54d8c2e0b6febfabad21a6528e7d,full-023,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,8,partial,13,0,298986204
+8c5059ed313e5072bf09bb70acae63ac7fb9d8c2fe13229ef1c62460962aeaf6,full-024,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,3,uninformative,9,0,232856003
+afb3ed791fee593abf51294be320ba23b3d94706fab233b5187046659b0dd57b,full-024,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,3,uninformative,9,0,222658003
+23932cd8fd41820f8edf188d69ce125b0d6d11ae98bfdc8781e9227897d14b15,full-024,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,3,uninformative,12,0,271716805
+847360fd974c5b633b2173768ea8491bf33cbdbf1770b408d67389d59a284a94,full-024,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,3,uninformative,9,0,227323903
+df471a59713228242e652a0efea155f1def8be1da7bf61dfbf5ec7a2c81a4255,full-024,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,3,uninformative,12,0,276425604
+7e0ea3329942308c19f1fa79b7288b92426eaa4bc9b07174b4f5ecaae01cd621,full-024,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,7,uninformative,10,0,257882604
+572f71fbc1dfcdb9ba03cf06b1a0279a3950ab0d5dcd097bacde0831668c699e,full-024,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,7,uninformative,10,0,239427904
+1de2bacb80014908220e96ff75c81e40bfa2ced6202e64da112338c43fdbb900,full-024,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,7,uninformative,10,0,244811404
+bd7233da301947060e811db6502c3343546ca05a44e2b043eec7989c92dd1975,full-024,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,7,uninformative,10,0,243528603
+7ca37387f31dbfbcf2a3a6d9a960214d44acc08f8e1ef5c3d3e27d37374b7859,full-024,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,7,uninformative,10,0,247245604
+01e12a8a6f0b1f00dfa252d2055b95dd725f3695bafbdb253417d0afb2b51309,full-025,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,2,partial,9,0,220796903
+240feb14a4bd6e9bed2fcf892d9e7f7a18ca7a68b2381b0cda19efb3020ee708,full-025,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,2,partial,9,0,226710504
+dfa458ae599cce0ba2fef17647a17c0d226532f43f251df8f4d34100df71e05e,full-025,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,2,partial,12,0,277820904
+7368f0a5510cd25d45b164277c208f38bd4736133ee78b542fa50ba0fac8333c,full-025,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,2,partial,9,0,229050003
+13657c24f2ab3689839f884989bb54b0c92a618aff750b92dfbaeec95f22722c,full-025,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,2,partial,12,0,280825004
+4e34f9dee260df8fc3f34a1bdca07493a61696319bbcacc4f4bad05c12c4e226,full-025,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,2,partial,10,0,235971703
+5dbf9a8d670d479f0494ceff89e95fe2f55e39eb188e00b2e26f1bd0face8f36,full-025,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,2,partial,10,0,246361804
+63e71a9722698ec21c7aa14f2d3115d984685ff39b7afce5c3593243b326f854,full-025,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,2,partial,13,0,302858005
+7214b8184ebc6c3a68228829379ebea69bce4c062ed127f2c130c2f57d2fbb29,full-025,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,2,partial,10,0,245817103
+675b89168b73f6c35a4f52f2b298ce15b5a7bfa5490cf581a29610c66152bdd9,full-025,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,2,partial,10,0,245236804
+d7933d0eedc8b061c1eea826a39b2be13710e3dccc85c9bd456f4662d91364be,full-026,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,3,partial,9,0,226137304
+b2ec8b550c4970e1280a49c714c97e5d1acd066cb2d4f721d5ccfe7fc960a506,full-026,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,3,partial,9,0,224490711
+9de7ccbc9726cc2e236a49eaa4986dfc8068041a8ae7931116e3b29970077011,full-026,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,3,partial,12,0,272193025
+6844bc9172922bf8228b8d1d332ce7b40ee40b8277b0a74a478c0d4bd5dfe088,full-026,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,3,partial,9,0,233699221
+4fcecc577676e962aaf5c0830e49bca463fb581315b1262c4829f9b1847ff4f4,full-026,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,3,partial,12,0,278209326
+5964519162a3a3b60f5205647071b361f2aea68771a07cd5f7ef4c75a495f2e4,full-026,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,0,6,uninformative,10,0,244173422
+ef229f36b1c1ea241833694e5dca25b503216068929b8b73ad1d990b5c2491a8,full-026,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,28,6,uninformative,10,0,243117622
+501331a76fc344750294ec8aa412ac838087fbeecd959e1ae341434968d2c5f4,full-026,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,28,6,uninformative,13,0,306519428
+e0a9217d981a529d7a023719e4f6bf89c2969ae21445268e1b00e6f420e0786d,full-026,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,140,6,uninformative,10,0,249065922
+b01997691b445e99e256f6daedf1ffead52a609f9c28a3f84415d43083e445f8,full-026,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,140,6,uninformative,10,0,243309322
+87558e79f326edd8400df7b22748ecc0ec66f0f86daae34dc82ed6978767f872,full-027,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",True,20,0,20,20,0,resolved,12,0,292308927
+66555131b205f9da6fd03abb099ec587e13613fbb40f964e37339167d168f8cf,full-027,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",True,20,0,20,48,0,resolved,9,0,223969620
+e9ee6a5c13667327b97b400a8059518fb694beba5fd63acabf389e90768d22cf,full-027,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,0,resolved,12,0,280335026
+651c5594fcf18d44148d2ba1eac2247cf497a791e54f2f7d3334cc7493031068,full-027,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",True,20,0,20,160,0,resolved,9,0,228966121
+4eef6f8c67d759229b2cd8b7fccfce3adfd75fb0a18ebd2c0caa3acf09b15c26,full-027,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,0,resolved,9,0,230347721
+c8219b64006d36a0e367db2e42062899c0c25df29e4be5a27c96706a94243cb4,full-027,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,0,7,partial,10,0,258163624
+8cb12256c57e0dac8cf7bd97c5918d7545cb12c661561328c74ee53ba159b741,full-027,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,28,7,partial,10,0,255334423
+f26e91a62451f3df0b1cc92308197afa941df177f983a028d476a4d6b1f1087f,full-027,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",True,20,0,20,48,7,partial,13,0,306970528
+1830f8397d044a90a12c3f7b0a6a55039fc852658cda307f75f82f04a989e753,full-027,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,140,7,partial,10,0,255730923
+7260557f53eed81ef4799efb6d6c654791663f0b0a73c4a0048bb0e3879b5b8d,full-027,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,140,7,partial,10,0,254312023
+c537ac49c9c503db28e62c3609c8a213fe03579456960d3aba1fd78bf796d9e9,full-028,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,8,uninformative,9,0,224533321
+8ed54be839cfc55213f93ff3052b8d54eb59dc3368a1ce45ef5eb563e4883753,full-028,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,8,uninformative,9,0,221687620
+cf2ba79006719e7ca0655c2202e7fd195cd71ee88f1fb55252d6a3d0d4867d29,full-028,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,8,uninformative,12,0,271981425
+790fc032be9310a1bf060f868f50871b1d50ee74891841d047e11969d5c8e8a2,full-028,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,8,uninformative,9,0,372826234
+6fa120bd80500a0f2dc92f17dc727537818e4e82c26f885bc816d7defc49a876,full-028,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,8,uninformative,12,0,288545127
+25c9aa84b75fb69167372df9c9799c5147ee755e1320a9a90431dbee631703c9,full-028,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,4,uninformative,10,0,272613925
+81d0a1a97fde5e54502ca4c65e2efd43b6359ea8dc9683ba92f83849906af16c,full-028,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,4,uninformative,10,0,263603124
+4b4380061bd1f98975de2e8491de973af4aff20340820488eb54bcb44478012d,full-028,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,4,uninformative,10,0,315955829
+3d995befa7735efb864b4ca872d2efd1abbbf034a253fc43f957d105c278bd5e,full-028,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,4,uninformative,10,0,405208337
+cd437d318f5058996361346774515bc60a7616cfb035a70952cf5e97c3136fd0,full-028,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,4,uninformative,10,0,300370428
+96859ea2cdc69cc09af73c6348f685c8bbf721228f1d1ba9a133884df94a3185,full-029,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,0,resolved,12,0,576409743
+5658f1782d90aaaf3c85055e5e85c6d0dfd0cfa2137d07a049953f7c9a8700df,full-029,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,0,resolved,9,0,380276524
+b31e49fe9b27b3372a405533a4b83ba2d44a285b6f70ba764babcca094bd6921,full-029,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,0,resolved,12,0,309491219
+2fa542620c21ed2dd888e230c0841d3f10795d07676798b0138d54e288c44a26,full-029,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,0,resolved,9,0,238394014
+1463ca0c0a7919066948578dc91ecf583cfc31a373640fc5630a62abe7322771,full-029,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,0,resolved,12,0,396138524
+10706e90128ab7fd1443ad0418c21ab7c7cf6539f55e875138e3b9ebef3625db,full-029,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,8,partial,10,0,255570216
+9838dffc1e31229fd6d7c0b75d54c7c0854ec1c28babdcbb7f59f7dc39f3b908,full-029,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,8,partial,10,0,242551015
+d6b8a2a99ae77dc71bcdd474737992b0682996de8e5ad89f7d8b1149d8413e76,full-029,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,8,partial,13,0,315465219
+25cd474d9002d2c59d4a0aca360810b4972f7e08827ea3a5d300aa8e7d045721,full-029,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,8,partial,10,0,257520715
+42091fc819461f1c229fc5b2322e98af1c2943ee3d24e041db81d588a9ace6d2,full-029,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,8,partial,10,0,256724016
+6466ccea38cb04cd8c2a3aca3b45226dbf8adf709122df4be91635bfcafc85bc,full-030,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,0,4,partial,9,0,242754215
+d3900a9d7346abc40e763d829def50361630f1f92fdd32d76e33e163ae0d9ed8,full-030,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,28,4,partial,9,0,233900114
+15ff625e25d1f7e8c76ddbaf3e3c47f1eb3926c231f9d9c6c813ed1e3aa982ce,full-030,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,28,4,partial,9,0,254027916
+8b50c7afbdae7b32265bb8672eca6fa61115a1ff7ff78b6691cb29b789a7c9bd,full-030,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,140,4,partial,9,0,375265323
+27f3fde8673972b3492e135c86cdef5c2d63b834a957eee084700918046715a2,full-030,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,140,4,partial,12,0,444643127
+4d09f84010319805bd2b2a7fed95411c9a2c8f3810e8e650fb1924161339d488,full-030,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,0,5,partial,10,0,404004225
+56096e64a6816dfeaf3e4baa11a0efd6223108f1edc1f2993330de44950718c1,full-030,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,28,5,partial,10,0,288665617
+0d8d2704e4ae8834ab87d8787ba0c60be978c49652ee1373aea198961b5dcba4,full-030,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,28,5,partial,13,0,342843821
+fcbe87a2f93d600273ca9c3c88163dc807d884a19f8ebd391db2f55188edfce8,full-030,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,140,5,partial,10,0,268626517
+774009a6d1bf34e4dbba952f596edc3145465a295b7e10d7ae35ab1e47909aef,full-030,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,140,5,partial,10,0,260956216
+df180ca53358ce6f5d887799c2ff17585ef6e600c85be52dca92c85273e0f33d,full-031,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,6,uninformative,9,0,279701517
+4bc42ef33a93e68a5f749eb00ca15c1bae5885ff2a57e8430c9af14b19f52ea3,full-031,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,6,uninformative,9,0,229646714
+93cbb3b21d0aeb8e4f7f82f13a477ddd70eefd150f1ef95ced29436d687daa6d,full-031,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,6,uninformative,12,0,394298324
+d7a533dbe3463c5266a3d8007532e29e32eeffc78eca6a1155325d61bd1beff3,full-031,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,6,uninformative,9,0,236131014
+5ef4f088a84f0b751d73b99c079878db51c3092712e8fa50de9b49e9cad6f141,full-031,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,6,uninformative,12,0,272034717
+212eaa4258e8ef094af75ff45baa00815d2e5604b8a71fb627df00a40b7189ce,full-031,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,5,uninformative,10,0,244620315
+f12e719f26391a3de9db4f9a75dab2b7baa15fbff711b5e59217c78b04481eaf,full-031,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,5,uninformative,10,0,246146815
+d13cb64f5a39bdcf5308d5fc91eb60c9d72a7fcdd17ff67f074b183bd27eb38a,full-031,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,5,uninformative,10,0,237781617
+2b117ecc69c1e1b46dfb77ce60919049ac42fce6b8bfea4c9299aca04d13caa1,full-031,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,5,uninformative,10,0,252252618
+b772190257fc2526cdcc9a6f54885e56ad2bf0acccc634b6e68a3b13661014d0,full-031,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,5,uninformative,10,0,380735328
+300517c2ceb7a91433a29c4cf58046d07d460940fbcfc9d79e77e474158a3076,full-032,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,0,5,partial,9,0,511975237
+7921e401e354950043fdffcb84159d7fa2dbb7b4af6d6da320f63abf8bdcaffe,full-032,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,28,5,partial,9,0,231119216
+39d0b35461c4029231ce80a97c205954094b5c1eb2696e68d054dfb2a03df46b,full-032,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,28,5,partial,9,0,258116718
+a3aadc563cf06cfe3240c18022fd04ee8514e2527e2800c48b7528a368ac75c5,full-032,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,140,5,partial,9,0,227171016
+6329d0cee7914b42daed14e52321d0f1fb0e81d82f879804fbd451fe5b195d09,full-032,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,140,5,partial,12,0,291519620
+f959784ae3c56418a055421c73d6644f907170054303a28372ea351416714fe0,full-032,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,20,2,partial,10,0,254652318
+3568f828dc11ef37976cbda5d786f8069bff66923215385f4eeb314ae4e61aaf,full-032,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,48,2,partial,10,0,272977020
+8d85ccc1d47fe72c0110701ddf95e5236968d393213353ea507812ed8a34b012,full-032,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,28,2,partial,13,0,505040936
+4ed31f1e69fb39064787d213e0fddb5c892a8d5b3c8866e709caa70d31834672,full-032,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,160,2,partial,10,0,263887719
+6394ded2471318cdfcdf5037c91b9a737d93bec11a8caf2031d49657f7f53b3a,full-032,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,160,2,partial,10,0,301367922
+8be8ce25fbda83b881fc7985a9862b796e2938ef302d1e2affe9335b8286a93c,full-033,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,4,uninformative,9,0,227260917
+0582852008133ae581da012f57fa0dde57ca296e1bd7562601bb13557db3f8f3,full-033,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,uninformative,9,0,228149116
+26c2811960f1e805d537b2a2400fb0252cbdbece7e7f9bc519bdff181fb87f93,full-033,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,uninformative,12,0,277881820
+21470f465263f463b389ec18a4af4935c496f913f517ced87f78f0ae4db7dc80,full-033,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,uninformative,9,0,236247217
+605b44df9e355784e3de78ff2eb69a6b9a759ad0f4017bfddc58896f93594c23,full-033,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,uninformative,12,0,287234021
+7e6d70b17147b7ef5b770385edaad08100cd098d7e70e95b7a3f6c13f7faef57,full-033,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,5,partial,10,0,247460818
+834f8b32ac1a7acc81f5850a215f3ea0373fc19365e01f84deb717bb96a03bda,full-033,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,48,5,partial,10,0,242837517
+25f8515a28f2954972fc9437e755a2c6448f1e7f47e57db12a81d394176714ca,full-033,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,5,partial,10,0,244618318
+3689e7cee8ce57ee23a7d69440c5678a930314ae4a98cf702a0cb4e922574af6,full-033,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,5,partial,10,0,244897218
+9d883f2ca68a098562e8b11cea36afdf735b06b0b25b5f8f943567e877464e65,full-033,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,5,partial,10,0,246206917
+172ead4eb7db91f9928ab0b9428124cecb8c798df37e6524616621ff2494c77e,full-034,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,3,partial,9,0,233789916
+91dd98a467a804d1bbf5bdf373d38341985537c23bcb5b6b7622155846e9d672,full-034,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,3,partial,9,0,237291417
+f2f88356d38a7b6fc449287a4b2191d2cd6260ca4cec1e64e54c6b5c27b8bf8a,full-034,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,3,partial,12,0,278274420
+c49ba66d878c320a1dc24a70fc95b8c144f9596f03f5e433b3619b6a543f0fd7,full-034,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,3,partial,9,0,226269116
+aa706dc76ae82447c0b0e4eafaa9cd45e8d8d7a2f9af0afde4e4a8eff2d0c9ed,full-034,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,3,partial,12,0,279420320
+c8ceb7a3df56918eeb9d4b76851dccd09d0ee2ffab1ca9786ecfa952389edcf2,full-034,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,9,uninformative,10,0,242946319
+a89ed6d7cb671cde941524fb63f745f7bd7fece8e9d38f91e3ea01f656660214,full-034,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,9,uninformative,10,0,240297432
+96f528c5a526eb60ef285f1cc3a521a220a94e5f3a51be4a6125a72a535894f4,full-034,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,9,uninformative,13,0,5302687023
+ff1c5b39d33a86d2b087ee83458b910b4604b7065a05df9e547fa4a9a16d1a50,full-034,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,9,uninformative,10,0,250095834
+b8dee3b3f4bb871b449d8707316d50d9fc3a89f92b2be3656ba3b586bc0f276b,full-034,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,9,uninformative,10,0,242454333
+fbed879d60c897825033c5ba05f3109d59b97c0ebf393e712767f1b4612b7335,full-035,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,6,uninformative,9,0,232620931
+a9a0800bb566314aec4e2fe63f7f9ed4b27368f71269eb1a6a60b4c49cedb3c5,full-035,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,6,uninformative,12,0,270835237
+cc6036a1827eec9b915fd665b5dc597526bd77ba72056f786d02bbc53d917ae1,full-035,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,6,uninformative,12,0,280509138
+7600f1f9f1d13e71f0beb617b670724e8d7caa075af292f44b326bd483290ffb,full-035,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,6,uninformative,12,0,277232738
+1aa483ec7bc522136de25446548346bef922c1f313ed5780f04b27a0aa1885ef,full-035,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,6,uninformative,12,0,268355736
+f926076c41a67f61056a8ee964afe7110f48425f732762a66acdcd1c2ae64aa4,full-035,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,7,uninformative,10,0,243195533
+8d007f135480d05b5cf6cdf80dc319b2855d09895db0bbe45216ffa6734ad972,full-035,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,7,uninformative,10,0,248661834
+e91981b7ab3bbf35afd754a907f71c9a132f5738391f091de9ddb1650d383a4a,full-035,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,7,uninformative,10,0,248526619
+cc1f452992f336ee32b322021547eb2ce3b0246598835938f614f7403890893b,full-035,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,7,uninformative,10,0,244794607
+d9890acb7f0b38332b82f153781a9be8746161ece94f0160151466c634d79ec2,full-035,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,7,uninformative,10,0,251218308
+0e55423e295efb683136164ed138ed3556d16ba6782c5ddbf906c8ec46f04099,full-036,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,8,uninformative,9,0,230399407
+601fa630a3d09f545eeb06d60e51e709c5eb785f310acfad25e83bfdb60e4748,full-036,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,8,uninformative,9,0,225318506
+1c5cf434cc53330e5d46afe9fb4353ccce7cddcf4008e97860677375f3d0ce23,full-036,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,8,uninformative,12,0,296010209
+26f0232aa33af0184e7af0afb5485e1e1531eb0515487e501471c76de7f4ee2e,full-036,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,8,uninformative,9,0,223210207
+56e6c3a9c50c5f495784adc1fed228334b03f845c684ef0fa08cf7933a9eb40c,full-036,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,8,uninformative,12,0,303198009
+f703af115f8d1aa10b388a4bc843ee2ff4cf0f66a21ba065842b7780d8d83a55,full-036,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,1,partial,10,0,250909507
+4bdaac919f7094483bff88256562bca224c5e1c4cb7fc42714b9b8293f0f6ee1,full-036,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,1,partial,10,0,241383807
+372efc1c0594364a4a071f0cd1cba381bf70603a51b23a8703fb652e218e9f3f,full-036,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,1,partial,10,0,252218908
+96db8892714c80eee5b5a989447b6e6ee137c5461850ba46604f9e93c323daef,full-036,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,1,partial,10,0,255689907
+2064cfcd85379619de56ac57b5eb94672b97429c8d534c43759c8d657ef0677f,full-036,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,1,partial,10,0,242790107
+c226be845974cd67f7c4f5643304928a4a897ce5a4c49ecb32c49b8b3af5cb81,full-037,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,3,partial,9,0,224975206
+9d310aaa67c085fecbad754a34f80fd8519b90a96239941a680854646d1b3b67,full-037,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,3,partial,9,0,231601507
+7f14a7c8e18b76aa8f6a09bbfef9901250ca12f9e2ed7a532f99a0d215531636,full-037,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,3,partial,12,0,281222908
+8c8460567a935de5c9d3c6eeeb60ca5776004446636d41557bfb736375571763,full-037,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,3,partial,9,0,242046308
+2faf2b8b938020238d623585b553f94c5fdd0e615c9b063f131e7af32995de54,full-037,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,3,partial,12,0,273370008
+8f4f0309e2cbbb4adb8317fc4006d3b56a8726925e04d8a961b614453462c07a,full-037,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,8,uninformative,10,0,240303207
+73fdca0a103c98dd62fb6e0ca12f3451682ef4e8dc6debbac3252fa9c056edff,full-037,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,8,uninformative,10,0,245633907
+2c216a5fdbd7775e5d643df8e420ca86d86cf8f442dc1f001fea294d6adcc073,full-037,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,8,uninformative,13,0,293502809
+78e09242bf9095a09fd8eed9510d11cee128ea2cb7f33e2eda371cab060d6856,full-037,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,8,uninformative,10,0,248612707
+48a72e0e7ed6514b7bb45f1cd997b353c4aad8e1e5b9e0a7bfb5252f188a92b8,full-037,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,8,uninformative,10,0,244285507
+e5cc8bb8e8a67b6f926d91be04b634096c0323095a63ef14daf15edc1b8d6238,full-038,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,20,6,uninformative,9,0,237165107
+5b44c46ca4de1e52b8fcc395c43fb4f161e2d2803b583b3445b0e6ca88b58b84,full-038,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,6,uninformative,12,0,271806108
+c40b999673fab76ae9b8a3c174da5938ca41c7ddbf975b41eacb6c199ba56133,full-038,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,6,uninformative,12,0,284974008
+dafe793372371c6fe335e2d2596ba30b9b21400efa2a5ab142529c6541dfb11d,full-038,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,6,uninformative,12,0,273490908
+e0472f6654be16cc61b31a9f20c06d8d3d9febe05e35bb206a1368cfdad746e6,full-038,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,6,uninformative,12,0,277026108
+01fddd19bbfcf9057b439f948a3e7a0f3a2aed4a58a8a2ec5cc6bdf9342e6d51,full-038,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,7,uninformative,10,0,243499508
+a64ed9aef9d606895331f2d13eebf0d2ee9b6337f73771c461be583812edd429,full-038,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,7,uninformative,10,0,243104707
+9160950e0aad183dc00af934174251ea232c8d30467507fc9fdbec439cac0cfd,full-038,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,7,uninformative,10,0,252012907
+8d2b72128d5a6ae2ef527527812602be44b58408fbf2e7b0a859ae161a59b21f,full-038,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,7,uninformative,10,0,252258007
+2d48d1c7a1db0898c2e796ed2674c86249e50c199bbdf211e6362e19585c974b,full-038,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,7,uninformative,10,0,246114402
+e1016fc42b171d0351c1c6569510c5f33a6c38d55a57cac7dd12576a1ce7b50f,full-039,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,6,uninformative,9,0,224397703
+b668d24acd8c0b478e95bed1e932babc307f730778229553bf16a0e8a4578287,full-039,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,6,uninformative,9,0,236040702
+1fe511384c1cdf0217fcef689aff030d65925df17ae8ab14b36c6dc9aa984c62,full-039,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,6,uninformative,12,0,276470803
+ba46227f33bb8623b091cbde41dbb5eb724479e75f3f55cc20cd36275423cf5b,full-039,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,6,uninformative,9,0,229309102
+cb828c2fd8a3152f54221f7b780ff067684e71c4d6023f3870b09c7afb6b864d,full-039,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,6,uninformative,12,0,267868603
+400f0bd4f383f548e7b1bc61a76135165c38794e28780ab4b5e9f7fe38f03a17,full-039,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,4,uninformative,10,0,239554403
+7d28f157c854bf1372f0e35c7a9ff06d8cc7e801354993bed572001e4c683803,full-039,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,4,uninformative,10,0,251171902
+f8ad4afad0434b3c7529f60dbe07ded08826a8e959d0f33deed40f615878515f,full-039,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,4,uninformative,10,0,242300403
+e74d0e7cbe6f0df5cd44058e36360ab7e73389a86eeb39cdb47b9d7d2e1fe1de,full-039,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,4,uninformative,10,0,241644303
+7b2690bb17db36152352a13f4add16fb341680d3eca6e107caa4238f2824b083,full-039,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,4,uninformative,10,0,243396802
+de29bb108f54bf6801b228ecbf693a23c55937060a577eefa16b11e0dfd2baba,full-040,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,6,uninformative,9,0,227615703
+98d00cb34ef32cbb6b440fdd64b277f29b8e705786f419c0ec605ea65d33e1d5,full-040,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,6,uninformative,9,0,226884502
+626e128818f7edcb996af816c41b82d704c8f0e2b50cc832dd866b41ec59caf5,full-040,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,6,uninformative,12,0,301921503
+8344d7874df685fb75e1eaf2dc546f5bf3c1a8b43dcc8af5169233c59fde2abd,full-040,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,6,uninformative,9,0,222480103
+86bea605ac129be2cc16d56ba06eb8d96c3ef4813c272684718a34293534d603,full-040,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,6,uninformative,12,0,290173903
+e3bb267b4f2a338df0a13d2381781cb42d0de25b3e10c5931f7f637d8afafe28,full-040,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,3,partial,10,0,249392702
+4fbc1ed2d4a6870ebcee3aad2f0739e271bb0a4d5c19ec0cbe5ee699b8793da7,full-040,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,3,partial,10,0,241651903
+c1778944ba16203d9f32c1af340592b032e99d517e3a0bd96c341c2c15f9d770,full-040,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,3,partial,10,0,248667502
+670030d9ddad3cd6905acab3c0a7bc0bfcaefa7718a8bcd44f165c669ebcb7ec,full-040,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,3,partial,10,0,250896503
+9c15fad34298e8b1b49849edc96ffde1f9c3836ba8b0ebdefeb6e16479ed71ee,full-040,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,3,partial,13,0,302155603
+087de291dc7332b4ae0e2adff00c734773ebb581ce05cb0d41838e864673a625,full-041,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,5,uninformative,9,0,229444803
+9caa930f5ab0643c7da004ca28671aec584197954a7011a35b924cda7260d3a8,full-041,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,uninformative,9,0,232098402
+a1389a127236019e2f55faca0613d34f1adb6fa9e3dc03e2a8337da03f958582,full-041,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,uninformative,12,0,270983203
+a2532cde11f3397fc0d1c99e1799589f5e04851c7c2b5258318290f0398c70ef,full-041,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,uninformative,9,0,229458102
+1686893359c08c626667a39d637c84297209bb5491d04472e44c11cdfa72548a,full-041,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,uninformative,12,0,275068603
+9301cdad7ee24302b7f1e34539251ca105976afd5e387e094cd5d8c6ef1db7e7,full-041,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,7,uninformative,10,0,238535503
+f41406688811306b6e45272f16847b491170267abd621feee59a9fee0daa8052,full-041,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,7,uninformative,10,0,243600102
+280c848e790659445fb5b658eba79748ae464d9dda97e71147656701ea6c5438,full-041,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,7,uninformative,10,0,244357103
+a086979be398f73fc25d5262a9dbacc9c20fb55893fbb449f9511bfd8f1bf8f5,full-041,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,7,uninformative,10,0,240602003
+6da6318015455cae69cdb77dff5a3e1e8468257a27dc29a137958336e0287e91,full-041,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,7,uninformative,10,0,240159402
+50d760b6f6489e4db09d2e854f2f31800fd7526eb42fa4f9960316617a015e90,full-042,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,0,9,partial,9,0,227875401
+66495a0b199c55a5469d864bf46cb66e5d707717d7da3571bc79c72fd3e7d876,full-042,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,28,9,partial,9,0,224672597
+4b8329468538bcbb62746075ea76d7f4b96dab91e9b60a09b404e5ca36ea2672,full-042,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,28,9,partial,9,0,232057596
+76bdf655133fb15826bcd8ff34f729b583df8d65eb02c53fc60f723ee6cd1a17,full-042,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,140,9,partial,9,0,233448296
+97b32e7e7bce950b1de0bcb146617ff3416e604c30fa6ecb29712ced2ebdb723,full-042,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,140,9,partial,12,0,274676996
+142e865616fcff213df36d57bb289c340a53af5a544a45aeaccf60c6ed50d603,full-042,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,20,8,partial,10,0,253105396
+b01fa3fd7d92f56b5c60dd0ff1f9834f1b1dc91aad60bb04799a3ed2e9386299,full-042,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,48,8,partial,10,0,262400796
+69e173922d4d1fb007849b4570fb553e61ec3478ec7c9072a5c4380be23d143e,full-042,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,28,8,partial,13,0,311154795
+950f04a38fa1f8244f9044a7dc17b95e159e00817f65ed727b9bb25da0758198,full-042,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,160,8,partial,10,0,267215896
+81cd6a80a987ae4e33ec0770c63336fb7f635585b33f1e16472eb1b1242109e1,full-042,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,160,8,partial,10,0,244278296
+deb481e39647ab941364aa172a58f851808def4c67e60c77fc3c3e09bcbc2913,full-043,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,1,uninformative,9,0,223440497
+545e53b0b773bc3a29a8f4d39c638cda18d659e65a1a3b7edaad55401673e6b5,full-043,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,1,uninformative,9,0,223704696
+66086e136c5117d17383b0d904087fec5626d57022929506a9f6babf71ae59a7,full-043,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,1,uninformative,12,0,277746296
+7739eb0d545733e28a43c5d21d517558341811e8d4fdfa056fe94a2e305ef336,full-043,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,1,uninformative,9,0,227457796
+4aa50f8d2947e1328e5324c2158d566d781b4e4c3d295213df82fcd09313308a,full-043,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,1,uninformative,12,0,279218096
+149ec4cd74cf2ddb1bd4a8206b659b552f95e7ecd4df7fba3506a69440b0f44d,full-043,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,12,partial,10,0,252045896
+8b2fcc69971eaf4ba6c933c60c6327d352f736c7a32448ba73f0682cc2164ce8,full-043,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,12,partial,10,0,252730096
+366ee3089e43cbc2ffc7f7d1f4f61f0509477d233bad347b233d902ac6e464c4,full-043,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,12,partial,10,0,262401996
+30fe11dd4e6dfec1e0ac0d7ef2bc0f38707cf85f468267b3747c409719a5b0ab,full-043,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,12,partial,10,0,242848596
+980dc83c02872ced0dc6e42c305d4a4fd6ddae600a87b945a15d0760b6056771,full-043,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,12,partial,10,0,242667596
+bd0a11490eecbe6dbaf8e8ff4334ec353b168b2fa9a994cb23513473372ecb06,full-044,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,8,uninformative,9,0,230156996
+b4db660cee3655f9ef88a0e237bed961df4f8815461e3eed5ff5a82e5a633685,full-044,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,8,uninformative,9,0,227799097
+abb3cdf5faf7614d40cc95e5d65f95b4ed26900d376a378a9cb0fa2b5b71d7e2,full-044,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,8,uninformative,9,0,233163496
+2584136a264c911663c03f7bf3eccaf7284594fdf0bd530c1ef4c3becfd9c866,full-044,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,8,uninformative,9,0,231781896
+4bd053ec22ce008b0337fcb38cef10f2cb846aaff61305a96af996f469411df4,full-044,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,8,uninformative,12,0,303287296
+ad29d9d4ff281b5f0637f68f05675b88986bec8c9f8ff55eeea88634fb2a2ded,full-044,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,9,partial,10,0,244181196
+7f5e58912bdaba905e53de3ade5e59f924785806343cbec6926beb816146e0ba,full-044,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,9,partial,10,0,246520996
+a25a85f7128692efdb9cf0eab397d1aa5e5a83216c76c1bd1b2307a34c871752,full-044,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,9,partial,10,0,259623596
+6a1b6eefdeb5f9be4acd02949a3117d678087b6a426fb3390c80f12ee6c0d2a6,full-044,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,9,partial,10,0,244459596
+616f92ca35cea8047105920fd04f98238ef4ab644a76ace0e8fcd984b3a255b6,full-044,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,9,partial,10,0,250152996
+7e5e5e04bd953a734e58398246a3bc1bf47d332accb3805633adc64bfc848d39,full-045,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,4,uninformative,9,0,227681996
+426956eb947f2dc6628deac26ceb3b3845bbe7b1851f9676a7140d39b0a40457,full-045,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,4,uninformative,9,0,231624597
+cc4fc6b6026f91205ab909b9a613d279e8c4614c7717c29853e966f188184193,full-045,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,4,uninformative,12,0,294329494
+27ea069962845b7234049d0bddaf00ea988cfd41b70e80549a54141c97c48c41,full-045,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,4,uninformative,9,0,230405594
+b7e0326e9d0c223782acacf5e634e3d2321943b53ecc9d3b08019d9a02ad89ac,full-045,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,4,uninformative,12,0,303237093
+c42159f873f84f40a7c77a9e1e05f97bedfe82cf519d2c61e8466ea31eb93f8c,full-045,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,8,partial,10,0,261669693
+bcb56b091583deb9c1591148fdb56d5848a9f9974c06642a54b98b29e15e9297,full-045,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,8,partial,10,0,311515192
+cf525b0aff4ee1c7cd62ade7da637167549d94cc4d8e0d85d8b58478291ddf5e,full-045,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,8,partial,10,0,535965287
+8837af0cb094a8b64280f69b7b3b25b3d2e83ba4a79b1cf3df16e6fff13c6850,full-045,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,8,partial,10,0,414577589
+cd0f84622a1c900a2cbd48c6d2d2ba9c08cc165c6e2bbd403b910d6ec670d89f,full-045,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,8,partial,13,0,615168885
+5a8a2c5cb0d1c18b514680fb7937363fe33e10c5a211654f5897341fccf8dd35,full-046,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,20,5,uninformative,12,0,520576687
+7d366cba79f3622c8d55cfacdb06df5c866deec20b4f827e257e3d9294a62829,full-046,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,5,uninformative,12,0,285168293
+862cedb962fb49394ca72c827ea5554c74a4b55c01eb8b9c0a6104250f6e5413,full-046,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,5,uninformative,12,0,249333594
+ab3ad70a8f68004f13b5a956c8878363d92e3c8fa1a685acd7b404edb754ba16,full-046,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,5,uninformative,9,0,204231695
+9ffc855431aebe20613ff9e8aadc01a78e7a8bead3595bcf0160f5c6b4fb0a76,full-046,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,5,uninformative,12,0,270625793
+e50b6e29f7f6ff346d1fd560942dba60e94fc269a0d7c2c3a27be655ae13b7a6,full-046,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,8,partial,10,0,250252394
+77746513e30be8e81c662f713eceef681d8a418bb9ff850bb6ff1969a3020480,full-046,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,8,partial,10,0,240864794
+1e645024ce90d1d11102984999053d82c82f308f4bb1dc5874ece0671d36365e,full-046,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,8,partial,10,0,285653293
+88e7143d97a484de22f3f6ea11b2acb7523d9568da2512fe9acb28d2391ed688,full-046,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,8,partial,10,0,236097394
+40db73b7aa2b550911e0dfb0c68860f36b4d7ba18b11b83a5807ac59829874b5,full-046,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,8,partial,10,0,249129194
+6efd3543ea2959d1e0f25c270f9e7391307d20cd97a3405c5dba6d9f63d18d27,full-047,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,8,uninformative,9,0,224063394
+4b2e4c221d8f8086af23a719fa7bf676cd2ecbcc10dccdaa3bf5e6af0dbce1ec,full-047,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,8,uninformative,12,0,270288893
+8c24cbcfaf6c8fcad103f0f69d464b16670dbc281c0a242de7c8bb4459fa5665,full-047,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,8,uninformative,12,0,272553093
+2fc0769c5cabfd3bb94d1c56a917ab9c7d16b9067c6eb0949f70b49eef3cd9c9,full-047,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,8,uninformative,12,0,282560593
+87579cb59b29c0b887c53416042c498b02b45b7822417c4400371e679a91625a,full-047,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,8,uninformative,12,0,279915593
+d22d2af4571e0f519744114a946eef5453dc7eefb795891c7f7c0055ea7fa859,full-047,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,7,uninformative,10,0,241826494
+dff5a714a614a547dc55391fedadb3922c4d47cc7ad19ed940df31f8b060da0b,full-047,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,7,uninformative,10,0,249769694
+221fbf039a43ab5d403425bd7c13284fb7914e22896b3f1d9edf00ebbb84ac70,full-047,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,7,uninformative,10,0,246091894
+ec88caba3f253dcba8fd325c2c5804526dd1ea1fb92e56c3271dfe36f865172e,full-047,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,7,uninformative,10,0,248058193
+678291c79df5ea4c19958cf89fce4d45b2bbf4e8cdd406cbcb02ff1ad356b596,full-047,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,7,uninformative,10,0,239205996
+d1bd60b4e02db8b1036e825c6d7da5d5aeb766a2080df35d975f72d2885144dd,full-048,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,3,partial,9,0,234943297
+1d3458be57de387d01d76fb153751ed61b3495f44edd6d70d47574712a22bf19,full-048,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,28,3,partial,9,0,227374797
+374310ee821b8be91ccbae5b6ebb8beb3ebd021eb4b24c5705f405cd7b5a635c,full-048,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,28,3,partial,12,0,279055996
+31c41042a2fb40b0e9c4067950d95f33db69936d0e13d4d1e74162fb8c1e538b,full-048,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,140,3,partial,9,0,228869697
+e61b40ae5f29067d8625316ce8fa9d4ed03e20ae31be3470546c310e5af906bd,full-048,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,140,3,partial,12,0,296923796
+7369d8fdd3729691df083a58dde40325c33dd8ed1874bfe6425b4b93cf237a36,full-048,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,0,7,partial,10,0,261399896
+818b069bd07c019cc47c3d0795964cda76a55b5918ea91aa809f3b0a79b59dc3,full-048,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,28,7,partial,10,0,266224096
+615c31720a1b20bfb6b0f026611530fe027afdbaffa6ab93d6d009ffd049d6ef,full-048,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,28,7,partial,10,0,249948896
+ef289e2802fddeb9d8e232431980af24fd2913fb2244a1d7bebb50398fb601de,full-048,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,140,7,partial,10,0,253199897
+4567c137856b4a6549c6c25ee75c9207d68d3f72d14abee92ade909e6932da13,full-048,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,140,7,partial,10,0,262677196
+6d0475a7088b24f1430672868c5d2fb0668dc8c247162b77f74a21b72dd9b3ec,full-049,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,2,partial,9,0,223424397
+7cd01adab34ee0d28b18b1f3d76242dddd46778af5c7f60fab95d40723588c94,full-049,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,2,partial,9,0,221713296
+0aaa0319524981d23ccb5fdf8cc1db57b8415e98569cfd74f0263b99e9ef3f32,full-049,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,2,partial,12,0,274747396
+31f907e1fe91c4722a663e3dd1f46ed46f85da95a59967242e5c4aac49b7a88a,full-049,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,2,partial,9,0,239591397
+9900c005d5af8fa4ea3977f943b5c6fbfdb9d80f3fb31b0bcb34e6aab2798810,full-049,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,2,partial,12,0,288112996
+9eccf55e05e133739ac8279cba64e530fbb3ac3971faa09a26147fe95e608f9b,full-049,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,13,partial,10,0,248392096
+05c658253fc8d0c69821023752f6064d58ba4e7cb38f057ee12b5087b2543ead,full-049,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,13,partial,10,0,250485497
+85cae289b9f58a75ee63aa78858d602d01fcb5ec689013040d9e53968b8f78ef,full-049,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,13,partial,13,0,306922896
+8ccb6094c7af41f28a413db32919dad248f2c2bf773612b0d8b189676c497e68,full-049,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,13,partial,10,0,243647097
+ecdad00731217a59053e8420a1dac2c161ac4d9af628230bde8e29e4c470a6b2,full-049,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,13,partial,10,0,242566996
+3b03f4f048ef34f3cb6775a6c8625a6b0f5d29fc6c4d64ceac29edb15d6c706a,full-050,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,7,uninformative,9,0,230277897
+b6d5824cb63505cc0323e94fe7c82bb1bc3f2cdeb4c3840f0d29a39a30a5dfa6,full-050,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,7,uninformative,9,0,225322196
+42702668ce5f64cff3f2c764207f176b1e7663ee02829a3f3664f6ffb32044f6,full-050,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,7,uninformative,12,0,273164896
+ba3eb17c440ac0e84a4041af3c927df2d6fd5117685d74fa499f08f5dcadfc2d,full-050,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,7,uninformative,9,0,231156897
+2954c437c30f2b3ef237a81e7c2e1be7d19ad44b55552bd2bfbe22b5b686457a,full-050,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,7,uninformative,12,0,279808196
+45c7756918b9257cbd2c36a45b4a0356cad278f2648c1eb1a117212b62407df9,full-050,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,12,uninformative,10,0,251043896
+190427c8dd70f2ac0818c2b9ea70acc98876ff3dd3adc007e336e69633368287,full-050,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,12,uninformative,10,0,251522397
+e40ba3ab151087c164133199558ed3b6668041475d4c1a4a5a5423255361b3a6,full-050,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,12,uninformative,10,0,243701596
+8f4e94244a6b1d40afe7633a11156babb6453ed5e86b38512c5df33868e567c2,full-050,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,12,uninformative,10,0,240027997
+5a48f23e648e85fd87306e0c7e21126cf7c18be7a024a5b3053498a44407892a,full-050,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,12,uninformative,10,0,247931896
+0ecb5fd095589fe090291b2110ae70923b150acfbf12c0767f7fa76b1411d027,full-051,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,11,uninformative,9,0,222105297
+874d751fb67f58dc73e2d1dc8b2e41f7d340e697dcb1372c94137b3c2fe8537e,full-051,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,11,uninformative,12,0,272966492
+ddc93db58079cb0155fe3d6ecc81874d1743a0084c43c0de5bb16138bdaa66bf,full-051,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,11,uninformative,12,0,272175693
+7e100d76368ef0c0e2c701304480125fad3952f504c6b55a2667555aa0e48986,full-051,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,11,uninformative,12,0,282737592
+8484169e7f54d2f011d55abba8b6ed74d20f91e5da57e8bc638d6b1192e49070,full-051,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,11,uninformative,12,0,279531092
+f2454614d7e8af71978116f84e862f89929755e4978c263c598e26738330973b,full-051,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,14,uninformative,10,0,248811494
+d8e91694633dbd9914bbdac039144de3cf8b64b0eedd8dc2c5652f454199c494,full-051,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,14,uninformative,10,0,246727493
+e65e282175e60978507d1bb6751ff14b1a3d9acc869dc2565af666f47ec92806,full-051,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,14,uninformative,10,0,242248293
+5bd108cf0b598e38209cbade292a92d942d45f4183328e9216a65ea120ac359d,full-051,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,14,uninformative,10,0,250689693
+0ea3eaa163644ad5600bcc2739b64e11435f671c9521545df7e88d5cc8ed8d13,full-051,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,14,uninformative,10,0,246746893
+183810a2b2a31a5c6b9bf387b62c9b0b0e9fbf759f1e937efe3f1936a80a29e2,full-052,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,7,uninformative,9,0,234490994
+fb43ebc497df56a6585a2570bfcd8dc218c674234f1a284d744d4a735f14bd37,full-052,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,7,uninformative,9,0,226932294
+c0a6b2c3db1e2b875de6d2d541bc48ebc143919039ab151b67fabb53428ab32d,full-052,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,7,uninformative,12,0,284576492
+5b7a404a875d9a9e39b0d4789b6f1685c2ec555dcba2cd857f5f81c7d980e3dd,full-052,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,7,uninformative,9,0,230228393
+da537fd36aa24becac4c7cdab427afd74a712654287820d0e307724cf862a359,full-052,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,7,uninformative,12,0,303912492
+158d0722b71efd53647dc3548a0dc22ffa7a4a544b5d6f7a587308ce4e8051c7,full-052,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,4,partial,10,0,252173093
+d28354dbf09e211e25e2b766d5ce87e8d8d8edcb10b1a290b1a325912f496925,full-052,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,28,4,partial,10,0,254659793
+69fd5928bfb2d47b644e42871f590356afd5202a632242b0245099e8380a3cd8,full-052,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,4,partial,10,0,248085593
+c3ac5425adc1455722f1e1a5d6fbd9af16b086c4557cb628c0606ed78ce5686c,full-052,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,4,partial,10,0,240809394
+5e4eb0b9a56be1973d09f83140b8dcbb25353bff7412934b84f99fc43e32f9d0,full-052,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,4,partial,10,0,250218193
+021d52ac5c5e0c9b6381ab548aa2303f6a68192bb49da334756756eb9b4609de,full-053,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,8,partial,9,0,227169593
+ad79b2bba4ba20daa1d238f595da818866be63a3dbd79d2c5973572b8eca8ab7,full-053,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,8,partial,9,0,233639894
+edc1829fe808386668929ba2b0f5166b78cce78f85ded64b341862bc8a128cde,full-053,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,8,partial,12,0,274785692
+0d3f76396fc5a410232e9d74a7a5c07e6a5c65fbd40d42ffd37d10bb1db069db,full-053,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,8,partial,9,0,238301494
+fa1b862e654235259a0e75e8d72c9d40c25da22964a03823c9934e356cc52556,full-053,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,8,partial,12,0,281004392
+808f86f459f9f1dd54213234099ecf0e96c9a2b43a04694eac23158295425066,full-053,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,2,partial,10,0,252937593
+1bc12147ae12f188277eaaf0f8a5023fb9505280b99b13759c4962565fbb83f5,full-053,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,2,partial,10,0,256101093
+4998310ff668eafc4f8b648f79b8c9137c9e333530bc3d91ce771198d2bd63ad,full-053,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,2,partial,13,0,309253891
+a1f0871ee11ce7ca2a765c737e9f477ee2a80675c9b83602da40199c51ab111f,full-053,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,2,partial,10,0,251049693
+8a0d7a8e8ba86fd59d13a9e2e736e9bae667aa831abc0dfddf816344690ddb90,full-053,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,2,partial,10,0,245546994
+6f1fc5e10b61e91c5505e30879dc07f2162c87007867fbb5d4a45bcb07154901,full-054,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,0,2,partial,9,0,234565393
+369e3d0637a559b71a2c4a8542ab40acec5f24c3cf9555ce2cc6d97dd4b96d33,full-054,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,28,2,partial,9,0,225572094
+59e5ff96fd665508fa7965527dfaf65b7fb180309de10d7fd3c696d6549fbc7e,full-054,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,28,2,partial,9,0,234924295
+515a4b3fde11d38973bd4f567c7c5874a1e29916a5e243acb86171635cdc43b5,full-054,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,140,2,partial,9,0,230305496
+dc9789b04b14113e6fe8198a678510c2d08941c6f4302732e9008fe875037378,full-054,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,140,2,partial,12,0,286329495
+311e61e7191be912127f5533d428da7fb284842c650e49a4a089d13a74e87ca9,full-054,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,20,7,partial,10,0,260044696
+ab7ace8251f43b9b25dc0e5ab25f8b2729225c56f133e513aaae55c021d7be17,full-054,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,48,7,partial,10,0,275331195
+4d60d6178a3565635d0e8dcf57eac21832ea2ff97b252076d6da1b430a621b67,full-054,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,28,7,partial,13,0,313094394
+5e5268bbf778a48a06b59972c7d78b71e4bb4e8bb4f2a4b8e33d728e91bcc74b,full-054,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,160,7,partial,10,0,261785796
+19dcceced00b5323e49371cd5ad574580be083581e63623cbfde7cb4fb6e0215,full-054,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,160,7,partial,10,0,254578295
+df7dde143f104362ed32a98d30ffcf3cd4009a76101254efa8bbd55d58127e83,full-055,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,20,6,uninformative,9,0,233424496
+abf573371bb9bc5521ab85b70bcaad5290e5c0b60773fcaafe29f6f1cc626281,full-055,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,6,uninformative,9,0,228045796
+2ae49ad7133570eacebfd426172fb2aec4745b214632c9dc3cc7f2bbc813cc11,full-055,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,6,uninformative,9,0,226903196
+31dfc3651a2c99abb2f41a1eb40ff356a48eb107fbdb5bcd59554298a2f27dd4,full-055,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,6,uninformative,9,0,231040396
+15f49929b00d6dcc6961a729d8ad50d4f981b0d504c3a5700fbd330d8118d835,full-055,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,6,uninformative,12,0,294169995
+25d1173a4929ae47c7077da2ae2afbbe052641b87da0dc62e94fbdc8a51078ad,full-055,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,6,partial,10,0,258747695
+1b4106502e63d8b16724cde5e7be4abffb22533afa4a0f42b5fd65286b637dca,full-055,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,6,partial,10,0,246683396
+014c4af6fe3e7dc00051f84d4673786241a047e440452cde853f9737896aae54,full-055,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,6,partial,10,0,258081495
+c0a38d959a73e25fbcad813722c149e93107a320d224c0f53ce1f7c554e82b4e,full-055,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,6,partial,10,0,252880896
+c21d7a43c20558729e77d048785811086c2711e09dfcfcacbb349472ea6d64f5,full-055,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,6,partial,10,0,247147595
+95491ee1b69b3c5768c01bce7c3ca4063082cce1e41608f2112aec5f29240064,full-056,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,6,uninformative,9,0,231680996
+1f356fca75816a832fd4850113aa63c000f96088696c8aae80d11620e51bb6e3,full-056,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,6,uninformative,12,0,269724296
+96221e684a2cb23081c00ef1432de6e3f0d28bdc93ec0e900e9a033f6f0617d8,full-056,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,6,uninformative,12,0,278694095
+7e7def9d0b23675658a5bb4128c4f13618b249c0d31d40e3ca07a76b2600eb85,full-056,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,6,uninformative,12,0,274875395
+2fce652edc219cb3aee6a8faa0aa99bde8f2c5eb41cd24af23ccde4cc5967f3a,full-056,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,6,uninformative,12,0,275423095
+252d6b789d2306383591898fd335f3e10f7688eca5142c0b97c51d2aaa49ab9f,full-056,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,6,uninformative,10,0,248362296
+dbdbea508dc420f0b958a6445d387b7539c4b8983dcff42ee894e1022bddf92f,full-056,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,6,uninformative,10,0,243384795
+ddb2d03d9d037140429fced77519af9e6568536a11bd35b60fcfd9fa592585c0,full-056,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,6,uninformative,10,0,243804096
+3e20c95ca75589a8d7bdb60c28eb6c2382f79d8c79dd53b8e30d78d5adbccb3a,full-056,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,6,uninformative,10,0,250305496
+4b77bc6f23513fae9cdd3715ab8c918d07fd99ceea027e99c07d83a3fb9da8b1,full-056,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,6,uninformative,10,0,246540695
+fa581bc27f75369cafe2dfdbd6613c57e7550c6cbb322cba9d75ef55a0a77c67,full-057,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,0,resolved,9,0,230502696
+ac3f47008e6fed1bfe3defb75a388c7ba1a64ce6589eb32e6719a40f71ad9d1c,full-057,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,0,resolved,9,0,226214796
+6ba1468826294c2cce34cf21c62b086b687d6a519c1591c4c8f7d45a6afb72bd,full-057,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,0,resolved,12,0,281379395
+ae4fcdb267ccce0a08d3a77a6a87df58a9f410b921b41c1ccbc89bd023514142,full-057,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,0,resolved,9,0,227233199
+1714591f61de4350d4e01df39b32fb7cdfceaa08e4a2eb4661007140ea943f64,full-057,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,0,resolved,12,0,279041802
+3215d17942a96af8fb4b4816a869557a9780293bf7d77c16a2cfce6fd52842ee,full-057,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,0,6,partial,10,0,248726801
+ac554c6f040883173784b45fedbfcc2eacd7d804eefeb410e7e934146ada631c,full-057,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,6,partial,10,0,260140202
+2ca5a98d1433bf4ea82c5a716d4716685aef97526be2da8178232cf8fa960d9a,full-057,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,6,partial,13,0,320569202
+0a147579929f869e0004f1ab546f1c5242be11612a8c57403c8ef24607637e2a,full-057,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,6,partial,10,0,259441801
+26bbd7a3bc0609dc8fd98b4c82fd87cf69962cc60b9c2d3d85d473f372ed5edd,full-057,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,6,partial,10,0,267265302
+5794b810a7310e8f91dbbf9ff5584e1da165aed5cd7dda868a8d4d53d5a51885,full-058,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,2,partial,9,0,227423901
+b1817eac0f18ef0eec5c4b526fc416327a25c294062decb5323f01803036088a,full-058,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,2,partial,9,0,217314402
+ab3454f76bdb44d3cca50de51c30c4275a48aa2373d70970087510730316dbb1,full-058,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,2,partial,9,0,220972801
+c3cdbb0cfab37452628b53ebcd610b5c54cdf396849e039a76218f45aa0cd01c,full-058,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,2,partial,9,0,236755402
+29a7784c8c342095dae88f19ae182ca5e747e6fe364a18e8dcaf72c686b9fa1a,full-058,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,2,partial,12,0,274880201
+c82650b1ef7a550a1bef9a1c7034d5696a74b1db9826b93bf8557355b1b8d602,full-058,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,0,9,partial,10,0,218792502
+47614cd9414fa0aedc013c38704ac97e7abb551ba94226441fbf81fbcdcbe17a,full-058,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,9,partial,10,0,224181601
+eed9d34588dc9ee71839c4b0317933dfae4d68a61b7ab254d6576fd43d0e198f,full-058,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,9,partial,10,0,228715101
+d063b023444a3e3c0205cce45efacd450ecf770cfb9f5ac65936ba06bc88db87,full-058,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,9,partial,10,0,238001502
+9bee3446dd810a2a19017325d0e86a517d125f43fa0c7095775db57c1b38c112,full-058,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,9,partial,10,0,232957101
+c95604b14cfd71f6cbe53ca36f2b1cbcfb86917913384ed6488e0ddf532a7ffd,full-059,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,1,uninformative,9,0,227552802
+f7f2230097ac645b6acbe47b9fb47536e25cedb0396b8b852145ebcfe8b609e1,full-059,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,1,uninformative,9,0,221555501
+7abc78af1c3f3e3435e9cd5aedfb808363120208aa9e3a897a646f6607e9527e,full-059,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,1,uninformative,12,0,282658002
+149f56469ccda11bd80575540d83aa37bb9bca7de04c0775cb4782a698bd1987,full-059,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,1,uninformative,9,0,224513901
+508eefde96a893740973504444f82a2efe05b01cbb2977acbd57008219e1fd89,full-059,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,1,uninformative,12,0,277967102
+255eb19c6bbb6bfea3f435de31b3b868b7b7433808e8e1b78e97261a58543995,full-059,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,5,uninformative,10,0,243825301
+4a4035639166a2b9e2324367788d98837cd3d25c46728065cd147ece067b4908,full-059,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,5,uninformative,10,0,248803602
+09a5e146be0b0fbc3d0d63778108d74f1e1bad724dd580e16c0aa502f27e056c,full-059,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,5,uninformative,10,0,244677901
+b5d267184ff737a65447aa875c1c18b6c3fbd64ffbafc1e6c318247dcc4682b7,full-059,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,5,uninformative,10,0,244158702
+cc8fc6889133abb16119bee0d6a1634cd7ea9ff7323163711c993fedade029de,full-059,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,5,uninformative,10,0,248028201
+d5fbb6c86f296119c4cbeb9f4328330c9ab0877da024b66a65c87a68feb5701f,full-060,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,0,2,partial,9,0,229204802
+f7dff8da6e451570378eeba211e7d7622ed67dd1c21598c59db7bb80ac52250e,full-060,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,28,2,partial,9,0,228430501
+4c1d7022ee5e934d15fc6fe10b9b6d7eafe85fa7c3d69e62efc7850d80f916f3,full-060,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,28,2,partial,9,0,222911602
+50b46f4d8cac6e2f2adccc47870c3ba300574ebc6529d75432468f3295f2c0b6,full-060,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,140,2,partial,9,0,239762301
+8173323fd16e9dba2ef875d87b1e67c27aa41e13ffaefe3c2766ccbcc629f0bd,full-060,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,140,2,partial,12,0,273987702
+023fb4341a53fd783cd00174bc2bf2cbc8c122e140791f49df071ed1d5178c8c,full-060,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,0,11,partial,10,0,268191201
+dc3b635157a1980c1c745ff849fea7a12954dc77cd25d1e8b888e1bfbc8cbd09,full-060,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,28,11,partial,10,0,264946099
+2183e58e30bead2af1e323a085e16c67ca88d19764b2c18d8e2bbfbe3a968079,full-060,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,28,11,partial,13,0,306736198
+8dac7c4b1c8edcd8165e9410a0883ca5b692a45b3241a0316c33fa203298d52f,full-060,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,140,11,partial,10,0,265455299
+31e1c920747f81ef2bd3657214be9151d503ad3c6f7551256483f43591b7ff8a,full-060,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,140,11,partial,10,0,250368199
+32f9923efb769fdb9dbe6112b18405fc81acab15b98604cd43725e9bdf8ad0ce,full-061,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,2,partial,12,0,287288798
+176537a1b9c17f3ccb36c46873a2e0c99f0184eddef97fa585bae3682a76230d,full-061,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,2,partial,9,0,223906599
+5ff5e86f97c0753ccc6e8592b979ff5d0e749c0d1b07ee1561b3017d178ff4fd,full-061,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,2,partial,12,0,285544799
+00bdbc9db8d1b9355a669cd7030e364b4abb37205baf9d8eebcde2363a57aa1b,full-061,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,2,partial,9,0,226220199
+fa2f03b08ee1c4163f9d887b4fc5c2d372ff15ec7217bcb5e9ebd2593519ec96,full-061,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,2,partial,12,0,278929498
+db2797b7213f3f1125b0550dd97cd09cd7598fc3dc1bb6348ce89992a4923962,full-061,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,2,uninformative,10,0,252661599
+9ade5f5a7568de4bba598b55a2d1ad7c42db1f2c2f380e17e0a9b5d7f58fbda7,full-061,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,2,uninformative,10,0,249705399
+cd5c880e32aeffad4980b7c03a1143a89aa8994af7ddd740836d1b0fb6338aed,full-061,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,2,uninformative,13,0,289422199
+8eb85f4cb8f5378d7e64cfab8d1dc5d0f9b70cdcfa2a8b59900b27e84b730121,full-061,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,2,uninformative,10,0,244673799
+6f55727700e3fd5dff091559ba34e726424cbcb4efd3b13ae0fa253f0347c6f5,full-061,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,2,uninformative,10,0,249905498
+c4e567dcf2bc56774f6444c89a83e9bc90942faf4ff251a93c4577d9b8ebbbb0,full-062,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,4,partial,9,0,226841999
+a38af5c171e6553d8b9a42c41b97abed8ad200f5852a706ed9e47fdc051f5cf2,full-062,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,partial,9,0,231143399
+15879a7e6e5f5bdd3d09ffa0ca11e38609d7e280d6c232b56a395b0c94a0f650,full-062,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,partial,12,0,273537099
+585c42a40a8571c439c0e7a7f7cca4793601239e4bc3f5b58e30bc4b2e1a470a,full-062,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,partial,9,0,229539799
+27b62261a26f9450fb15c081077b35192b73edaf663eb9e1f9900e5146c4eb8c,full-062,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,partial,12,0,278188598
+f558793e2c66238b86f19084d69160a1b04f29271466848b32007ec550d33d33,full-062,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,5,partial,10,0,255466599
+71d88beb75f38a7cb7196bfd3356f6f3f909fc2c490ad827040ebb974897c655,full-062,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,5,partial,10,0,243915599
+6e8556a5ee8708f93407ea19cd9987c7b777c4465a5b86df1cf231bf3c7ce0de,full-062,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,5,partial,13,0,315464798
+c957f712a8cde87aff145223a1698ae07c4844964d7bd73f60b44e80b9c195f4,full-062,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,5,partial,10,0,247735299
+4b717f876894c37bc5dcc32ecb1c982d886bcd448b1c9c363c7c91732d853127,full-062,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,5,partial,10,0,245291999
+1e721789229e858a0856ab2d9e56009c40aa9762fd931f24639f227f1b26cfbc,full-063,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,4,uninformative,9,0,237253599
+3de0bd302d5fc6273fe0b88693fb51eaca312bac31102886d0c3a6afbd53771e,full-063,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,uninformative,9,0,230741399
+fb216a46367f08682fb0034db20420f82e434985b6da9e431c3ea3e36d0f32d8,full-063,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,uninformative,9,0,231457499
+f883d0649029fdec937363176ce6f93ad38cd3a19772dc61a944aeb064aaefbe,full-063,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,uninformative,9,0,222936899
+9474bb0084725e0d8f3110eb4f42a49ee60e6c81a05aa64c8c3b3bce3befda5d,full-063,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,uninformative,12,0,296445898
+492b7d07fe85ac526d3b7da44efae925bed4c93b927abe2046cbdd6da9e50884,full-063,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,8,partial,10,0,247668799
+b03b3034bfd704a1d7d135470f72be1b9482c12b1dc33acc8964dfa99e7e430c,full-063,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,8,partial,10,0,252688477
+da9d91e1cd2ec598526131eddd52ed755adda2d4ff8685da6ddb8ec1897a3424,full-063,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,8,partial,10,0,259243964
+084e72fab85ee833df5fc424ff0793f4a79e43fe79f7e6d7f3cb40b622770afb,full-063,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,8,partial,10,0,243904072
+a25006a06966466669cf709d047a1b7432210f155c9373d7ba5f45254e66f8de,full-063,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,8,partial,10,0,241417573
+a81d08f3aedda4730865d3adf76ddaae9200c323a32806d28e1bdd2bb5b0c566,full-064,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,4,partial,9,0,238663474
+60d9419b08eccc3aab519e4a41956802b52c0a5edfcf7c85dda2d571671a5f1f,full-064,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,partial,9,0,231284878
+2359f7625500a0b87645100d87f281d611ad6229856e42ee03013e20f04cf477,full-064,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,partial,12,0,295933645
+28915b1282780133545b757caa715100b240a7f435eb515b51ca333e5486abd7,full-064,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,partial,9,0,233029277
+e8330b7841a77b08600d4c387e442f6f424d1685742ea1133736930c95482640,full-064,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,partial,12,0,286802549
+3b3749e69fe5258d55b283be143bbf9a9d9e97aa520ae74888964339278924d5,full-064,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,0,13,uninformative,10,0,263632961
+f19166e53242b983a02384e283b76ae9a231ce93f411ca30eb462b4bf19a8eb1,full-064,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,28,13,uninformative,10,0,249427868
+770bd8969ff49b6c0cca43d82ec2691bc9b8148b3c34be3807fb549a19d8b2b9,full-064,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,28,13,uninformative,13,0,314365935
+ec3e321d4ce88cb9ce336753fbd8487bdf723ab30022192c719d77216b9b6ee0,full-064,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,140,13,uninformative,10,0,248524470
+ef57338030df03990c7c56ce0554b5a8c12b5cbcca6500fdf1ebac573ba2c445,full-064,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,140,13,uninformative,10,0,256706265
+9cddfe953e5990f02afd4f7acc0a9ab6ffb9fa36d3d07aee3b032e24ff2b5454,full-065,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,20,4,partial,12,0,294906545
+4b5adf76d4401d5bbc369f5d3901790f0bd3f9a7ed939e2344e24b93140a92a6,full-065,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,4,partial,9,0,238365074
+95823d8d35b19b2a5165ee17f9e8bb19155d18543a26d8d7f0a3d3ea08171e36,full-065,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,4,partial,12,0,283757450
+065e7064eba96f1876b877003853bdc6d9b77f830db62917333c3da77172788b,full-065,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,4,partial,9,0,228699579
+115dbc177bead0ac6c43fb0a70ff9f6c38b640e5cea12276a9a4051dde128079,full-065,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,4,partial,12,0,288434248
+d54a65f21dbb6c5e9e2a2dcecacd10878b6a515ce8b8ff46af2ca67f200a11d8,full-065,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,6,uninformative,10,0,247660570
+a4fb5f687505e7360aa4bf1316b501efeaf5da11e2a318ddd8236477fdc6a4be,full-065,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,6,uninformative,10,0,244418772
+16c9562ab5c4a7a50e5c4074ebf52dd97ecbbe2d66b9d720787c56b58685559c,full-065,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,6,uninformative,13,0,290520647
+99d79d0308870b8128a394a25e715e24cd9fc880b646809b7de43562216e077d,full-065,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,6,uninformative,10,0,240349538
+a98d8b3ec74ca908080f753b211abca4d809b29d512d6c803cd896c910f7a456,full-065,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,6,uninformative,10,0,245270596
+2e2a96cdb664e35512c0af6d759c7e17adf7e56911e8104948583813315a1fe3,full-066,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,1,partial,12,0,298537296
+0fa265c61b0ed96e60f4beba948fc56607e7f47e3ba3663168e99b992b48be51,full-066,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,1,partial,9,0,237766197
+b77a5312ffd7c5a90af17be9b1ba98a92d381ce3af9ecbde53b0c9e320328d8c,full-066,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,1,partial,12,0,293337196
+ec39df7b9c0ca49568991c9c3c3bd42e83838b4484182e6b4262202313acc593,full-066,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,1,partial,9,0,237806297
+202ec1736040243543dddd090def7cede0b50891fe0fb6b308b2c7d092455448,full-066,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,1,partial,12,0,270745297
+7a74af36918e458b94cee96fb833fd12063fbb8ea60b4fe4daaabcfc75b3caa6,full-066,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,5,partial,10,0,249104496
+a62d42bbfe006edf9f7690ac4d8298df3348abc879804cc50b90d05f1f851aca,full-066,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,5,partial,10,0,245498597
+691fa35da41976ffd1663e646bd3fedff6c8bba9fc5818ef7f069ca31596bef6,full-066,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,5,partial,13,0,320785994
+145a8c0b2157456a48be48f26a17c617ad75b24c01d11f932fd6bd1045b2546d,full-066,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,5,partial,10,0,241151095
+09737bd1c8e6ef495a99bf9f4838579dc92446a08d9761815f4a65cb2abffa2c,full-066,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,5,partial,10,0,293829393
+7d0f881877bcdc6620567cab7716842cc9275b955729a91e091e762b0ebf9ed4,full-067,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,2,partial,9,0,319791193
+56a70feee020625fdb4e167c93780cdfbb3dfb22233916577fa71b765af9a19c,full-067,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,2,partial,9,0,231665695
+b0ad74f56cf878b61f77660273d6aab2433ae836feb9741e92849bd835bc6830,full-067,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,2,partial,12,0,277441294
+c14408e9bc41a954c0ab85773c4995db893b5651a7b1b005f24eaaf0fdc9e1ce,full-067,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,2,partial,9,0,231859795
+09f93b9da22b1947afb0f3be2d9208a3ee81addac0cf1800a48d05a63feab9e3,full-067,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,2,partial,12,0,285940894
+efc797996aeb5170a04886225369ce5cf1b0f334a221d3ef27ff0b522a1f5cc4,full-067,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,2,partial,10,0,248153494
+b44bf472b2fd6d22bd732dd8c74db2de47baec3aa092b75f2931bdfbf3792312,full-067,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,2,partial,10,0,244664995
+3c15f7dfc0856bd2a792025d2ccc051b884f5eb523a09c602f9db6712823d692,full-067,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,2,partial,13,0,301812193
+bc5e13ee56a20cffeec8bcbbcc0c68096951c0dc5cb487acf21883bb67067b96,full-067,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,2,partial,10,0,246298695
+a8366062a9fe553a6619d74f5712cc9f49a77a7f376904c3412f63ae1491db68,full-067,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,2,partial,10,0,248087894
+af53be2948474defe4fb77a7bfdb14295826c599aa1df36aaeb79eb0abb7bce7,full-068,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,5,uninformative,9,0,234109295
+01c55c095bce8220ad45faeb5f3d4173e141aad4c58396dfb54dbcfe84dce409,full-068,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,uninformative,9,0,228554795
+b0386ca10fdbc3fdbcb6a0375e2292ebdf5b33bcfa59879e71c5959ab3573bbd,full-068,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,uninformative,9,0,241503594
+5f3f05c5bfd9e941d282090986a8ee2fff091fd2393447c4acf9fbfa862f8d66,full-068,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,uninformative,9,0,237177795
+28c630ceb175e958acf82a73174d6f2f9e10359966fd2aa778ad2b83b388afdf,full-068,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,uninformative,12,0,294790194
+7c1585791c83f86fc1f208410137f233303ecec64177ff1335d501912ad6d882,full-068,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,5,partial,10,0,249296494
+285552a00f992965e35310db16c7cda584a7ef637dc65ddc704aa209fce6876d,full-068,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,5,partial,10,0,247878195
+6ff971405cc1d68fe7d822d9f04581d98d5ee1d7204ecf64844131ba2feaf1c2,full-068,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,5,partial,10,0,257699094
+8e767712828d9ffe8a77ce066e9f792b62c0cbc09fc410c11220f03f8914950e,full-068,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,5,partial,10,0,242971294
+0a0c84db8b9214ab56006cf2725286e2209d27c08d59c600d4cb23a8541fdab9,full-068,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,5,partial,10,0,253090995
+beb3133db442e0f55339c615598f343e186d058be148d86922325b6d4c217521,full-069,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,4,partial,9,0,231343295
+459c3da0596e820fc79f6059977c8e70404d1c269c93d2c2642b8f5b34642a67,full-069,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,partial,9,0,234267195
+54d1fe9de2e29d8ca5e727439386b2ca94c2c43c5a16f53fde12be7470a016a4,full-069,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,partial,12,0,276226494
+f340582c37e45c76f0e406264c643b756ff11231a952ffaf98c8407522604d8a,full-069,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,partial,9,0,232336695
+3d5ad9b21eb5e8dec5170ae9e4835f1930ff0c3d04003775db21101118e972ad,full-069,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,partial,12,0,281482294
+fb3f5c80bfe5374addba41da1f7e585f470f267ed5a656ad1a26c5256e322b9e,full-069,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,13,uninformative,10,0,252928594
+e36812946192ce8995f6acc5f2ede7e6d76a937f6e84506020c2ba28c28666b6,full-069,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,13,uninformative,10,0,245798694
+938dfbd2bac507aa8cf7b5dcd042e1b612dca73d8a3f0dfa52d9cb90512c93f0,full-069,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,13,uninformative,13,0,288102594
+98c05b32a9a61b244357b13660a4adaa761d42e2d546b3778f1fec7dbd822b12,full-069,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,13,uninformative,10,0,249355841
+55c84e12f91d42898d8df9687f9940102762171f1f64ae267d27d5cb50929966,full-069,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,13,uninformative,10,0,243750450
+8022335f3669b4ea44bd4221f8924c8fadd9ca4332be7917290bf3141c697928,full-070,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,20,3,partial,9,0,239710649
+816074a5ed40aa0f0824ac59b5a33eb07a2fa57a15cc65fc321add1ac036c98f,full-070,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,3,partial,9,0,228540647
+bf90c89a6a4b53cf8ba9626f467a197b40ca461ba63fcd657f123f1a3bcd4e5f,full-070,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,3,partial,12,0,285409159
+546552e6a69c1edb6bf69fcac8fd77ca3f08872774eb784586b16d6e67bbf494,full-070,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,3,partial,9,0,227502347
+30af078b2b7356b1db5ffbd2aa9d30c223861fc42322e7b653d768961af0a3e4,full-070,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,3,partial,12,0,276071756
+c42eeba37adf69d0e37a96adc020d2430002d3539e5d4c08c1820afb5858ce93,full-070,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",True,20,0,20,20,6,uninformative,10,0,257587553
+ddeed178e8efedf7abf27cbd684bb68a0fe89400042143e258f0fbbd4d934696,full-070,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",True,20,0,20,48,6,uninformative,10,0,244606650
+d9ec254828b5b3f8200ff6e89d8d8314e596001418d55bbf88c4215cbee6314a,full-070,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",True,20,0,20,48,6,uninformative,13,0,316718465
+258819d1bfe0c014fd09738d381a6e20fb8121aef5924e24675e7d1a045c6a79,full-070,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",True,20,0,20,160,6,uninformative,10,0,241968450
+02e2c92e528e9307c30f911f0b7b4cd4e9b9c9185d64114dc41c4a323f2a9da2,full-070,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",True,20,0,20,160,6,uninformative,10,0,259391654
+920595a05c111386254de335c6ae22217fcffe7b39d21435c45e768b66edb333,full-071,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,7,uninformative,9,0,228725247
+51618d8d966b45eb7628360cf0154d7a1ed761b00c1cdea4086f3129b129edb1,full-071,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,7,uninformative,9,0,229074647
+51183896fd2ae6920c8ecc7632c7e72e5bac0813a4ff5b2bfb010ebdaf8cade0,full-071,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,7,uninformative,12,0,269558555
+67eda73f57bcf43f1d90434f6cc0cafe69b2131f5e4f1bbf468870f31949d7e6,full-071,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,7,uninformative,9,0,222034645
+50b1375bcb8d445afb6a6b7e50a2b020870b781df741bb1af4f7a24f4652c3ce,full-071,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,7,uninformative,12,0,279930758
+81c4f13ead26eb1a623032c06c89c76e930547f602d6f82977ab721d892977cb,full-071,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,9,uninformative,10,0,242964650
+a673afa2075492fa88ce0dd4544c70a4af23ccd5dc06c8c79ce7b9b9581c2a4a,full-071,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,9,uninformative,10,0,248069451
+93701a149c25ff9d74522728eddef31af75bae830a152f973284ad9096218c98,full-071,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,9,uninformative,10,0,246494551
+64e86f396e313170ccc44adf6cef0c0f1d4c5583784632b2b55ce6d065a655d8,full-071,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,9,uninformative,10,0,253130052
+08bf8b5e710a4aa1953de52a3d3463ed41722e86aa4386b473a27c9c7e3f5d1e,full-071,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,9,uninformative,10,0,241353750
+66014ef50eff4ca845ecf5c271eeb27bb29e924c1b960a8a07d160f6749a3669,full-072,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,4,uninformative,9,0,233321647
+f39a7e5c68446b69275c025520600d5d5c65093da7d7bbd3edd1e356dcc99031,full-072,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,uninformative,9,0,229929747
+67ec097d545fcd268f1386d4bc43ee38d5e5547f29329d8034e4119ff14bd887,full-072,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,uninformative,9,0,229468547
+7a448fe4e0702d0790447c25906c1920639dfdf12f45e805918e1a5657fe5204,full-072,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,uninformative,9,0,229607347
+3cf4e95de694af4431a2e28d660f80c807e24f82609899c1569e345f7f553ad9,full-072,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,uninformative,12,0,292309960
+5cb94442d033dde8c4782ba26a29b45f968f66686a7ae34b362358352e1e21e7,full-072,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,13,partial,10,0,248868551
+cb8b1de79a62e1623ba1811f24bf6f4e419621060748e1272470367aa44992e9,full-072,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,13,partial,10,0,253043552
+3ed8bdbf0745d139a3e487e2a9680f62b61a7a2d0c0824a2ba850adc38697d62,full-072,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,13,partial,10,0,262429954
+eee75554e60c3798672fe3073ecd57daa9628b018d2b051fe7bb1c44966712c2,full-072,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,13,partial,10,0,244906650
+a574be5471a9deff6c4d08d81f4c5f69b4330d4de548fcfd77d292c802848478,full-072,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,13,partial,10,0,251354521
+06c20ad2645c9a8bab6474508e00d0dcb3c61f2dc5273b028907da40086abd3e,full-073,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,20,3,partial,9,0,230443580
+caa27ac57cabb557e495bdd7e82d36c919e9e30ac5876dacdb73f2ba407815e0,full-073,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,3,partial,9,0,237123180
+8c1ed00e7f752bdd8560a3bdb4942e8b3843ff2beb6f8dfee3b45793023493c8,full-073,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,3,partial,12,0,284435075
+3a8a5cd4efd3975795cad5288f6b07c78653c74bc1b8172fbbd6cbf40ee0eae0,full-073,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,3,partial,9,0,238716080
+eadd19573df14a3a6ccc21a172e542d47831f0799024f7b1a5007677278cbcfc,full-073,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,3,partial,9,0,239764479
+fff1457d5ea63deb49fcda527cb7c5f43b01068186049e23e33644e9d7f91475,full-073,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",True,20,0,20,20,7,partial,10,0,252432879
+a3724f5318a5a145d5d1155e49670457fc88d96af95ca613d4d92bef01a3fa80,full-073,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,7,partial,10,0,261145178
+7092332a7cae6dee446233c39faeabec51a9fcc9fbc97a2247867cbada6b5b7d,full-073,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,7,partial,13,0,324764272
+611f4f5b1ea35e8ec486a7a3ab3c008a88ef33e5b29fcfdbbd367a321110de0d,full-073,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,7,partial,10,0,263774578
+7800a216e03ca5d89a3f67b64a4e2e050799c8836ecf583c866b3cd158fa9c1c,full-073,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,7,partial,10,0,254468179
+73279665036beec45457ae92cbb9f291da214dfc3c8e90c51f49f251021c5f86,full-074,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,4,partial,9,0,231396780
+8ab4af81ebcee286d4ae970ae34eae2c318ebd1b0b6471d5042212bf2b58e637,full-074,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,partial,9,0,232905580
+f09a0b8438be42002b89614ae8bfc4b55ea41afb767d91b98961799cbc639dc3,full-074,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,partial,12,0,285756176
+e88a4f83a6048c1e0025ee9151fcd17e3a0d1fbe6c3f6eccda2eb54dfa157983,full-074,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,partial,9,0,236269880
+408aad344e3052393ca78e5beaeba613885b5ac17407522919497b2dc1adeae6,full-074,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,partial,12,0,270635676
+5b747021b0b29255b503b26faf7e8e7429c45aae072e49e7c1b072bbc51fb48a,full-074,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,5,uninformative,10,0,238483880
+c3237d5d662e932d4c6de8929a7135f286b9ea7b4eec6c6d7dd6b40e3dd7bdb0,full-074,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,5,uninformative,10,0,262427177
+9a4e64f55161b331efe6f16fafdd31d5d9c227142146de13d169bb2ba926806b,full-074,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,5,uninformative,13,0,298567275
+db45e1f73df77097c8bb879757dd53b8308fd134294ad8a58f6cb01983711966,full-074,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,5,uninformative,10,0,244978979
+510e46833916b08047018a2b590744265290ca800fe35663e5dcc3905a36777c,full-074,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,5,uninformative,10,0,246844778
+e945ba241cbe0f8b5047ad1c9816bd9c7a5fc42b3efcbbdc6bec3b26ec8a6448,full-075,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,6,partial,9,0,237278080
+ca9540cec64c254a994c53c5efd90b4ddd77e775db34f1e780f54f4a11fcbd8a,full-075,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,28,6,partial,9,0,237408180
+a19e654200a3a545b60d4fa474fa639b010ebc45477c90ea281878d28765f009,full-075,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,6,partial,12,0,294097975
+50c3feb1f5fee871848ec2be3f435bd5694642a8d6d2867297ceef3881ec5240,full-075,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,140,6,partial,9,0,237448480
+11c6e7c9221424a586ee5c6669d8f6e811d5ef017f133995adc0bb5128ad519c,full-075,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,140,6,partial,12,0,296364575
+e1c660ba7f5367f25659002b002a5075eb0d36b7636b67155f0cd28c565a9cee,full-075,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,0,7,uninformative,10,0,256702278
+691d7b9796f71985e1bdb0738a0b548b0b4ccb4ad9cdf45cbb5c0cc5dea4cbea,full-075,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,28,7,uninformative,10,0,247299578
+00e6ed6047c9d92d7a6670619bc105f2c07b13e3cdd05a3f5418a605a06a98d8,full-075,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,28,7,uninformative,13,0,310575574
+1f5ee031c5df4a9e7ace02060904679d1dedc2192cf3560a82f7c3861c36b079,full-075,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,140,7,uninformative,10,0,252258778
+111b369b955ff8b52b782e556e43c912199456a546dcf6d4a2257b1e30225ca5,full-075,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,140,7,uninformative,10,0,245820879
+820e4c03304cac3a556f1d1bfc3ee62525cdb3528774b57b15d65464cd5c9d65,full-076,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,4,uninformative,9,0,236572077
+ebbbad89604a0a83413ca72ecb3a034f02f991b279a5e5eca1e999cf6fba019c,full-076,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,uninformative,9,0,228266369
+544200cb2f01a041ca36a3e5f8068a1a5fe1fa8126bb2a24e0a851967503e284,full-076,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,uninformative,12,0,279091363
+ac19f838b91523b5bae96391a6e95c13c1fd0d827f7f043b70c8c1a89868045b,full-076,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,uninformative,9,0,226137470
+2beb01f18592bd77ed3ede450a63a9ba0520a93df30d40effcf1c1e00b88af1b,full-076,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,uninformative,12,0,298420160
+4c606f3eac842e7c90eda65e0bcdbf2d13e8726ebbc7d32276158c10c45969ba,full-076,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,6,partial,10,0,244586867
+8798921999978166768e2968066654e67291dc3fab331027a29fcf56b778a2f7,full-076,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,28,6,partial,10,0,256912666
+b69eba36f42bff8616440ef113626fd688126a08c2a6a98a17c0cbe99aa080dd,full-076,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,6,partial,10,0,251289267
+8ae998eceff4bd07201ed1c42850ec933220e8c5616c16ca841d7c5eed627672,full-076,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,6,partial,10,0,246904167
+dce59e34e0e3c1c812e72a69d7556f066345622e364ba40105e7c8ae279d5080,full-076,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,6,partial,10,0,244349167
+8ecb7f40a1403a485ef994d5fb8dac24e3eed82f1ca9ee96ca65357b57b6c975,full-077,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,4,uninformative,9,0,229092170
+48a99ae4a41771f3f4ee7798c652fa7e21d7472b1cb36c7ff01a71ab4565f293,full-077,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,uninformative,9,0,231231969
+f9692c6014e11f0e7ce1ebb88a0f49350d359a17cbf2b9767ebc9dc8ac14c39b,full-077,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,uninformative,9,0,231738969
+a8b55bdefd63d1d9063e903d2e32ce122a4fddd4c75f84c24e129d95f2b7b190,full-077,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,uninformative,9,0,228798769
+3734b56ed91e002affa9ae2b4d4e7192b70b3b981adee28f595461eda348a365,full-077,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,uninformative,12,0,293604161
+74c2d6d471b24d1aca719d9a2cd07d05bf38db6ba635a268fb1d0ce429c9df8e,full-077,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,8,partial,10,0,255729266
+969a3b43776cfe1059aae2c70b2ca1c9f4edea10a114dbde22536768b1170245,full-077,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,8,partial,10,0,248314967
+bdaadd3479889fde0ea4e23dbbc6766f4d2b6c186759b8630fa4cd211023b0b0,full-077,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,8,partial,13,0,321509357
+649e4bd096a71a3055aaa09ff3c3e0a589a9f4d69e6294cbc47a5bd5442d2805,full-077,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,8,partial,10,0,249208667
+3917d4ed53317cf6b87755060070a391b433dc1ca07e3869cd0049e51edc869b,full-077,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,8,partial,10,0,248457267
+2dadd935460a1ab4369a103e4cb9b1bb3b14cd45245f022fa02f2c69950cc808,full-078,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,2,partial,9,0,231245169
+ac68c8c506ce8f11690e8150a7f9fa1fb34e1b38abe962887437884d73178326,full-078,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,2,partial,9,0,234780269
+e754afa3fd686331982e79b4fd724a534a7900c876a950930e471db2d2251bc0,full-078,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,2,partial,12,0,279132763
+822c46ab7d34eb35aa454fde444559d79a0113e94a294d8e1f256c8fa5bc8432,full-078,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,2,partial,9,0,232620069
+a0a2f3fc30814b33ced8fc3cd083f116b129ac777c6fe31476fe664fb60aae93,full-078,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,2,partial,12,0,275358263
+501485038ccc21dbf51bd9dcaa7ab198c9706efc364ffc57e4e76c53612ebd64,full-078,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,8,partial,10,0,243664368
+53c9d3b87e15a188feefd3a443698587115b8861f2fedd3717f0bac83e4b7f4d,full-078,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,8,partial,10,0,252991667
+8647bc7ab4f34245067c71a53d37e515b035c7aad4f58ed1694a780bfebc46b3,full-078,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,8,partial,13,0,317378858
+fbbbf2b1507eeb637a6234c5c3df25f9643ced8d278fa090a70e38588ff33484,full-078,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,8,partial,10,0,249584367
+a1bc9dfe79bcda928c54df5ddccba48028ab4f8f48e896b2bac97c00f1a31d78,full-078,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,8,partial,10,0,242457467
+46cc7fafbcf19b88d786e3c5d412192b01241f7218a30c7308340693e1006e77,full-079,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,1,partial,9,0,212252871
+223a3a9fad7583f150b94e07a81400a27a31fce2c4f5f2f5a5b78c413266e8f5,full-079,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,1,partial,9,0,202133373
+e8f48d933712b5cfde6ade96cd6dad876ed30350002ef9dba3ce23b601b25250,full-079,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,1,partial,12,0,254329481
+a0c0785c62892d2f3606393e3547a0a6f79f53b858bea56c9b7d0b4e29056f6d,full-079,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,1,partial,9,0,309020593
+49974fb71c9c60fd454cfdbb3b3672b957d641588dd0b9ec216586fc1047ee40,full-079,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,1,partial,12,0,255808994
+55f914c54e6f9cd31bef9e888aad7d88f380d863db851acf3b0a99dcfb567705,full-079,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,7,partial,10,0,369956491
+80ca1babd0cb601f7945bbf7fb70f47d0ca93f5cfe0fbad0fc142e15820a10e3,full-079,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,7,partial,10,0,215870095
+222ee45075e452e15b482080136ed82c7e78517e1946ff2e75f8d620c70af229,full-079,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,7,partial,13,0,287328494
+c90836dbf5f33c212a5c17731c6b83d38840299fc5cebba1e5bdec1815b1b8c7,full-079,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,7,partial,10,0,217433794
+e5638dbd26fdaeae63681ee4c083d6582b55740bbe4d22e33011bea6d095ccf7,full-079,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,7,partial,10,0,340635192
+7f894e76a010c829e13616fd2881c524d80a0902c30a8f0da4688b31a96f2b1f,full-080,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,4,partial,9,0,363465192
+9c808d08b17d9b709111a0799e296da03d7f6395283fd690f024ecf78ba16949,full-080,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,partial,9,0,222641395
+eb84e6393688131996fa25393d2e9fddfe6d2bac9a269d3bdf607026e81dd79d,full-080,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,partial,12,0,276958393
+cf9ffb7619d80314739422fdb4f3e43c731269334f50337f4d3ca351f17024b9,full-080,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,partial,9,0,237290594
+8f213fa8810307432e52b771693e88ded3fa13f4a21ee40e4ba29c90e15012bf,full-080,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,partial,12,0,276518694
+70f651274ca035323eb08d0200468d946f38de6166706e87ce5ee2052967eacd,full-080,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,4,uninformative,10,0,241415294
+3d4e5243825a187c4fd3d7f03e63614c6976848e931a3ad11f209782201378d0,full-080,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,4,uninformative,10,0,258590394
+2cf55b71b1229b0d609b8be156cc9451e6d615b8fa8aa8911990d98b489cd411,full-080,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,4,uninformative,13,0,312407793
+c0f1383ebe30a8ca1b00088af48d58b299cd38fc7afeec7467fdff9fe3e6bd80,full-080,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,4,uninformative,10,0,257000994
+079a8513fee4476d2cc275f20c4e58da7cd27477051f5d30f0fbda81efc69893,full-080,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,4,uninformative,10,0,249547494
+675b597b18f9f5b1b0069520cd90ffb95ed44269d67931de3cc9b622acf37c87,full-081,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,9,uninformative,9,0,234622694
+f53f2b1f0405b25cf1a6408a25213ef1c28a76d21e3825db540513a2d6b41743,full-081,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,9,uninformative,9,0,233981395
+98c4facefbd130d7c24ba318e84cfbe85162f5d49db6dfcc73c24cdd0baeb355,full-081,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,9,uninformative,12,0,274507893
+1d7c384ee22162baa750dc5e514d966fad64b412fa86075b3541db32e47ae14d,full-081,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,9,uninformative,9,0,346697392
+d08f8458c3bf7280d7dec7cc16ec7ef60cb2ea8e1c9b1f5c756bad909f51a45c,full-081,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,9,uninformative,12,0,449946790
+19b87c6161e4506cee607c1a38f3bdea76f58d7003c2300548a038990a8a8c45,full-081,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,5,uninformative,10,0,269457893
+8ac3aef17f6668487365a4f6b81d93471f757a3d91d153c1ea269efe9a3474d4,full-081,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,5,uninformative,10,0,244612795
+ccd383c7702899dc39770998bc12c6cb1a90c17a058a9928697a7a98ec1afe64,full-081,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,5,uninformative,10,0,254536395
+a6bb694f7aa29efb067fe4d7a3807791565a535358304c10e89b7d8ecbfaca32,full-081,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,5,uninformative,10,0,458586390
+6173252bada0ec6be626738d1cf8d492ac8a2a17ea36c0b30fed7314094056d2,full-081,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,5,uninformative,10,0,248617194
+9ec12d8cc6eeab17cadd753ea2fe65cc98f7fb7b4b542b45cdc68dbea57787b2,full-082,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,5,uninformative,9,0,251863512
+b2c7e92e1d671dcede0bca03f1eda235a42010739589f54d25d4666a2687290a,full-082,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,uninformative,12,0,268871027
+db5026929dcedb22fe9f5c37c56b7c78c285beb2745b2aeb11238ac81b46e22a,full-082,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,uninformative,12,0,296948530
+089a8956b87ae63a770a76b5c1d0af36f7fc5c1669a510ed58db4384358ba028,full-082,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,uninformative,12,0,286748029
+ee426efebd1487441987e28a2a084d39baf4ad905b65079431ff6406c3737870,full-082,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,uninformative,12,0,286183729
+99173eb4fb59b60107fd432ed432f860cb2da6bd3a27e72e368af9b338dbb66a,full-082,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,8,uninformative,10,0,492858950
+690953fe58c7688c8205511d4ab1a18939771a7ff0cb619f48cbbf1e72c9155b,full-082,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,8,uninformative,10,0,245453025
+87dfcabba7601aba22cabbedc482212d44efbb089a15a8fd74ab155451807cbd,full-082,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,8,uninformative,10,0,258400726
+9ee223d4f560fdc8a01119c91483b4b8632c51f68e4351550e1a75a6da6d057b,full-082,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,8,uninformative,10,0,400286741
+d99b865e805cf2d685e5db0c22a1a269952256976af4e248432103bae0026729,full-082,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,8,uninformative,10,0,542266354
+d5677a1abde3e281138dc82e05560d4041fdd565cab40224cc6939bc06fd4b60,full-083,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,3,uninformative,9,0,439169044
+193aaccb8daafe09f7e567cf270725b3dfde49dfd0f113049dda4176568e28ac,full-083,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,3,uninformative,12,0,237326024
+cc0b57bcb24468e5c8ad31f1dd979d7ed0a48c41044f331a3ef5dab0fdd34a3f,full-083,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,3,uninformative,12,0,250736026
+742c1daea55b2d91aba0f90955879c60a5941a041e2365f59447ab4fb49b9613,full-083,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,3,uninformative,9,0,194412719
+acfbfe9f83fdb1b477b1185e3d4e780c7a046fd141b57688611dd6525eee2b89,full-083,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,3,uninformative,12,0,247948525
+4df9611c513b63a05369894d5cb738f3a20eb3efff2191338468ac546b7b750e,full-083,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,10,uninformative,10,0,214303721
+b4ae3f62d6ed5a6d5806c15f1eff61dac8c5eb80aab47a8bbb86d0a23c3c0771,full-083,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,10,uninformative,10,0,208266321
+cef28a17d3e4724e797153c5bc6c6c761b14bf284bfe3f9672117e8f47ab71e6,full-083,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,10,uninformative,10,0,212219521
+401aad6f8de8b3fd59e7276c69b286045b5b5ce151bad28549b7968862ee3c5b,full-083,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,10,uninformative,10,0,215862822
+9fcc5f21615554456e5141f8c0ae7e8f90d5579b0abb5f03856f5fed7f090995,full-083,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,10,uninformative,10,0,220581022
+a6d4bb86d2ce72cd6578ee3e18b7902913d4c76c7c59935a91eb318ebf179365,full-084,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,5,partial,9,0,221045122
+295b078e9d25e8041e0d0035d6c1e546a5368d2282f48dc8cbb1f7b156f08fbe,full-084,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,28,5,partial,9,0,227061823
+e84e75154956491eb86521e451653062fa7f325cb26f196fce5223578a1ca4de,full-084,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,28,5,partial,12,0,279924129
+a49a6b672f235a8131bb3f4c73432af903f75f6823c9e241addabf717fa80ed5,full-084,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,140,5,partial,9,0,233951623
+567cfb524ee5532d45af5587f4133b609d49424d0bca596e866a36dcc713f48d,full-084,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,140,5,partial,12,0,299881431
+9c0b1b460e222b10b3096321568c5ec781db262fec00e89570504f87d369bb9e,full-084,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,20,3,partial,10,0,256988326
+998b0eade4582653fd27acb9c5657d4dccad0d9d849cd2e5889bbc7d19d1b354,full-084,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,48,3,partial,10,0,249463425
+4a4e7f55c62750cf620e75145c8113e71cef9d7f4fa280eb4873f64139e03319,full-084,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,48,3,partial,13,0,317366132
+347ef74e9ae7559d9c42a0be9ba85c641ed86761c1c33d9e661ad0b116e5a939,full-084,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,160,3,partial,10,0,245804825
+6a3c91343483e3c2ca14a2e66bc2302bde0f2fe5c162559e47bca6f3b7ac6827,full-084,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",True,20,0,20,160,3,partial,10,0,240024725
+d87c36c31935395f1185d7e6281b03d391f7ab311ddab9c8d4607db9a289a2f0,full-085,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,20,5,partial,9,0,235985925
+89c12c546df57b7b0ca69199d6017f6601620c38647631915ef5dbe32fc8efd7,full-085,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,5,partial,9,0,229561824
+e0c589d8e7d4a11116133f3bab5c64c4ba7c4591439baa46a070557ecf80d090,full-085,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,5,partial,12,0,287182530
+f6607808763c54db76acc6946eb47e7a029e3175ec61faa87a56fb5c55650109,full-085,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,5,partial,9,0,229067124
+a39cbf3618db4503fba404e777704d06ba5678011158b87902ae6b1df2ddbc07,full-085,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,5,partial,12,0,275675929
+3d8dc118c1ee952659fa4be3003557c463609bece0cb222c52e7c62e1fd713af,full-085,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,0,8,uninformative,10,0,247119226
+0217743b8524f64f79710d567c7103f72ffb51c571a87b2ed180da7812239839,full-085,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,28,8,uninformative,10,0,251291527
+beaffefb4215e865a5a93e1b966ad3a0fd39a7526c1527ed7caa03013c5112b4,full-085,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,28,8,uninformative,13,0,311169033
+10f8ebc2bbf4c5c2b12c39942d04aba5ea7ef023e2dde42b076ae42a4b31bee9,full-085,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,140,8,uninformative,10,0,240367025
+cd4266ace87e97c3751365a1dd3f3573304a2000a439ce96a613da9fbc44c19a,full-085,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,140,8,uninformative,10,0,246459426
+fb25ca733f067bfb9a584dc5a595f481fc95b7a2044eecc3b80cf018122a8eb5,full-086,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,6,uninformative,9,0,231501924
+198d7225b04965350c93f6f00aa477332b132cba7b78ab7e55d6878f9795b007,full-086,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,6,uninformative,9,0,227061124
+9a6b948ec3802acec73dbd11e9c84935c1784a06384e90237b8ad14327ba6bc2,full-086,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,6,uninformative,12,0,272977029
+f7e56b1b2e848022cee37a38964f32a3ed5c598e2ee18f5b5dfc29edc0023fe1,full-086,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,6,uninformative,9,0,237625525
+da5a609bcd659c5ab231d1d78b78ce712b0ae5b85b6f63d2e459a15cd23100af,full-086,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,6,uninformative,12,0,300549932
+a2b7fb83568eb66da27780d5dfb225c592966f3ebf9b1eda1a41d48cc39ba1bc,full-086,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,13,partial,10,0,247635026
+51c9ed46737d8dcb2c3b527a8f17ac0197d6c998338d7ca40e961a9856e6f76e,full-086,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,28,13,partial,10,0,249159226
+7414b22a6ab7c188e665a7f542277bb1bc88f3d355be704ff55abe2bf1c36945,full-086,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,13,partial,10,0,243068326
+151a8ba6cf7becb0e1205bef59b53ba34216357115cadd0441ec86d57117bae5,full-086,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,13,partial,10,0,248999226
+4a538d40529836df5618f88cb339c5b76ae5f8d0fdbc1cf699d79ba915987e9a,full-086,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,13,partial,10,0,252708226
+1f00ca9a7b7cfba9c0776e5bfc307b8da5abe7a818bf0b069f5ace5559df4f4c,full-087,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,3,partial,9,0,225544623
+b71cc696a4e2d3fb1af6dc9e0a809ea39f020c3947e5a0a63eadc832080219c0,full-087,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,28,3,partial,9,0,223687823
+5b619c8fcab33723e7ec9cbfdf716833004f8208db2125e51438f992d4441fd6,full-087,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,3,partial,12,0,317815034
+6f35882c5f2e5896285597baa6f83f8851f3438ebee4196e64c52b42ff0d8339,full-087,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,140,3,partial,9,0,230190224
+cf6707e3dc7aa2a1b2b5a7aa8b7fc3d89eb7cfe14aff25ae1869ee500b035873,full-087,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,140,3,partial,12,0,307057833
+215b447a82d76c37592b70c881c5c4fb6b775f0769b2145a89ce473dc1213eeb,full-087,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,0,4,uninformative,10,0,249629626
+49aad2334b107482a9b36c390e30ef27c866c2fd9433420f0f8038ece4fdbbe0,full-087,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,28,4,uninformative,10,0,403852243
+19d31fdea1ed38b88e8588b5e6a0961c9b9bcf7337e71d00812b4743de232d1e,full-087,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,28,4,uninformative,13,0,302712332
+03e8a25d136a3960b0febc57b0cbebc276149ede1139ed62d06c0d8f59c7e35c,full-087,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,140,4,uninformative,10,0,243704026
+3ba6c936c023e4f04b20800c6b9f5c49c584a09bb81f08b0b00316a8c3e286c9,full-087,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,140,4,uninformative,10,0,244995017
+07b6669a0613be1c1b4a71d286545f2c5fb32b1c7cb9c28efb0e8b7a5a090829,full-088,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,4,partial,9,0,235409910
+f08296d4732ba9bbde86146ddb1bcd8f55f278d3cf80366d872f92b31783180b,full-088,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,partial,9,0,372534416
+50b569404a8f26168141edf328448678aac00b9ac5990c76666b1fad9f0caf88,full-088,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,4,partial,12,0,426975518
+a1444234ec5f4d168a8d9e230168484598c324206c58c40d2ffed02d9ffc9464,full-088,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,partial,9,0,249848310
+ef4a7a3657a79e2feff5c7441daa7bb15c3e81ffa339c093ba14374d89619f4f,full-088,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,4,partial,12,0,275817011
+042b474e8104bceb882fb2733b3833ad0a3f94beb5c154c41a4eb6755d5b9923,full-088,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,20,10,partial,10,0,257976811
+c9b79cafe8816833bdc4e6e45cfc9a7147fee5fd64d41e2657c69d56990eef8a,full-088,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,10,partial,10,0,262608411
+17812cf051fcd11ad2f571da6aaec5c86ad039227917a729875e4e7bbf8273f8,full-088,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,48,10,partial,13,0,464357720
+f09e590ce2f091caf8c88d0e11ac6a30ce8677cc34b29bc2223b5663ddb3c875,full-088,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,10,partial,10,0,271878512
+90def9bfe56bf0b64e43d223177f990bb7eeb87210b69f929138ac06f38ba23c,full-088,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",True,20,0,20,160,10,partial,10,0,274047211
+ab04044b64465f9f5673062cefbf32c482316d6d24c1078fa8c09eead8c8831f,full-089,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,11,partial,9,0,251877211
+0167b986c1a8032b628773ff9d28d0852c161a5477f1dd56664383b385b5de73,full-089,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,11,partial,9,0,320840414
+edd37ffe2d9854fcad0e26b5895533f9902a1abb57d0399aaea16852ba718c77,full-089,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,11,partial,12,0,290510012
+c6c93ef940af8450afbea3255d55ba49e93cfc81e2a1a67a184a9cfed9d9493e,full-089,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,11,partial,9,0,226300509
+a5406d095a4cb9af39196a74cda5e6d314ccc93ada26af62ef85914a24c45455,full-089,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,11,partial,9,0,231248309
+2ead361fef8ac4b26c179ef9338c59295450e1247f46b66377b8d7da32a49445,full-089,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,0,12,partial,10,0,245552811
+f579415fa1e1cf2602fb9583858b287ff451dd4b27cca13235fd0995dbfc27bb,full-089,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,12,partial,10,0,251817110
+3d0ad3c28af7b1c9b5d19b59ce56d07bd224e91b4695f1e64ccd196542d3a93a,full-089,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,12,partial,13,0,322768814
+ac5bb245d48fe5aebb8e57d237ea6cb21481e076e07d80471f0b7b6f63fff108,full-089,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,12,partial,10,0,258811211
+7ddb20db8a29fb077b1756b5202abbf20ae8c64f656a6612adf2ed256f7b0780,full-089,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,12,partial,10,0,256751611
+868d5ccebe634dfba32c30224310bbc266ecd21b81c0cb2d47aa1b9d890edf8e,full-090,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,5,uninformative,9,0,227647210
+0b8f14132db5b696f52ce84e1aa00c0f53522771f73f41bef7085be400bfd155,full-090,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,uninformative,9,0,236714210
+39e3aed5f22b129cadfac960024554e1ef8da58bd22392a011bcf63dfeecce3b,full-090,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,uninformative,12,0,273959111
+b4a5cad7a1312e9824ea548835156570749661a16ed3b0a8aa0cb3066b8ee46b,full-090,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,uninformative,9,0,229897610
+515957e7700790a5266627f4e862f1185512ecc719146f67376fc27a9ff1cec7,full-090,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,uninformative,12,0,293903813
+4fd501fe565ba4c8e33938269ee29f3a6d85807edc527a1bbc46c18def4667d3,full-090,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,4,partial,10,0,243429210
+90f16a520a75d86a91edce96861dc02fe2f29a2081fcab95ad5d6bf5a3100ae3,full-090,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,28,4,partial,10,0,239518910
+1bde5c93c30ebdc976e444057ecee0fa9cb8c4601a4531065989e11a874d9f19,full-090,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,4,partial,10,0,243221110
+5de51ef878a88140ab6664cc66ea5705d515d3e832150a020a868588e2659806,full-090,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,4,partial,10,0,247567606
+14a55208499b697558330bbd03e43bb6e72dd635ea1c89b278e7c53c2f6754ae,full-090,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,4,partial,10,0,255626304
+a16236dc14e398bf14fe5987f75794504a59d82b453b1bc8efcfb233d511c545,full-091,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,5,uninformative,9,0,234447604
+af662220ea5ed27a9f92195c9210b4e2be3d78041776490314888d29b7414bfe,full-091,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,5,uninformative,9,0,234442603
+df49227db42cfb99eac200c6f535d2c447faafbb481a0d2bb8c8419c3252f054,full-091,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,48,5,uninformative,12,0,290150105
+8f2da4f65de4168e6e5937b1a4bf0045fbfb8c0087e45fe4205548ee44f4a48e,full-091,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,5,uninformative,9,0,227557704
+9063186c0fa7c220a833639077a71e5facb6dd9f1dcfa787e2845527d4c35a88,full-091,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",True,20,0,20,160,5,uninformative,12,0,275372404
+a217d8ceb68e725920297385c46ba1109f260ebbdb3c97446a04ef7c03d7b0b4,full-091,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,6,partial,10,0,246170304
+6e226690fcaf92f37389cb1f4dc102f412c0656d29bb44878278432afaeb0285,full-091,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,6,partial,10,0,254309004
+7b2500730281eccba4212f5d880664fa3f04d835fa3ae47bfe5b58010f814085,full-091,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,6,partial,10,0,264366104
+b469a38bd01278ba5e3e4de8c316a3325d919c7645d3cec7491cef8e2f338594,full-091,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,6,partial,10,0,248388804
+cc0e8e7013f3c4a4c8d54a01456e84a86d93b20b46ca3399701bc9f365562f96,full-091,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,6,partial,10,0,246954504
+f515cf2524dcd9558d795543759d1be619a0b7f00d6999a7553b2de289d65e5f,full-092,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,0,8,partial,9,0,229295404
+31ec75613475d01abc75443409644508ec54c5e4d76a9738ee9ee91ce799c6ec,full-092,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,28,8,partial,9,0,237179004
+478d1302161d661d19e99746618888fcc110f57260c9f55e86fea52408c026a9,full-092,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,28,8,partial,9,0,233489903
+5f8968692ecaa251b9b28966b99b5159198bbe07c16b33466bdad5c34bf3a8e9,full-092,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 3]",False,0,0,0,140,8,partial,9,0,232359003
+14dbb9c95f65d0356e8776c9236029adde37218c0ba31309e3b9f1e3ed3cb8a6,full-092,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,140,8,partial,12,0,275989205
+3ed4dee34c11b9f0bb309d42bb519c40160abc3c86037898086406a91382c1a8,full-092,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,0,12,partial,10,0,269026904
+1e45183457b19d1489b87a19ffad82a20d37336eab08864ce1bf0726c2a52eb2,full-092,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,28,12,partial,10,0,265853105
+dea8fc9415981c4dda346cf6b3b6f181c8670646c7bfffcfa5a0fc2ad61942f9,full-092,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 3]",False,0,0,0,28,12,partial,13,0,309481305
+bf9448efa61eaf9652bf73a67fd9c834e9a91eac515019e7aef9610fa99b429e,full-092,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,140,12,partial,10,0,262148104
+ba905902a5fadf29032e657b6593ed181e0b4f623524cb5ac7fe256c63524a11,full-092,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,140,12,partial,10,0,247631104
+beace0d600b2b57a2cb58f5e7e183cdc2d83d25c3e2326f539725f2f3e19b293,full-093,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,8,uninformative,9,0,238671704
+c8bb07bd8184e8126fac66a91f8127bc8d2abfcaca79f7b8538463c54fe855b5,full-093,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,8,uninformative,9,0,228034404
+b8df82715ebf888a23a7b08df6a16797662323e3267d8dfcfc3511dec833227b,full-093,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,8,uninformative,9,0,236961103
+6c620bfc322a2443797f4260a670fa7765c4c34b168e13bb741d205ebc8e0538,full-093,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,8,uninformative,9,0,230544704
+07a817af94b14ea1e18c84557f42687429bd56599b85791f155f04695b388e80,full-093,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,8,uninformative,12,0,297193005
+e2b9d36375b96e97e344e7ae443271d4573698a214b0b87d7c567d46b594510f,full-093,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,5,partial,10,0,245721804
+090a55eca5086946aa3eccdd0e880f60622d9a75010ed61a48785727b89172fc,full-093,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,5,partial,10,0,245432104
+d9f2faea8e9ab3026523bc91daacee7bc56d1b1a4c6c02d8b2975bc103fff068,full-093,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,5,partial,10,0,267582704
+4350b2cee6964f488862f981d6ffd7d4c9db4920e549636a85d84384292db65e,full-093,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,5,partial,10,0,253991705
+99e8d1a03d2b39f51c1959bf6bad7e7eea56835ba628e7a71c78f802d2a9c8ef,full-093,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,5,partial,10,0,250449900
+7d8bac0c78284d6a005cbb813a472cfa57684d670d981fc066bafd782c1749cd,full-094,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,2,partial,12,0,292317687
+0493faf4e3cb193c6a489135a2e109725e702e9d00130c9f46a4c44fc0e4cb70,full-094,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,2,partial,9,0,228813591
+8701d0c489dec9eb29754971c58b78f468e401dad3dda82b425e5c81cbff5fd9,full-094,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,2,partial,12,0,290785288
+8fd32326487d8fd923d4aefecaef053115b77cd616138b0458b0125bdd2cb99b,full-094,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,2,partial,9,0,229738190
+eb403492a6e363c50e8b34bf96d06ef2721b5f737810ea24f2c8a03d25681d32,full-094,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,2,partial,12,0,279730188
+737e2bc265f12255e24b4770aedce952b7f2238c5f497c735dd5202a5e64dadc,full-094,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,8,partial,10,0,246341389
+b5d79bbdedb4bc1af12b5c39650b6828a51c869de4a59328ba36de41f12fe081,full-094,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,8,partial,10,0,254082489
+061a9507600572d0a93a45dd3053f1aa6e472a81aa695d11f70edcb0c7cbcfa5,full-094,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,8,partial,10,0,245828289
+b00eddd2673568a19fdda0f287d0f508340b8444f43b8b29cc190242d0cd010d,full-094,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,8,partial,10,0,254017889
+927a2e1393c321f9b6acc91c75f4276bb8a16761aa4809744008a551aed13bcc,full-094,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,8,partial,10,0,248694690
+6a7c13fe04a082d72318205a0eaf55d4b64ca07528904e2b7684b2e3e21737d4,full-095,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,5,partial,9,0,231732191
+b262c3f109fb2d221e7f4f62fdd5be87ef0b832f9b5952c53a781b8fe97d2181,full-095,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,partial,9,0,233796190
+c03c2cdc820dc503e450aa2a26ad201a0cf71cf5c93e0d9ce8fb4582cf934833,full-095,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,partial,12,0,287377088
+8833a3fe7cb6f64f6f78309f6b7bd8506f0acd824475a05908efac0f701cae52,full-095,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,partial,9,0,234945790
+aceb26a3614fb65b1d9ce5cb4d80e58cb2c61c3ea6ba772b45ec6900de24d9f5,full-095,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,partial,12,0,280337588
+0941c6f9cc99a40b25ac89bd945844def6f63622c9736875a3f2c8f16ae01375,full-095,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,3,partial,10,0,248074489
+9167d2cd33b965ef71daa8ccda01b919f1bd9022df86266471ffd143da3fb964,full-095,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,3,partial,10,0,398931383
+f044f21bd2d4802517d0ab92ec34816e87a1e3de3e3589f5c8f36a3d0ba6251d,full-095,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,3,partial,13,0,330719986
+93d432d20b1b6d22d4a6d824122a7fde756af5dec5b5ccb20ee531c1d67a9f6c,full-095,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,3,partial,10,0,249777189
+e533801e1305d54fff45a1ffd349c1557d539f6317a08c260308e76ec3e2109d,full-095,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,3,partial,10,0,277400288
+f91e5d22fc34abc550f566f82e99cbd008b018ed4ad194e55ff46b923fa3abaf,full-096,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,3,partial,12,0,453451480
+75d2fdc4fb34e045e63855a5977719bb8697e75fc5f237acfe93c486f772970e,full-096,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,3,partial,9,0,369160684
+b84fc90a0ada3c88fd9ea2c02cb6d7029834691a382849ff134af356b0b77448,full-096,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,3,partial,12,0,462892080
+cec35ca39bc4149c838c62a0de6da66b0c39278d518556169dc7714a79ddacf8,full-096,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,3,partial,9,0,225127690
+4b4a26561cd3f4b5cedc0d84cb4c7ab55dae34e6d3781918b71dcb9d19d19f86,full-096,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,3,partial,12,0,286651688
+4fd0dceeb37a1bb6ae2d653acb795bea65aa4fbb61bff88d5d3a00e1ddded81e,full-096,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,4,partial,10,0,244229490
+fe19b412099f671b710dd4fc848be666f6d633e0ee9e2e50c34f28faa0ad9560,full-096,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,4,partial,10,0,256305789
+c322c1eede9918aa0e7c80f7b9622bfdb26b8d20bef065992d70dcef2e8674b3,full-096,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,4,partial,13,0,323391389
+f85dbe70f325eafc3bb0daf47590b1d73a0bf96fb14a92de4ac345b267814446,full-096,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,4,partial,10,0,257077499
+27bf57f06933d0b91150eded80573df7e0804375c27dcef739f84922d15c3793,full-096,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,4,partial,10,0,244160599
+ccef6469197f7c2053d0b6ed639525a307edcf726cec45bd23206d04ca42e120,full-097,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,0,5,partial,12,0,293993298
+2bd6079e873cf25de86354de092f619594b7db39cd562dd4acc7abd4034a4e6a,full-097,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,partial,9,0,227395599
+6c8de1580cdbaab7a58327be292cad8ca41aecc6cda61b29b76444f4ffd360e5,full-097,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,5,partial,12,0,358052498
+7e1771fb532c843526bbb445d2fc48ae82a847bb00f47ab3538f82e10bd41689,full-097,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,partial,9,0,239083299
+2c9b67bcf5de8c2818415aac8fb732e10d6630c8c3c0e2e88982da01ae881801,full-097,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,5,partial,12,0,276070798
+db7ab2e539988ae5651e2c7af1872f6126e3f172edd6bbc1e94d29ef21975f11,full-097,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,12,uninformative,10,0,248213099
+e228095b1950e181897b47cd2a026018665d1f6c56674ba4562e07ffb4a17787,full-097,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,12,uninformative,10,0,257965699
+7b4c268774c17f8bf8d4d30ed858ac5410ebc0b47022efea7775beffa9ae775f,full-097,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,12,uninformative,13,0,315011498
+d7feab008c02b8a782cba26a84ca673a520cd4cbd85a894aa718a1a89b6d668b,full-097,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,12,uninformative,10,0,272581899
+38e28188146b7485eab0832574d8a77c09c6141d7370b9ad3051cd055c789f3e,full-097,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,12,uninformative,10,0,252558698
+e5ece41d067761246193a4f8220481814edca097290cd014e307800c9d6eda2a,full-098,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,5,partial,9,0,231606999
+7345286f620356708b5a25b439566c29faf64fdf375a05042e6436ee491350aa,full-098,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,28,5,partial,9,0,234904199
+f72ea5f59dc2d89c3e8a4e9ff21170b439dad985b3248108a1d850f7feda4404,full-098,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,28,5,partial,12,0,285944398
+dbcf30ae68e6d34c891ea1ef983cd1a4723aba339cb1d7e9bbb4ff328cf2370b,full-098,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,140,5,partial,9,0,227130599
+a0767414c7d2c82af7a8bc0bbdf4803697d31917c2b5a35f9d86273748270046,full-098,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,140,5,partial,12,0,289594599
+41e488284fc3ef49bfbce1725ffc32dee474bbcd4473180cf2ab83c7600c294f,full-098,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,0,12,partial,10,0,256352298
+fc5ff59a082cda983676a0fad05a0225b426a3ebe4463d30fba0704926621a38,full-098,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,28,12,partial,10,0,265460199
+30baf7d0aedad465c68d62dee4b6bfdc3e68753ed7f81ce6f30cc38d7f3a73ac,full-098,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,28,12,partial,10,0,252161099
+ac7eac987620605478f107d9109a29ac74fe456a6b8a3b1e938a3bb261564ad5,full-098,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,140,12,partial,10,0,261888498
+c536cf42543dfc741abccc6af0943ff2eba38d5f6f955e45caa38910eef2429c,full-098,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2, 3]",False,0,0,0,140,12,partial,10,0,258740099
+eba2e6062a93c7b2fd4b5745c81624eb4cdb0bb80a7e4a67f27ffb110e5540e6,full-099,and,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 2]",False,0,0,0,0,6,uninformative,9,0,241670399
+55332107e486b6be5f2a8d0f32c15fb34f7bebbf2e634ab5485a05c356c6f500,full-099,and,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,6,uninformative,9,0,236520698
+036d4e1ba2dc2db729d6f0d0f833218d18ca59a15d8f168bfef545d8cbb22467,full-099,and,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,28,6,uninformative,12,0,286354599
+729b01549e3acadbe4439e4bfd80b7f4d54a2262cc7840c0ac60a14538482d8f,full-099,and,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,6,uninformative,9,0,227156699
+8c038b30e9a24d6fc42ab0c8caf4a5ca9e29a7a1f703857221a59fe0fb4394b6,full-099,and,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1]",False,0,0,0,140,6,uninformative,12,0,275000498
+11b5640d3697321a889fd3497efd22f919d9d0033bd9f5732338de6bde013d1b,full-099,and_or,neutral,0,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,0,8,partial,10,0,246032499
+fc023dbf5993c4ced129ca0f4928ad918ccfaa5740729764af83bf43c064063b,full-099,and_or,gain,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,8,partial,10,0,246778099
+9b4208f844bf02823b9828885a39ecf1a3c0bfec999b4f57fb0530e6f9cc4946,full-099,and_or,loss,2,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,28,8,partial,10,0,267867698
+2ebad26f64c11f32c6549a8630111b84d5effc31c902f2feff6c192780bad27f,full-099,and_or,gain,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,8,partial,10,0,246603899
+0237ec5e15f9dd7029f6fb544ac6870647d075148ea45e9a47727e5abc7e76d2,full-099,and_or,loss,10,14,1,full,qwen3:4b,False,sentences,42,0,1,False,"[0, 1, 2]",False,0,0,0,140,8,partial,10,0,253532998

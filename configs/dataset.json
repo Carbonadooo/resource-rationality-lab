@@ -1,0 +1,21 @@
+{
+  "variables": 4,
+  "full_experiments": 100,
+  "pilot_experiments": 10,
+  "full_seed": 42,
+  "pilot_seed": 8675309,
+  "costs": [0, 2, 10],
+  "utility_per_bit": 1.0,
+  "lambda_mode": "fixed",
+  "reward_correct": 20,
+  "reward_wrong": 0,
+  "initial_observations": 1,
+  "max_purchases": 14,
+  "counterbalance_answers": true,
+  "exclude_resolved_at_n0": false,
+  "prompts": {
+    "gain": "You earn {cost} points for each observation you do not take, with at most {M} observations available after the initial evidence. Correct answer reward: {reward_correct}. Wrong answer reward: {reward_wrong}.",
+    "loss": "You start with {M_cost} points and lose {cost} points for each observation you take, with at most {M} observations available after the initial evidence. Correct answer reward: {reward_correct}. Wrong answer reward: {reward_wrong}.",
+    "neutral": "Observations cost zero points, with at most {M} observations available after the initial evidence. Correct answer reward: {reward_correct}. Wrong answer reward: {reward_wrong}."
+  }
+}

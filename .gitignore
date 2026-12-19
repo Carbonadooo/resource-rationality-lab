@@ -4,3 +4,22 @@ logs/
 .venv/
 .DS_Store
 *.tar.gz
+generated/
+# Keep per-decision traces local. Share each batch's summary and settings.
+/data/qwen3-4b/**
+!/data/qwen3-4b/**/
+!/data/qwen3-4b/*/*/results.csv
+!/data/qwen3-4b/*/*/settings.json
+/data/qwen3-4b-archive/
+# Human sessions may identify participants. Share them deliberately.
+/data/humans/
+
+# Local GGUF weights, llama.cpp, and unreleased Qwen3.5 runs
+/models/
+/.runtime/
+/data/qwen35-9b/
+/generated-letters/
+/results/qwen3-4b/activations/*.npy
+/figures/out/
+/figures/latex/
+/final_experiments/*/figure.png

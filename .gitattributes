@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.zip binary
+*.png binary
+*.pdf binary
+*.gz binary
+# The archived 9B replay verifies the original Windows source bytes.
+vat/run_local.py text eol=crlf
+vat/run_reasoning.py text eol=crlf
+# Preserve the original CSV bytes from the Ollama exports.
+data/qwen3-4b/*/*/results.csv -text whitespace=cr-at-eol

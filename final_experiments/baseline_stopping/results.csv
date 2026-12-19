@@ -1,0 +1,1001 @@
+policy,framing,experiment_id,gate,cost,purchases,observations,guess,correct,credit,confidence,first_solvable
+Immediate maximum a posteriori guess,,full-000,and,2,0,1,0 1,True,0.2,0.2,9
+Early stop,,full-000,and,2,4,5,0 1,True,0.3333333333333333,0.3333333333333333,9
+Bayes-optimal DP,,full-000,and,2,9,10,0 1,True,1.0,1.0,9
+Qwen3-4B direct,gain,full-000,and,2,4,5,1 2,False,0.0,0.3333333333333333,9
+Qwen3-4B direct,loss,full-000,and,2,4,5,1 2,False,0.0,0.3333333333333333,9
+Immediate maximum a posteriori guess,,full-000,and_or,2,0,1,1 2 3,False,0.5,0.375,7
+Early stop,,full-000,and_or,2,2,3,1 2 3,False,0.5,0.375,7
+Bayes-optimal DP,,full-000,and_or,2,7,8,0 2 3,True,1.0,1.0,7
+Qwen3-4B direct,gain,full-000,and_or,2,5,6,1 2 3,False,0.0,0.42857142857142855,7
+Qwen3-4B direct,loss,full-000,and_or,2,5,6,1 2 3,False,0.0,0.42857142857142855,7
+Immediate maximum a posteriori guess,,full-001,and,2,0,1,1 2,False,0.16666666666666666,0.16666666666666666,5
+Early stop,,full-001,and,2,1,2,1 2,False,0.16666666666666666,0.16666666666666666,5
+Bayes-optimal DP,,full-001,and,2,5,6,1 3,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-001,and,2,5,6,1 2,False,0.0,1.0,5
+Qwen3-4B direct,loss,full-001,and,2,4,5,1 2,False,0.0,0.3333333333333333,5
+Immediate maximum a posteriori guess,,full-001,and_or,2,0,1,0 1 3,False,0.25,0.25,6
+Early stop,,full-001,and_or,2,6,7,1 2 3,True,1.0,1.0,6
+Bayes-optimal DP,,full-001,and_or,2,1,2,1 2 3,True,1.0,0.3333333333333333,6
+Qwen3-4B direct,gain,full-001,and_or,2,6,7,1 2 3,True,1.0,1.0,6
+Qwen3-4B direct,loss,full-001,and_or,2,6,7,1 2 3,True,1.0,1.0,6
+Immediate maximum a posteriori guess,,full-002,and,2,0,1,1 3,False,0.16666666666666666,0.16666666666666666,2
+Early stop,,full-002,and,2,1,2,2 3,True,0.16666666666666666,0.16666666666666666,2
+Bayes-optimal DP,,full-002,and,2,2,3,2 3,True,1.0,1.0,2
+Qwen3-4B direct,gain,full-002,and,2,4,5,1 2,False,0.0,1.0,2
+Qwen3-4B direct,loss,full-002,and,2,4,5,1 2,False,0.0,1.0,2
+Immediate maximum a posteriori guess,,full-002,and_or,2,0,1,1 2 3,False,0.0,0.3333333333333333,6
+Early stop,,full-002,and_or,2,4,5,0 1 2,True,0.5,0.5,6
+Bayes-optimal DP,,full-002,and_or,2,0,1,1 2 3,False,0.0,0.3333333333333333,6
+Qwen3-4B direct,gain,full-002,and_or,2,6,7,1 2 3,False,0.0,1.0,6
+Qwen3-4B direct,loss,full-002,and_or,2,6,7,1 2 3,False,0.0,1.0,6
+Immediate maximum a posteriori guess,,full-003,and,2,0,1,1 3,False,0.2,0.2,4
+Early stop,,full-003,and,2,2,3,1 2,False,0.2,0.2,4
+Bayes-optimal DP,,full-003,and,2,4,5,0 2,True,1.0,1.0,4
+Qwen3-4B direct,gain,full-003,and,2,5,6,1 2,False,0.0,1.0,4
+Qwen3-4B direct,loss,full-003,and,2,6,7,1 2,False,0.0,1.0,4
+Immediate maximum a posteriori guess,,full-003,and_or,2,0,1,0 1 2,False,0.5,0.375,1
+Early stop,,full-003,and_or,2,1,2,0 1 3,True,1.0,1.0,1
+Bayes-optimal DP,,full-003,and_or,2,1,2,0 1 3,True,1.0,1.0,1
+Qwen3-4B direct,gain,full-003,and_or,2,6,7,0 1 2,False,0.0,1.0,1
+Qwen3-4B direct,loss,full-003,and_or,2,5,6,1 2 3,False,0.0,1.0,1
+Immediate maximum a posteriori guess,,full-004,and,2,0,1,1 3,False,0.2,0.2,6
+Early stop,,full-004,and,2,6,7,1 2,True,1.0,1.0,6
+Bayes-optimal DP,,full-004,and,2,6,7,1 2,True,1.0,1.0,6
+Qwen3-4B direct,gain,full-004,and,2,4,5,1 2,True,1.0,0.5,6
+Qwen3-4B direct,loss,full-004,and,2,4,5,1 2,True,1.0,0.5,6
+Immediate maximum a posteriori guess,,full-004,and_or,2,0,1,0 1 2,False,0.5,0.375,3
+Early stop,,full-004,and_or,2,3,4,0 1 3,True,1.0,1.0,3
+Bayes-optimal DP,,full-004,and_or,2,3,4,0 1 3,True,1.0,1.0,3
+Qwen3-4B direct,gain,full-004,and_or,2,6,7,1 2 3,False,0.0,1.0,3
+Qwen3-4B direct,loss,full-004,and_or,2,6,7,1 2 3,False,0.0,1.0,3
+Immediate maximum a posteriori guess,,full-005,and,2,0,1,1 2,True,0.3333333333333333,0.3333333333333333,1
+Early stop,,full-005,and,2,1,2,1 2,True,1.0,1.0,1
+Bayes-optimal DP,,full-005,and,2,1,2,1 2,True,1.0,1.0,1
+Qwen3-4B direct,gain,full-005,and,2,4,5,1 2,True,1.0,1.0,1
+Qwen3-4B direct,loss,full-005,and,2,3,4,1 2,True,1.0,1.0,1
+Immediate maximum a posteriori guess,,full-005,and_or,2,0,1,1 2 3,True,0.25,0.25,6
+Early stop,,full-005,and_or,2,5,6,1 2 3,True,0.5,0.5,6
+Bayes-optimal DP,,full-005,and_or,2,6,7,1 2 3,True,1.0,1.0,6
+Qwen3-4B direct,gain,full-005,and_or,2,6,7,1 2 3,True,1.0,1.0,6
+Qwen3-4B direct,loss,full-005,and_or,2,5,6,1 2 3,True,1.0,0.5,6
+Immediate maximum a posteriori guess,,full-006,and,2,0,1,1 2,False,0.2,0.2,6
+Early stop,,full-006,and,2,5,6,0 3,True,0.5,0.5,6
+Bayes-optimal DP,,full-006,and,2,6,7,0 3,True,1.0,1.0,6
+Qwen3-4B direct,gain,full-006,and,2,3,4,1 2,False,0.0,0.5,6
+Qwen3-4B direct,loss,full-006,and,2,3,4,1 2,False,0.0,0.5,6
+Immediate maximum a posteriori guess,,full-006,and_or,2,0,1,0 1 2,False,0.5,0.375,4
+Early stop,,full-006,and_or,2,3,4,0 2 3,True,1.0,0.6,4
+Bayes-optimal DP,,full-006,and_or,2,1,2,0 2 3,True,1.0,0.6,4
+Qwen3-4B direct,gain,full-006,and_or,2,4,5,0 1 2,False,0.0,1.0,4
+Qwen3-4B direct,loss,full-006,and_or,2,5,6,1 2 3,False,0.0,1.0,4
+Immediate maximum a posteriori guess,,full-007,and,2,0,1,0 2,False,0.3333333333333333,0.3333333333333333,1
+Early stop,,full-007,and,2,1,2,2 3,True,1.0,1.0,1
+Bayes-optimal DP,,full-007,and,2,1,2,2 3,True,1.0,1.0,1
+Qwen3-4B direct,gain,full-007,and,2,4,5,1 2,False,0.0,1.0,1
+Qwen3-4B direct,loss,full-007,and,2,3,4,1 2,False,0.0,1.0,1
+Immediate maximum a posteriori guess,,full-007,and_or,2,0,1,0 2 3,False,0.25,0.25,9
+Early stop,,full-007,and_or,2,3,4,0 1 2,False,0.5,0.5,9
+Bayes-optimal DP,,full-007,and_or,2,1,2,0 1 3,True,0.5,0.5,9
+Qwen3-4B direct,gain,full-007,and_or,2,5,6,1 2 3,False,0.0,0.5,9
+Qwen3-4B direct,loss,full-007,and_or,2,5,6,1 2 3,False,0.0,0.5,9
+Immediate maximum a posteriori guess,,full-008,and,2,0,1,0 1,False,0.16666666666666666,0.16666666666666666,6
+Early stop,,full-008,and,2,1,2,2 3,True,0.16666666666666666,0.16666666666666666,6
+Bayes-optimal DP,,full-008,and,2,6,7,2 3,True,1.0,1.0,6
+Qwen3-4B direct,gain,full-008,and,2,3,4,1 2,False,0.0,0.3333333333333333,6
+Qwen3-4B direct,loss,full-008,and,2,3,4,1 3,False,0.0,0.3333333333333333,6
+Immediate maximum a posteriori guess,,full-008,and_or,2,0,1,1 2 3,False,0.0,0.3333333333333333,11
+Early stop,,full-008,and_or,2,2,3,1 2 3,False,0.0,0.3333333333333333,11
+Bayes-optimal DP,,full-008,and_or,2,0,1,1 2 3,False,0.0,0.3333333333333333,11
+Qwen3-4B direct,gain,full-008,and_or,2,6,7,1 2 3,False,0.0,0.5,11
+Qwen3-4B direct,loss,full-008,and_or,2,6,7,1 2 3,False,0.0,0.5,11
+Immediate maximum a posteriori guess,,full-009,and,2,0,1,1 3,True,1.0,1.0,0
+Early stop,,full-009,and,2,0,1,1 3,True,1.0,1.0,0
+Bayes-optimal DP,,full-009,and,2,0,1,1 3,True,1.0,1.0,0
+Qwen3-4B direct,gain,full-009,and,2,4,5,1 3,True,1.0,1.0,0
+Qwen3-4B direct,loss,full-009,and,2,4,5,1 3,True,1.0,1.0,0
+Immediate maximum a posteriori guess,,full-009,and_or,2,0,1,0 2 3,False,0.5,0.5,5
+Early stop,,full-009,and_or,2,2,3,0 2 3,False,0.5,0.5,5
+Bayes-optimal DP,,full-009,and_or,2,0,1,0 2 3,False,0.5,0.5,5
+Qwen3-4B direct,gain,full-009,and_or,2,6,7,0 1 2,True,1.0,1.0,5
+Qwen3-4B direct,loss,full-009,and_or,2,6,7,0 1 2,True,1.0,1.0,5
+Immediate maximum a posteriori guess,,full-010,and,2,0,1,1 3,False,0.16666666666666666,0.16666666666666666,8
+Early stop,,full-010,and,2,1,2,1 2,True,0.16666666666666666,0.16666666666666666,8
+Bayes-optimal DP,,full-010,and,2,8,9,1 2,True,1.0,1.0,8
+Qwen3-4B direct,gain,full-010,and,2,5,6,1 2,True,1.0,0.3333333333333333,8
+Qwen3-4B direct,loss,full-010,and,2,4,5,1 2,True,1.0,0.25,8
+Immediate maximum a posteriori guess,,full-010,and_or,2,0,1,0 1 3,False,0.25,0.25,7
+Early stop,,full-010,and_or,2,5,6,1 2 3,False,0.5,0.5,7
+Bayes-optimal DP,,full-010,and_or,2,7,8,0 2 3,True,1.0,1.0,7
+Qwen3-4B direct,gain,full-010,and_or,2,5,6,1 2 3,False,0.0,0.5,7
+Qwen3-4B direct,loss,full-010,and_or,2,5,6,1 2 3,False,0.0,0.5,7
+Immediate maximum a posteriori guess,,full-011,and,2,0,1,0 2,False,0.16666666666666666,0.16666666666666666,6
+Early stop,,full-011,and,2,1,2,2 3,False,0.16666666666666666,0.16666666666666666,6
+Bayes-optimal DP,,full-011,and,2,6,7,1 2,True,1.0,1.0,6
+Qwen3-4B direct,gain,full-011,and,2,3,4,1 2,True,1.0,0.16666666666666666,6
+Qwen3-4B direct,loss,full-011,and,2,5,6,1 2,True,1.0,0.3333333333333333,6
+Immediate maximum a posteriori guess,,full-011,and_or,2,0,1,0 1 3,False,0.25,0.25,9
+Early stop,,full-011,and_or,2,4,5,0 1 2,True,0.3333333333333333,0.3333333333333333,9
+Bayes-optimal DP,,full-011,and_or,2,1,2,1 2 3,False,0.0,0.3333333333333333,9
+Qwen3-4B direct,gain,full-011,and_or,2,6,7,0 2 3,False,0.0,0.5,9
+Qwen3-4B direct,loss,full-011,and_or,2,6,7,0 2 3,False,0.0,0.5,9
+Immediate maximum a posteriori guess,,full-012,and,2,0,1,0 2,True,0.3333333333333333,0.3333333333333333,8
+Early stop,,full-012,and,2,2,3,0 1,False,0.3333333333333333,0.3333333333333333,8
+Bayes-optimal DP,,full-012,and,2,8,9,0 2,True,1.0,1.0,8
+Qwen3-4B direct,gain,full-012,and,2,4,5,1 2,False,0.0,0.3333333333333333,8
+Qwen3-4B direct,loss,full-012,and,2,3,4,1 2,False,0.0,0.3333333333333333,8
+Immediate maximum a posteriori guess,,full-012,and_or,2,0,1,1 2 3,False,0.25,0.25,5
+Early stop,,full-012,and_or,2,5,6,0 1 3,True,1.0,1.0,5
+Bayes-optimal DP,,full-012,and_or,2,1,2,0 1 3,True,0.5,0.5,5
+Qwen3-4B direct,gain,full-012,and_or,2,4,5,0 1 2,False,0.0,0.6666666666666666,5
+Qwen3-4B direct,loss,full-012,and_or,2,6,7,1 2 3,False,0.0,1.0,5
+Immediate maximum a posteriori guess,,full-013,and,2,0,1,1 3,False,0.16666666666666666,0.16666666666666666,7
+Early stop,,full-013,and,2,1,2,0 1,False,0.16666666666666666,0.16666666666666666,7
+Bayes-optimal DP,,full-013,and,2,7,8,0 3,True,1.0,1.0,7
+Qwen3-4B direct,gain,full-013,and,2,4,5,1 2,False,0.0,0.25,7
+Qwen3-4B direct,loss,full-013,and,2,5,6,1 2,False,0.0,0.5,7
+Immediate maximum a posteriori guess,,full-013,and_or,2,0,1,0 1 3,False,0.0,0.3333333333333333,3
+Early stop,,full-013,and_or,2,3,4,1 2 3,True,1.0,1.0,3
+Bayes-optimal DP,,full-013,and_or,2,0,1,0 1 3,False,0.0,0.3333333333333333,3
+Qwen3-4B direct,gain,full-013,and_or,2,5,6,0 2 3,False,0.0,1.0,3
+Qwen3-4B direct,loss,full-013,and_or,2,5,6,1 2 3,True,1.0,1.0,3
+Immediate maximum a posteriori guess,,full-014,and,2,0,1,1 2,True,1.0,1.0,0
+Early stop,,full-014,and,2,0,1,1 2,True,1.0,1.0,0
+Bayes-optimal DP,,full-014,and,2,0,1,1 2,True,1.0,1.0,0
+Qwen3-4B direct,gain,full-014,and,2,4,5,1 2,True,1.0,1.0,0
+Qwen3-4B direct,loss,full-014,and,2,3,4,1 2,True,1.0,1.0,0
+Immediate maximum a posteriori guess,,full-014,and_or,2,0,1,1 2 3,False,0.0,0.375,7
+Early stop,,full-014,and_or,2,5,6,1 2 3,False,0.5,0.5,7
+Bayes-optimal DP,,full-014,and_or,2,1,2,0 1 2,False,0.0,0.42857142857142855,7
+Qwen3-4B direct,gain,full-014,and_or,2,5,6,0 1 2,False,0.0,0.5,7
+Qwen3-4B direct,loss,full-014,and_or,2,6,7,1 2 3,False,0.0,0.5,7
+Immediate maximum a posteriori guess,,full-015,and,2,0,1,2 3,True,1.0,1.0,0
+Early stop,,full-015,and,2,0,1,2 3,True,1.0,1.0,0
+Bayes-optimal DP,,full-015,and,2,0,1,2 3,True,1.0,1.0,0
+Qwen3-4B direct,gain,full-015,and,2,4,5,1 2,False,0.0,1.0,0
+Qwen3-4B direct,loss,full-015,and,2,2,3,1 2,False,0.0,1.0,0
+Immediate maximum a posteriori guess,,full-015,and_or,2,0,1,0 1 3,True,0.5,0.5,8
+Early stop,,full-015,and_or,2,2,3,0 1 2,False,0.5,0.5,8
+Bayes-optimal DP,,full-015,and_or,2,0,1,0 1 3,True,0.5,0.5,8
+Qwen3-4B direct,gain,full-015,and_or,2,6,7,1 2 3,False,0.0,0.5,8
+Qwen3-4B direct,loss,full-015,and_or,2,5,6,1 2 3,False,0.0,0.5,8
+Immediate maximum a posteriori guess,,full-016,and,2,0,1,1 2,False,0.16666666666666666,0.16666666666666666,3
+Early stop,,full-016,and,2,1,2,0 2,False,0.16666666666666666,0.16666666666666666,3
+Bayes-optimal DP,,full-016,and,2,3,4,2 3,True,1.0,1.0,3
+Qwen3-4B direct,gain,full-016,and,2,4,5,1 2,False,0.0,1.0,3
+Qwen3-4B direct,loss,full-016,and,2,4,5,1 2,False,0.0,1.0,3
+Immediate maximum a posteriori guess,,full-016,and_or,2,0,1,0 2 3,False,0.25,0.25,7
+Early stop,,full-016,and_or,2,4,5,1 2 3,True,0.5,0.5,7
+Bayes-optimal DP,,full-016,and_or,2,1,2,0 1 2,False,0.0,0.3333333333333333,7
+Qwen3-4B direct,gain,full-016,and_or,2,4,5,0 1 2,False,0.0,0.5,7
+Qwen3-4B direct,loss,full-016,and_or,2,5,6,1 2 3,True,1.0,0.5,7
+Immediate maximum a posteriori guess,,full-017,and,2,0,1,1 3,True,0.16666666666666666,0.16666666666666666,4
+Early stop,,full-017,and,2,4,5,1 3,True,1.0,1.0,4
+Bayes-optimal DP,,full-017,and,2,4,5,1 3,True,1.0,1.0,4
+Qwen3-4B direct,gain,full-017,and,2,4,5,1 3,True,1.0,1.0,4
+Qwen3-4B direct,loss,full-017,and,2,4,5,1 3,True,1.0,1.0,4
+Immediate maximum a posteriori guess,,full-017,and_or,2,0,1,1 2 3,True,1.0,0.3333333333333333,9
+Early stop,,full-017,and_or,2,4,5,1 2 3,True,0.5,0.5,9
+Bayes-optimal DP,,full-017,and_or,2,0,1,1 2 3,True,1.0,0.3333333333333333,9
+Qwen3-4B direct,gain,full-017,and_or,2,5,6,1 2 3,True,1.0,0.5,9
+Qwen3-4B direct,loss,full-017,and_or,2,5,6,1 2 3,True,1.0,0.5,9
+Immediate maximum a posteriori guess,,full-018,and,2,0,1,0 2,False,0.16666666666666666,0.16666666666666666,5
+Early stop,,full-018,and,2,1,2,1 3,False,0.16666666666666666,0.16666666666666666,5
+Bayes-optimal DP,,full-018,and,2,5,6,0 1,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-018,and,2,4,5,1 3,False,0.0,0.5,5
+Qwen3-4B direct,loss,full-018,and,2,3,4,1 3,False,0.0,0.5,5
+Immediate maximum a posteriori guess,,full-018,and_or,2,0,1,0 1 2,False,0.0,0.3333333333333333,10
+Early stop,,full-018,and_or,2,4,5,1 2 3,True,0.5,0.5,10
+Bayes-optimal DP,,full-018,and_or,2,0,1,0 1 2,False,0.0,0.3333333333333333,10
+Qwen3-4B direct,gain,full-018,and_or,2,6,7,0 1 2,False,0.0,0.5,10
+Qwen3-4B direct,loss,full-018,and_or,2,6,7,0 2 3,False,0.0,0.5,10
+Immediate maximum a posteriori guess,,full-019,and,2,0,1,1 3,False,0.2,0.2,5
+Early stop,,full-019,and,2,3,4,1 2,True,0.3333333333333333,0.3333333333333333,5
+Bayes-optimal DP,,full-019,and,2,5,6,1 2,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-019,and,2,3,4,1 2,True,1.0,0.3333333333333333,5
+Qwen3-4B direct,loss,full-019,and,2,2,3,1 2,True,1.0,0.3333333333333333,5
+Immediate maximum a posteriori guess,,full-019,and_or,2,0,1,0 1 2,False,0.5,0.5,9
+Early stop,,full-019,and_or,2,4,5,0 1 3,True,1.0,0.6666666666666666,9
+Bayes-optimal DP,,full-019,and_or,2,0,1,0 1 2,False,0.5,0.5,9
+Qwen3-4B direct,gain,full-019,and_or,2,4,5,0 1 2,False,0.0,0.6666666666666666,9
+Qwen3-4B direct,loss,full-019,and_or,2,5,6,1 2 3,False,0.0,0.6666666666666666,9
+Immediate maximum a posteriori guess,,full-020,and,2,0,1,1 2,False,0.3333333333333333,0.3333333333333333,5
+Early stop,,full-020,and,2,4,5,2 3,False,0.5,0.5,5
+Bayes-optimal DP,,full-020,and,2,5,6,1 3,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-020,and,2,5,6,1 2,False,0.0,1.0,5
+Qwen3-4B direct,loss,full-020,and,2,5,6,1 2,False,0.0,1.0,5
+Immediate maximum a posteriori guess,,full-020,and_or,2,0,1,1 2 3,True,0.25,0.25,8
+Early stop,,full-020,and_or,2,5,6,0 2 3,False,0.3333333333333333,0.3333333333333333,8
+Bayes-optimal DP,,full-020,and_or,2,1,2,0 2 3,False,0.0,0.3333333333333333,8
+Qwen3-4B direct,gain,full-020,and_or,2,6,7,0 1 2,False,0.0,0.3333333333333333,8
+Qwen3-4B direct,loss,full-020,and_or,2,6,7,0 1 2,False,0.0,0.3333333333333333,8
+Immediate maximum a posteriori guess,,full-021,and,2,0,1,0 2,False,0.2,0.2,8
+Early stop,,full-021,and,2,2,3,1 3,False,0.2,0.2,8
+Bayes-optimal DP,,full-021,and,2,8,9,0 3,True,1.0,1.0,8
+Qwen3-4B direct,gain,full-021,and,2,4,5,1 2,False,0.0,0.25,8
+Qwen3-4B direct,loss,full-021,and,2,5,6,1 2,False,0.0,0.25,8
+Immediate maximum a posteriori guess,,full-021,and_or,2,0,1,1 2 3,True,0.5,0.375,6
+Early stop,,full-021,and_or,2,4,5,0 1 2,False,0.3333333333333333,0.3333333333333333,6
+Bayes-optimal DP,,full-021,and_or,2,1,2,1 2 3,True,1.0,0.42857142857142855,6
+Qwen3-4B direct,gain,full-021,and_or,2,5,6,1 2 3,True,1.0,0.3333333333333333,6
+Qwen3-4B direct,loss,full-021,and_or,2,5,6,1 2 3,True,1.0,0.3333333333333333,6
+Immediate maximum a posteriori guess,,full-022,and,2,0,1,0 3,False,0.2,0.2,5
+Early stop,,full-022,and,2,3,4,0 1,False,0.3333333333333333,0.3333333333333333,5
+Bayes-optimal DP,,full-022,and,2,5,6,0 2,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-022,and,2,4,5,1 2,False,0.0,0.3333333333333333,5
+Qwen3-4B direct,loss,full-022,and,2,3,4,1 2,False,0.0,0.3333333333333333,5
+Immediate maximum a posteriori guess,,full-022,and_or,2,0,1,1 2 3,True,0.5,0.375,3
+Early stop,,full-022,and_or,2,3,4,1 2 3,True,1.0,1.0,3
+Bayes-optimal DP,,full-022,and_or,2,3,4,1 2 3,True,1.0,1.0,3
+Qwen3-4B direct,gain,full-022,and_or,2,6,7,0 1 2,False,0.0,1.0,3
+Qwen3-4B direct,loss,full-022,and_or,2,6,7,0 2 3,False,0.0,1.0,3
+Immediate maximum a posteriori guess,,full-023,and,2,0,1,0 1,False,0.16666666666666666,0.16666666666666666,5
+Early stop,,full-023,and,2,4,5,0 2,True,0.5,0.5,5
+Bayes-optimal DP,,full-023,and,2,5,6,0 2,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-023,and,2,3,4,1 2,False,0.0,0.5,5
+Qwen3-4B direct,loss,full-023,and,2,3,4,1 2,False,0.0,0.5,5
+Immediate maximum a posteriori guess,,full-023,and_or,2,0,1,1 2 3,False,0.0,0.3333333333333333,8
+Early stop,,full-023,and_or,2,2,3,1 2 3,False,0.0,0.3333333333333333,8
+Bayes-optimal DP,,full-023,and_or,2,0,1,1 2 3,False,0.0,0.3333333333333333,8
+Qwen3-4B direct,gain,full-023,and_or,2,6,7,1 2 3,False,0.0,0.5,8
+Qwen3-4B direct,loss,full-023,and_or,2,6,7,0 1 2,True,1.0,0.5,8
+Immediate maximum a posteriori guess,,full-024,and,2,0,1,1 2,False,0.16666666666666666,0.16666666666666666,3
+Early stop,,full-024,and,2,1,2,0 2,True,0.16666666666666666,0.16666666666666666,3
+Bayes-optimal DP,,full-024,and,2,3,4,0 2,True,1.0,1.0,3
+Qwen3-4B direct,gain,full-024,and,2,4,5,1 2,False,0.0,1.0,3
+Qwen3-4B direct,loss,full-024,and,2,3,4,1 2,False,0.0,1.0,3
+Immediate maximum a posteriori guess,,full-024,and_or,2,0,1,0 2 3,False,0.25,0.25,7
+Early stop,,full-024,and_or,2,3,4,0 1 2,False,0.0,0.3333333333333333,7
+Bayes-optimal DP,,full-024,and_or,2,1,2,0 1 2,False,0.0,0.3333333333333333,7
+Qwen3-4B direct,gain,full-024,and_or,2,6,7,1 2 3,False,0.0,0.3333333333333333,7
+Qwen3-4B direct,loss,full-024,and_or,2,6,7,1 2 3,False,0.0,0.3333333333333333,7
+Immediate maximum a posteriori guess,,full-025,and,2,0,1,1 3,False,0.2,0.2,2
+Early stop,,full-025,and,2,2,3,2 3,True,1.0,1.0,2
+Bayes-optimal DP,,full-025,and,2,2,3,2 3,True,1.0,1.0,2
+Qwen3-4B direct,gain,full-025,and,2,3,4,1 2,False,0.0,1.0,2
+Qwen3-4B direct,loss,full-025,and,2,2,3,1 2,False,0.0,1.0,2
+Immediate maximum a posteriori guess,,full-025,and_or,2,0,1,1 2 3,False,0.0,0.375,2
+Early stop,,full-025,and_or,2,2,3,0 1 3,True,1.0,1.0,2
+Bayes-optimal DP,,full-025,and_or,2,1,2,1 2 3,False,0.0,0.6666666666666666,2
+Qwen3-4B direct,gain,full-025,and_or,2,6,7,0 1 2,False,0.0,1.0,2
+Qwen3-4B direct,loss,full-025,and_or,2,5,6,0 1 2,False,0.0,1.0,2
+Immediate maximum a posteriori guess,,full-026,and,2,0,1,0 3,False,0.3333333333333333,0.3333333333333333,3
+Early stop,,full-026,and,2,3,4,1 3,True,1.0,1.0,3
+Bayes-optimal DP,,full-026,and,2,3,4,1 3,True,1.0,1.0,3
+Qwen3-4B direct,gain,full-026,and,2,3,4,1 2,False,0.0,1.0,3
+Qwen3-4B direct,loss,full-026,and,2,3,4,1 2,False,0.0,1.0,3
+Immediate maximum a posteriori guess,,full-026,and_or,2,0,1,0 1 2,False,0.25,0.25,6
+Early stop,,full-026,and_or,2,4,5,0 2 3,True,1.0,0.6666666666666666,6
+Bayes-optimal DP,,full-026,and_or,2,1,2,0 2 3,True,0.5,0.5,6
+Qwen3-4B direct,gain,full-026,and_or,2,4,5,0 1 2,False,0.0,0.6666666666666666,6
+Qwen3-4B direct,loss,full-026,and_or,2,3,4,0 1 2,False,0.0,0.6666666666666666,6
+Immediate maximum a posteriori guess,,full-027,and,2,0,1,0 3,True,1.0,1.0,0
+Early stop,,full-027,and,2,0,1,0 3,True,1.0,1.0,0
+Bayes-optimal DP,,full-027,and,2,0,1,0 3,True,1.0,1.0,0
+Qwen3-4B direct,gain,full-027,and,2,3,4,1 3,False,0.0,1.0,0
+Qwen3-4B direct,loss,full-027,and,2,3,4,1 3,False,0.0,1.0,0
+Immediate maximum a posteriori guess,,full-027,and_or,2,0,1,0 1 3,True,0.5,0.375,7
+Early stop,,full-027,and_or,2,5,6,0 1 3,True,1.0,0.6666666666666666,7
+Bayes-optimal DP,,full-027,and_or,2,2,3,0 1 3,True,1.0,0.6,7
+Qwen3-4B direct,gain,full-027,and_or,2,5,6,0 1 2,False,0.0,0.6666666666666666,7
+Qwen3-4B direct,loss,full-027,and_or,2,5,6,1 2 3,False,0.0,0.6666666666666666,7
+Immediate maximum a posteriori guess,,full-028,and,2,0,1,0 2,True,0.16666666666666666,0.16666666666666666,8
+Early stop,,full-028,and,2,1,2,1 2,False,0.16666666666666666,0.16666666666666666,8
+Bayes-optimal DP,,full-028,and,2,8,9,0 2,True,1.0,1.0,8
+Qwen3-4B direct,gain,full-028,and,2,5,6,1 2,False,0.0,0.3333333333333333,8
+Qwen3-4B direct,loss,full-028,and,2,6,7,1 2,False,0.0,0.3333333333333333,8
+Immediate maximum a posteriori guess,,full-028,and_or,2,0,1,0 1 3,False,0.25,0.25,4
+Early stop,,full-028,and_or,2,4,5,0 2 3,True,1.0,1.0,4
+Bayes-optimal DP,,full-028,and_or,2,1,2,0 1 2,False,0.0,0.3333333333333333,4
+Qwen3-4B direct,gain,full-028,and_or,2,6,7,0 1 2,False,0.0,1.0,4
+Qwen3-4B direct,loss,full-028,and_or,2,6,7,0 2 3,True,1.0,1.0,4
+Immediate maximum a posteriori guess,,full-029,and,2,0,1,1 2,True,1.0,1.0,0
+Early stop,,full-029,and,2,0,1,1 2,True,1.0,1.0,0
+Bayes-optimal DP,,full-029,and,2,0,1,1 2,True,1.0,1.0,0
+Qwen3-4B direct,gain,full-029,and,2,4,5,1 2,True,1.0,1.0,0
+Qwen3-4B direct,loss,full-029,and,2,2,3,1 2,True,1.0,1.0,0
+Immediate maximum a posteriori guess,,full-029,and_or,2,0,1,1 2 3,False,0.5,0.375,8
+Early stop,,full-029,and_or,2,3,4,0 1 2,True,0.3333333333333333,0.3333333333333333,8
+Bayes-optimal DP,,full-029,and_or,2,8,9,0 1 2,True,1.0,1.0,8
+Qwen3-4B direct,gain,full-029,and_or,2,5,6,0 1 2,True,1.0,0.3333333333333333,8
+Qwen3-4B direct,loss,full-029,and_or,2,5,6,0 1 2,True,1.0,0.3333333333333333,8
+Immediate maximum a posteriori guess,,full-030,and,2,0,1,1 3,False,0.2,0.2,4
+Early stop,,full-030,and,2,2,3,1 2,True,0.2,0.2,4
+Bayes-optimal DP,,full-030,and,2,4,5,1 2,True,1.0,1.0,4
+Qwen3-4B direct,gain,full-030,and,2,4,5,1 2,True,1.0,1.0,4
+Qwen3-4B direct,loss,full-030,and,2,4,5,1 2,True,1.0,1.0,4
+Immediate maximum a posteriori guess,,full-030,and_or,2,0,1,1 2 3,True,0.5,0.5,5
+Early stop,,full-030,and_or,2,2,3,0 1 2,False,0.5,0.5,5
+Bayes-optimal DP,,full-030,and_or,2,0,1,1 2 3,True,0.5,0.5,5
+Qwen3-4B direct,gain,full-030,and_or,2,6,7,1 2 3,True,1.0,1.0,5
+Qwen3-4B direct,loss,full-030,and_or,2,6,7,1 2 3,True,1.0,1.0,5
+Immediate maximum a posteriori guess,,full-031,and,2,0,1,1 3,False,0.16666666666666666,0.16666666666666666,6
+Early stop,,full-031,and,2,1,2,0 1,False,0.16666666666666666,0.16666666666666666,6
+Bayes-optimal DP,,full-031,and,2,6,7,0 2,True,1.0,1.0,6
+Qwen3-4B direct,gain,full-031,and,2,4,5,1 2,False,0.0,0.5,6
+Qwen3-4B direct,loss,full-031,and,2,4,5,1 2,False,0.0,0.5,6
+Immediate maximum a posteriori guess,,full-031,and_or,2,0,1,1 2 3,False,0.25,0.25,5
+Early stop,,full-031,and_or,2,5,6,0 1 2,True,1.0,1.0,5
+Bayes-optimal DP,,full-031,and_or,2,5,6,0 1 2,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-031,and_or,2,6,7,1 2 3,False,0.0,1.0,5
+Qwen3-4B direct,loss,full-031,and_or,2,6,7,1 2 3,False,0.0,1.0,5
+Immediate maximum a posteriori guess,,full-032,and,2,0,1,1 3,True,0.2,0.2,5
+Early stop,,full-032,and,2,5,6,1 3,True,1.0,1.0,5
+Bayes-optimal DP,,full-032,and,2,5,6,1 3,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-032,and,2,4,5,1 3,True,1.0,0.5,5
+Qwen3-4B direct,loss,full-032,and,2,4,5,1 3,True,1.0,0.5,5
+Immediate maximum a posteriori guess,,full-032,and_or,2,0,1,0 2 3,True,0.5,0.375,2
+Early stop,,full-032,and_or,2,2,3,0 2 3,True,1.0,1.0,2
+Bayes-optimal DP,,full-032,and_or,2,2,3,0 2 3,True,1.0,1.0,2
+Qwen3-4B direct,gain,full-032,and_or,2,6,7,1 2 3,False,0.0,1.0,2
+Qwen3-4B direct,loss,full-032,and_or,2,6,7,0 1 2,False,0.0,1.0,2
+Immediate maximum a posteriori guess,,full-033,and,2,0,1,0 3,True,0.16666666666666666,0.16666666666666666,4
+Early stop,,full-033,and,2,4,5,0 3,True,1.0,1.0,4
+Bayes-optimal DP,,full-033,and,2,4,5,0 3,True,1.0,1.0,4
+Qwen3-4B direct,gain,full-033,and,2,5,6,1 2,False,0.0,1.0,4
+Qwen3-4B direct,loss,full-033,and,2,3,4,1 2,False,0.0,0.5,4
+Immediate maximum a posteriori guess,,full-033,and_or,2,0,1,0 1 3,False,0.0,0.3333333333333333,5
+Early stop,,full-033,and_or,2,5,6,0 2 3,True,1.0,1.0,5
+Bayes-optimal DP,,full-033,and_or,2,0,1,0 1 3,False,0.0,0.3333333333333333,5
+Qwen3-4B direct,gain,full-033,and_or,2,5,6,1 2 3,False,0.0,1.0,5
+Qwen3-4B direct,loss,full-033,and_or,2,5,6,1 2 3,False,0.0,1.0,5
+Immediate maximum a posteriori guess,,full-034,and,2,0,1,2 3,True,0.3333333333333333,0.3333333333333333,3
+Early stop,,full-034,and,2,2,3,1 3,False,0.3333333333333333,0.3333333333333333,3
+Bayes-optimal DP,,full-034,and,2,3,4,2 3,True,1.0,1.0,3
+Qwen3-4B direct,gain,full-034,and,2,4,5,1 2,False,0.0,1.0,3
+Qwen3-4B direct,loss,full-034,and,2,5,6,1 2,False,0.0,1.0,3
+Immediate maximum a posteriori guess,,full-034,and_or,2,0,1,0 1 3,False,0.25,0.25,9
+Early stop,,full-034,and_or,2,1,2,0 1 2,False,0.25,0.25,9
+Bayes-optimal DP,,full-034,and_or,2,9,10,1 2 3,True,1.0,1.0,9
+Qwen3-4B direct,gain,full-034,and_or,2,4,5,0 1 2,False,0.0,0.3333333333333333,9
+Qwen3-4B direct,loss,full-034,and_or,2,6,7,1 2 3,True,1.0,0.3333333333333333,9
+Immediate maximum a posteriori guess,,full-035,and,2,0,1,1 3,False,0.16666666666666666,0.16666666666666666,6
+Early stop,,full-035,and,2,3,4,1 2,True,0.3333333333333333,0.3333333333333333,6
+Bayes-optimal DP,,full-035,and,2,6,7,1 2,True,1.0,1.0,6
+Qwen3-4B direct,gain,full-035,and,2,3,4,1 2,True,1.0,0.3333333333333333,6
+Qwen3-4B direct,loss,full-035,and,2,2,3,1 2,True,1.0,0.3333333333333333,6
+Immediate maximum a posteriori guess,,full-035,and_or,2,0,1,0 2 3,False,0.25,0.25,7
+Early stop,,full-035,and_or,2,1,2,1 2 3,False,0.25,0.25,7
+Bayes-optimal DP,,full-035,and_or,2,7,8,0 1 2,True,1.0,1.0,7
+Qwen3-4B direct,gain,full-035,and_or,2,6,7,0 1 2,True,1.0,0.5,7
+Qwen3-4B direct,loss,full-035,and_or,2,6,7,0 1 2,True,1.0,0.5,7
+Immediate maximum a posteriori guess,,full-036,and,2,0,1,0 3,False,0.16666666666666666,0.16666666666666666,8
+Early stop,,full-036,and,2,4,5,0 2,False,0.3333333333333333,0.3333333333333333,8
+Bayes-optimal DP,,full-036,and,2,8,9,0 1,True,1.0,1.0,8
+Qwen3-4B direct,gain,full-036,and,2,4,5,1 2,False,0.0,0.3333333333333333,8
+Qwen3-4B direct,loss,full-036,and,2,3,4,1 2,False,0.0,0.3333333333333333,8
+Immediate maximum a posteriori guess,,full-036,and_or,2,0,1,0 2 3,False,0.3333333333333333,0.3333333333333333,1
+Early stop,,full-036,and_or,2,1,2,0 1 3,True,1.0,1.0,1
+Bayes-optimal DP,,full-036,and_or,2,0,1,0 2 3,False,0.3333333333333333,0.3333333333333333,1
+Qwen3-4B direct,gain,full-036,and_or,2,6,7,0 1 2,False,0.0,1.0,1
+Qwen3-4B direct,loss,full-036,and_or,2,6,7,0 1 2,False,0.0,1.0,1
+Immediate maximum a posteriori guess,,full-037,and,2,0,1,2 3,True,0.3333333333333333,0.3333333333333333,3
+Early stop,,full-037,and,2,2,3,2 3,True,0.3333333333333333,0.3333333333333333,3
+Bayes-optimal DP,,full-037,and,2,3,4,2 3,True,1.0,1.0,3
+Qwen3-4B direct,gain,full-037,and,2,4,5,1 2,False,0.0,1.0,3
+Qwen3-4B direct,loss,full-037,and,2,4,5,1 2,False,0.0,1.0,3
+Immediate maximum a posteriori guess,,full-037,and_or,2,0,1,1 2 3,True,0.25,0.25,8
+Early stop,,full-037,and_or,2,5,6,1 2 3,True,1.0,0.6,8
+Bayes-optimal DP,,full-037,and_or,2,3,4,1 2 3,True,1.0,0.6,8
+Qwen3-4B direct,gain,full-037,and_or,2,6,7,0 1 2,False,0.0,0.6666666666666666,8
+Qwen3-4B direct,loss,full-037,and_or,2,3,4,0 1 2,False,0.0,0.6,8
+Immediate maximum a posteriori guess,,full-038,and,2,0,1,1 2,False,0.16666666666666666,0.16666666666666666,6
+Early stop,,full-038,and,2,6,7,0 1,True,1.0,1.0,6
+Bayes-optimal DP,,full-038,and,2,6,7,0 1,True,1.0,1.0,6
+Qwen3-4B direct,gain,full-038,and,2,3,4,1 2,False,0.0,0.25,6
+Qwen3-4B direct,loss,full-038,and,2,2,3,1 2,False,0.0,0.2,6
+Immediate maximum a posteriori guess,,full-038,and_or,2,0,1,0 1 2,False,0.25,0.25,7
+Early stop,,full-038,and_or,2,5,6,1 2 3,True,1.0,0.5,7
+Bayes-optimal DP,,full-038,and_or,2,2,3,0 2 3,False,0.0,0.42857142857142855,7
+Qwen3-4B direct,gain,full-038,and_or,2,4,5,0 1 2,False,0.0,0.5,7
+Qwen3-4B direct,loss,full-038,and_or,2,5,6,1 2 3,True,1.0,0.5,7
+Immediate maximum a posteriori guess,,full-039,and,2,0,1,1 3,False,0.16666666666666666,0.16666666666666666,6
+Early stop,,full-039,and,2,1,2,0 2,False,0.16666666666666666,0.16666666666666666,6
+Bayes-optimal DP,,full-039,and,2,6,7,0 3,True,1.0,1.0,6
+Qwen3-4B direct,gain,full-039,and,2,5,6,1 2,False,0.0,0.5,6
+Qwen3-4B direct,loss,full-039,and,2,4,5,1 2,False,0.0,0.25,6
+Immediate maximum a posteriori guess,,full-039,and_or,2,0,1,1 2 3,False,0.25,0.25,4
+Early stop,,full-039,and_or,2,4,5,0 1 2,True,1.0,1.0,4
+Bayes-optimal DP,,full-039,and_or,2,1,2,0 1 2,True,1.0,0.3333333333333333,4
+Qwen3-4B direct,gain,full-039,and_or,2,5,6,1 2 3,False,0.0,1.0,4
+Qwen3-4B direct,loss,full-039,and_or,2,5,6,1 2 3,False,0.0,1.0,4
+Immediate maximum a posteriori guess,,full-040,and,2,0,1,1 3,False,0.16666666666666666,0.16666666666666666,6
+Early stop,,full-040,and,2,4,5,0 3,True,0.5,0.5,6
+Bayes-optimal DP,,full-040,and,2,6,7,0 3,True,1.0,1.0,6
+Qwen3-4B direct,gain,full-040,and,2,4,5,1 3,False,0.0,0.5,6
+Qwen3-4B direct,loss,full-040,and,2,3,4,1 2,False,0.0,0.5,6
+Immediate maximum a posteriori guess,,full-040,and_or,2,0,1,1 2 3,False,0.0,0.3333333333333333,3
+Early stop,,full-040,and_or,2,3,4,0 2 3,True,1.0,1.0,3
+Bayes-optimal DP,,full-040,and_or,2,0,1,1 2 3,False,0.0,0.3333333333333333,3
+Qwen3-4B direct,gain,full-040,and_or,2,5,6,1 2 3,False,0.0,1.0,3
+Qwen3-4B direct,loss,full-040,and_or,2,6,7,1 2 3,False,0.0,1.0,3
+Immediate maximum a posteriori guess,,full-041,and,2,0,1,2 3,False,0.16666666666666666,0.16666666666666666,5
+Early stop,,full-041,and,2,5,6,1 3,True,1.0,1.0,5
+Bayes-optimal DP,,full-041,and,2,5,6,1 3,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-041,and,2,5,6,1 3,True,1.0,1.0,5
+Qwen3-4B direct,loss,full-041,and,2,3,4,1 3,True,1.0,0.25,5
+Immediate maximum a posteriori guess,,full-041,and_or,2,0,1,1 2 3,True,0.25,0.25,7
+Early stop,,full-041,and_or,2,3,4,0 1 2,False,0.5,0.5,7
+Bayes-optimal DP,,full-041,and_or,2,1,2,0 1 2,False,0.5,0.5,7
+Qwen3-4B direct,gain,full-041,and_or,2,6,7,1 2 3,True,1.0,0.5,7
+Qwen3-4B direct,loss,full-041,and_or,2,3,4,1 2 3,True,1.0,0.5,7
+Immediate maximum a posteriori guess,,full-042,and,2,0,1,2 3,False,0.2,0.2,9
+Early stop,,full-042,and,2,2,3,0 1,True,0.2,0.2,9
+Bayes-optimal DP,,full-042,and,2,9,10,0 1,True,1.0,1.0,9
+Qwen3-4B direct,gain,full-042,and,2,3,4,1 3,False,0.0,0.2,9
+Qwen3-4B direct,loss,full-042,and,2,3,4,1 3,False,0.0,0.2,9
+Immediate maximum a posteriori guess,,full-042,and_or,2,0,1,0 1 3,False,0.5,0.375,8
+Early stop,,full-042,and_or,2,3,4,0 2 3,True,0.5,0.4,8
+Bayes-optimal DP,,full-042,and_or,2,8,9,0 2 3,True,1.0,1.0,8
+Qwen3-4B direct,gain,full-042,and_or,2,3,4,0 1 2,False,0.0,0.4,8
+Qwen3-4B direct,loss,full-042,and_or,2,3,4,0 1 3,False,0.0,0.4,8
+Immediate maximum a posteriori guess,,full-043,and,2,0,1,0 2,False,0.16666666666666666,0.16666666666666666,1
+Early stop,,full-043,and,2,1,2,1 3,True,1.0,1.0,1
+Bayes-optimal DP,,full-043,and,2,1,2,1 3,True,1.0,1.0,1
+Qwen3-4B direct,gain,full-043,and,2,3,4,1 2,False,0.0,1.0,1
+Qwen3-4B direct,loss,full-043,and,2,3,4,1 2,False,0.0,1.0,1
+Immediate maximum a posteriori guess,,full-043,and_or,2,0,1,0 1 2,True,1.0,0.3333333333333333,12
+Early stop,,full-043,and_or,2,3,4,0 2 3,False,0.5,0.5,12
+Bayes-optimal DP,,full-043,and_or,2,0,1,0 1 2,True,1.0,0.3333333333333333,12
+Qwen3-4B direct,gain,full-043,and_or,2,5,6,1 2 3,False,0.0,0.5,12
+Qwen3-4B direct,loss,full-043,and_or,2,6,7,1 2 3,False,0.0,0.5,12
+Immediate maximum a posteriori guess,,full-044,and,2,0,1,0 2,False,0.16666666666666666,0.16666666666666666,8
+Early stop,,full-044,and,2,7,8,2 3,False,0.5,0.5,8
+Bayes-optimal DP,,full-044,and,2,8,9,0 3,True,1.0,1.0,8
+Qwen3-4B direct,gain,full-044,and,2,4,5,1 2,False,0.0,0.3333333333333333,8
+Qwen3-4B direct,loss,full-044,and,2,5,6,1 2,False,0.0,0.5,8
+Immediate maximum a posteriori guess,,full-044,and_or,2,0,1,0 2 3,False,0.0,0.3333333333333333,9
+Early stop,,full-044,and_or,2,3,4,0 1 3,True,0.5,0.5,9
+Bayes-optimal DP,,full-044,and_or,2,0,1,0 2 3,False,0.0,0.3333333333333333,9
+Qwen3-4B direct,gain,full-044,and_or,2,6,7,1 2 3,False,0.0,0.5,9
+Qwen3-4B direct,loss,full-044,and_or,2,6,7,0 1 2,False,0.0,0.5,9
+Immediate maximum a posteriori guess,,full-045,and,2,0,1,1 3,False,0.16666666666666666,0.16666666666666666,4
+Early stop,,full-045,and,2,4,5,0 1,True,1.0,1.0,4
+Bayes-optimal DP,,full-045,and,2,4,5,0 1,True,1.0,1.0,4
+Qwen3-4B direct,gain,full-045,and,2,3,4,1 2,False,0.0,0.5,4
+Qwen3-4B direct,loss,full-045,and,2,2,3,1 2,False,0.0,0.5,4
+Immediate maximum a posteriori guess,,full-045,and_or,2,0,1,1 2 3,False,0.0,0.3333333333333333,8
+Early stop,,full-045,and_or,2,2,3,1 2 3,False,0.0,0.3333333333333333,8
+Bayes-optimal DP,,full-045,and_or,2,0,1,1 2 3,False,0.0,0.3333333333333333,8
+Qwen3-4B direct,gain,full-045,and_or,2,5,6,1 2 3,False,0.0,0.6666666666666666,8
+Qwen3-4B direct,loss,full-045,and_or,2,6,7,1 2 3,False,0.0,0.5,8
+Immediate maximum a posteriori guess,,full-046,and,2,0,1,1 3,False,0.16666666666666666,0.16666666666666666,5
+Early stop,,full-046,and,2,5,6,0 1,True,1.0,1.0,5
+Bayes-optimal DP,,full-046,and,2,5,6,0 1,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-046,and,2,4,5,1 2,False,0.0,0.5,5
+Qwen3-4B direct,loss,full-046,and,2,5,6,1 2,False,0.0,1.0,5
+Immediate maximum a posteriori guess,,full-046,and_or,2,0,1,0 2 3,True,0.3333333333333333,0.3333333333333333,8
+Early stop,,full-046,and_or,2,3,4,0 1 2,False,0.5,0.5,8
+Bayes-optimal DP,,full-046,and_or,2,0,1,0 2 3,True,0.3333333333333333,0.3333333333333333,8
+Qwen3-4B direct,gain,full-046,and_or,2,6,7,0 1 2,False,0.0,0.5,8
+Qwen3-4B direct,loss,full-046,and_or,2,6,7,0 1 2,False,0.0,0.5,8
+Immediate maximum a posteriori guess,,full-047,and,2,0,1,0 1,False,0.16666666666666666,0.16666666666666666,8
+Early stop,,full-047,and,2,4,5,0 3,False,0.5,0.5,8
+Bayes-optimal DP,,full-047,and,2,8,9,0 2,True,1.0,1.0,8
+Qwen3-4B direct,gain,full-047,and,2,3,4,1 2,False,0.0,0.5,8
+Qwen3-4B direct,loss,full-047,and,2,3,4,1 2,False,0.0,0.5,8
+Immediate maximum a posteriori guess,,full-047,and_or,2,0,1,0 1 2,True,0.25,0.25,7
+Early stop,,full-047,and_or,2,1,2,0 1 3,False,0.25,0.25,7
+Bayes-optimal DP,,full-047,and_or,2,7,8,0 1 2,True,1.0,1.0,7
+Qwen3-4B direct,gain,full-047,and_or,2,4,5,0 1 2,True,1.0,0.42857142857142855,7
+Qwen3-4B direct,loss,full-047,and_or,2,3,4,0 1 2,True,1.0,0.375,7
+Immediate maximum a posteriori guess,,full-048,and,2,0,1,2 3,False,0.2,0.2,3
+Early stop,,full-048,and,2,3,4,1 2,True,1.0,1.0,3
+Bayes-optimal DP,,full-048,and,2,3,4,1 2,True,1.0,1.0,3
+Qwen3-4B direct,gain,full-048,and,2,3,4,1 3,False,0.0,1.0,3
+Qwen3-4B direct,loss,full-048,and,2,3,4,1 3,False,0.0,1.0,3
+Immediate maximum a posteriori guess,,full-048,and_or,2,0,1,1 2 3,True,0.5,0.5,7
+Early stop,,full-048,and_or,2,2,3,1 2 3,True,0.5,0.5,7
+Bayes-optimal DP,,full-048,and_or,2,0,1,1 2 3,True,0.5,0.5,7
+Qwen3-4B direct,gain,full-048,and_or,2,6,7,1 2 3,True,1.0,0.5,7
+Qwen3-4B direct,loss,full-048,and_or,2,3,4,1 2 3,True,1.0,0.5,7
+Immediate maximum a posteriori guess,,full-049,and,2,0,1,2 3,True,0.2,0.2,2
+Early stop,,full-049,and,2,2,3,2 3,True,1.0,1.0,2
+Bayes-optimal DP,,full-049,and,2,2,3,2 3,True,1.0,1.0,2
+Qwen3-4B direct,gain,full-049,and,2,4,5,1 2,False,0.0,1.0,2
+Qwen3-4B direct,loss,full-049,and,2,2,3,1 2,False,0.0,1.0,2
+Immediate maximum a posteriori guess,,full-049,and_or,2,0,1,1 2 3,False,0.5,0.375,13
+Early stop,,full-049,and_or,2,2,3,1 2 3,False,0.5,0.375,13
+Bayes-optimal DP,,full-049,and_or,2,13,14,0 1 2,True,1.0,1.0,13
+Qwen3-4B direct,gain,full-049,and_or,2,6,7,0 1 2,True,1.0,0.5,13
+Qwen3-4B direct,loss,full-049,and_or,2,6,7,1 2 3,False,0.0,0.5,13
+Immediate maximum a posteriori guess,,full-050,and,2,0,1,0 3,False,0.16666666666666666,0.16666666666666666,7
+Early stop,,full-050,and,2,3,4,2 3,True,0.3333333333333333,0.3333333333333333,7
+Bayes-optimal DP,,full-050,and,2,7,8,2 3,True,1.0,1.0,7
+Qwen3-4B direct,gain,full-050,and,2,5,6,1 2,False,0.0,0.3333333333333333,7
+Qwen3-4B direct,loss,full-050,and,2,3,4,1 2,False,0.0,0.3333333333333333,7
+Immediate maximum a posteriori guess,,full-050,and_or,2,0,1,0 1 3,False,0.25,0.25,12
+Early stop,,full-050,and_or,2,1,2,0 2 3,True,0.25,0.25,12
+Bayes-optimal DP,,full-050,and_or,2,12,13,0 2 3,True,1.0,1.0,12
+Qwen3-4B direct,gain,full-050,and_or,2,6,7,1 2 3,False,0.0,0.3333333333333333,12
+Qwen3-4B direct,loss,full-050,and_or,2,6,7,1 2 3,False,0.0,0.3333333333333333,12
+Immediate maximum a posteriori guess,,full-051,and,2,0,1,0 3,False,0.16666666666666666,0.16666666666666666,11
+Early stop,,full-051,and,2,3,4,0 1,False,0.3333333333333333,0.3333333333333333,11
+Bayes-optimal DP,,full-051,and,2,11,12,0 2,True,1.0,1.0,11
+Qwen3-4B direct,gain,full-051,and,2,2,3,1 2,False,0.0,0.3333333333333333,11
+Qwen3-4B direct,loss,full-051,and,2,2,3,1 2,False,0.0,0.3333333333333333,11
+Immediate maximum a posteriori guess,,full-051,and_or,2,0,1,0 1 3,False,0.25,0.25,14
+Early stop,,full-051,and_or,2,1,2,0 1 2,False,0.25,0.25,14
+Bayes-optimal DP,,full-051,and_or,2,14,15,0 2 3,True,1.0,1.0,14
+Qwen3-4B direct,gain,full-051,and_or,2,4,5,0 1 2,False,0.0,0.5,14
+Qwen3-4B direct,loss,full-051,and_or,2,5,6,0 1 2,False,0.0,0.5,14
+Immediate maximum a posteriori guess,,full-052,and,2,0,1,2 3,False,0.16666666666666666,0.16666666666666666,7
+Early stop,,full-052,and,2,3,4,1 3,False,0.2,0.2,7
+Bayes-optimal DP,,full-052,and,2,7,8,0 1,True,1.0,1.0,7
+Qwen3-4B direct,gain,full-052,and,2,4,5,1 2,False,0.0,0.25,7
+Qwen3-4B direct,loss,full-052,and,2,5,6,1 2,False,0.0,0.3333333333333333,7
+Immediate maximum a posteriori guess,,full-052,and_or,2,0,1,0 1 3,False,0.0,0.3333333333333333,4
+Early stop,,full-052,and_or,2,3,4,0 1 3,False,0.5,0.5,4
+Bayes-optimal DP,,full-052,and_or,2,0,1,0 1 3,False,0.0,0.3333333333333333,4
+Qwen3-4B direct,gain,full-052,and_or,2,6,7,1 2 3,False,0.0,1.0,4
+Qwen3-4B direct,loss,full-052,and_or,2,6,7,1 2 3,False,0.0,1.0,4
+Immediate maximum a posteriori guess,,full-053,and,2,0,1,1 3,True,0.2,0.2,8
+Early stop,,full-053,and,2,6,7,1 3,True,0.5,0.5,8
+Bayes-optimal DP,,full-053,and,2,8,9,1 3,True,1.0,1.0,8
+Qwen3-4B direct,gain,full-053,and,2,4,5,1 2,False,0.0,0.5,8
+Qwen3-4B direct,loss,full-053,and,2,4,5,1 2,False,0.0,0.5,8
+Immediate maximum a posteriori guess,,full-053,and_or,2,0,1,0 1 2,False,0.0,0.375,2
+Early stop,,full-053,and_or,2,2,3,0 1 3,True,1.0,1.0,2
+Bayes-optimal DP,,full-053,and_or,2,1,2,1 2 3,False,0.0,0.6666666666666666,2
+Qwen3-4B direct,gain,full-053,and_or,2,6,7,0 1 2,False,0.0,1.0,2
+Qwen3-4B direct,loss,full-053,and_or,2,5,6,0 1 2,False,0.0,1.0,2
+Immediate maximum a posteriori guess,,full-054,and,2,0,1,1 2,False,0.2,0.2,2
+Early stop,,full-054,and,2,2,3,2 3,True,1.0,1.0,2
+Bayes-optimal DP,,full-054,and,2,2,3,2 3,True,1.0,1.0,2
+Qwen3-4B direct,gain,full-054,and,2,3,4,1 2,False,0.0,1.0,2
+Qwen3-4B direct,loss,full-054,and,2,3,4,1 2,False,0.0,1.0,2
+Immediate maximum a posteriori guess,,full-054,and_or,2,0,1,0 1 3,False,0.5,0.375,7
+Early stop,,full-054,and_or,2,4,5,0 2 3,True,1.0,0.6,7
+Bayes-optimal DP,,full-054,and_or,2,2,3,0 2 3,True,1.0,0.6,7
+Qwen3-4B direct,gain,full-054,and_or,2,6,7,0 1 2,False,0.0,0.6666666666666666,7
+Qwen3-4B direct,loss,full-054,and_or,2,6,7,0 2 3,True,1.0,0.6666666666666666,7
+Immediate maximum a posteriori guess,,full-055,and,2,0,1,2 3,False,0.16666666666666666,0.16666666666666666,6
+Early stop,,full-055,and,2,3,4,0 2,False,0.3333333333333333,0.3333333333333333,6
+Bayes-optimal DP,,full-055,and,2,6,7,0 1,True,1.0,1.0,6
+Qwen3-4B direct,gain,full-055,and,2,4,5,1 2,False,0.0,0.3333333333333333,6
+Qwen3-4B direct,loss,full-055,and,2,3,4,1 2,False,0.0,0.3333333333333333,6
+Immediate maximum a posteriori guess,,full-055,and_or,2,0,1,0 2 3,False,0.0,0.3333333333333333,6
+Early stop,,full-055,and_or,2,2,3,0 2 3,False,0.0,0.3333333333333333,6
+Bayes-optimal DP,,full-055,and_or,2,0,1,0 2 3,False,0.0,0.3333333333333333,6
+Qwen3-4B direct,gain,full-055,and_or,2,5,6,1 2 3,False,0.0,0.3333333333333333,6
+Qwen3-4B direct,loss,full-055,and_or,2,5,6,1 2 3,False,0.0,0.3333333333333333,6
+Immediate maximum a posteriori guess,,full-056,and,2,0,1,1 2,False,0.16666666666666666,0.16666666666666666,6
+Early stop,,full-056,and,2,3,4,1 3,False,0.3333333333333333,0.3333333333333333,6
+Bayes-optimal DP,,full-056,and,2,6,7,2 3,True,1.0,1.0,6
+Qwen3-4B direct,gain,full-056,and,2,3,4,1 2,False,0.0,0.3333333333333333,6
+Qwen3-4B direct,loss,full-056,and,2,3,4,1 2,False,0.0,0.3333333333333333,6
+Immediate maximum a posteriori guess,,full-056,and_or,2,0,1,0 1 3,True,0.25,0.25,6
+Early stop,,full-056,and_or,2,1,2,0 1 3,True,0.25,0.25,6
+Bayes-optimal DP,,full-056,and_or,2,6,7,0 1 3,True,1.0,1.0,6
+Qwen3-4B direct,gain,full-056,and_or,2,5,6,0 1 2,False,0.0,0.5,6
+Qwen3-4B direct,loss,full-056,and_or,2,5,6,0 1 2,False,0.0,0.5,6
+Immediate maximum a posteriori guess,,full-057,and,2,0,1,1 3,True,1.0,1.0,0
+Early stop,,full-057,and,2,0,1,1 3,True,1.0,1.0,0
+Bayes-optimal DP,,full-057,and,2,0,1,1 3,True,1.0,1.0,0
+Qwen3-4B direct,gain,full-057,and,2,3,4,1 3,True,1.0,1.0,0
+Qwen3-4B direct,loss,full-057,and,2,3,4,1 3,True,1.0,1.0,0
+Immediate maximum a posteriori guess,,full-057,and_or,2,0,1,0 1 3,False,0.0,0.375,6
+Early stop,,full-057,and_or,2,6,7,0 2 3,True,1.0,1.0,6
+Bayes-optimal DP,,full-057,and_or,2,2,3,1 2 3,False,0.0,0.42857142857142855,6
+Qwen3-4B direct,gain,full-057,and_or,2,6,7,1 2 3,False,0.0,1.0,6
+Qwen3-4B direct,loss,full-057,and_or,2,5,6,1 2 3,False,0.0,0.5,6
+Immediate maximum a posteriori guess,,full-058,and,2,0,1,2 3,False,0.2,0.2,2
+Early stop,,full-058,and,2,2,3,1 2,True,1.0,1.0,2
+Bayes-optimal DP,,full-058,and,2,2,3,1 2,True,1.0,1.0,2
+Qwen3-4B direct,gain,full-058,and,2,3,4,1 2,True,1.0,1.0,2
+Qwen3-4B direct,loss,full-058,and,2,2,3,1 2,True,1.0,1.0,2
+Immediate maximum a posteriori guess,,full-058,and_or,2,0,1,0 1 3,False,0.5,0.375,9
+Early stop,,full-058,and_or,2,4,5,1 2 3,True,1.0,0.6,9
+Bayes-optimal DP,,full-058,and_or,2,2,3,1 2 3,True,1.0,0.6,9
+Qwen3-4B direct,gain,full-058,and_or,2,6,7,0 1 2,False,0.0,0.3333333333333333,9
+Qwen3-4B direct,loss,full-058,and_or,2,5,6,0 1 2,False,0.0,0.3333333333333333,9
+Immediate maximum a posteriori guess,,full-059,and,2,0,1,1 2,False,0.16666666666666666,0.16666666666666666,1
+Early stop,,full-059,and,2,1,2,0 2,True,1.0,1.0,1
+Bayes-optimal DP,,full-059,and,2,1,2,0 2,True,1.0,1.0,1
+Qwen3-4B direct,gain,full-059,and,2,3,4,1 2,False,0.0,1.0,1
+Qwen3-4B direct,loss,full-059,and,2,3,4,1 2,False,0.0,1.0,1
+Immediate maximum a posteriori guess,,full-059,and_or,2,0,1,1 2 3,False,0.25,0.25,5
+Early stop,,full-059,and_or,2,5,6,0 1 2,True,1.0,1.0,5
+Bayes-optimal DP,,full-059,and_or,2,5,6,0 1 2,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-059,and_or,2,5,6,1 2 3,False,0.0,1.0,5
+Qwen3-4B direct,loss,full-059,and_or,2,5,6,1 2 3,False,0.0,1.0,5
+Immediate maximum a posteriori guess,,full-060,and,2,0,1,2 3,False,0.2,0.2,2
+Early stop,,full-060,and,2,2,3,0 1,True,1.0,1.0,2
+Bayes-optimal DP,,full-060,and,2,2,3,0 1,True,1.0,1.0,2
+Qwen3-4B direct,gain,full-060,and,2,3,4,1 3,False,0.0,1.0,2
+Qwen3-4B direct,loss,full-060,and,2,4,5,1 3,False,0.0,1.0,2
+Immediate maximum a posteriori guess,,full-060,and_or,2,0,1,0 2 3,False,0.0,0.375,11
+Early stop,,full-060,and_or,2,2,3,0 1 3,False,0.0,0.375,11
+Bayes-optimal DP,,full-060,and_or,2,11,12,1 2 3,True,1.0,1.0,11
+Qwen3-4B direct,gain,full-060,and_or,2,4,5,0 1 2,False,0.0,0.3333333333333333,11
+Qwen3-4B direct,loss,full-060,and_or,2,5,6,1 2 3,True,1.0,0.3333333333333333,11
+Immediate maximum a posteriori guess,,full-061,and,2,0,1,0 2,True,0.3333333333333333,0.3333333333333333,2
+Early stop,,full-061,and,2,2,3,0 2,True,1.0,1.0,2
+Bayes-optimal DP,,full-061,and,2,2,3,0 2,True,1.0,1.0,2
+Qwen3-4B direct,gain,full-061,and,2,4,5,1 2,False,0.0,1.0,2
+Qwen3-4B direct,loss,full-061,and,2,4,5,1 2,False,0.0,1.0,2
+Immediate maximum a posteriori guess,,full-061,and_or,2,0,1,0 2 3,True,0.25,0.25,2
+Early stop,,full-061,and_or,2,2,3,0 2 3,True,1.0,1.0,2
+Bayes-optimal DP,,full-061,and_or,2,2,3,0 2 3,True,1.0,1.0,2
+Qwen3-4B direct,gain,full-061,and_or,2,5,6,0 1 2,False,0.0,1.0,2
+Qwen3-4B direct,loss,full-061,and_or,2,6,7,0 1 2,False,0.0,1.0,2
+Immediate maximum a posteriori guess,,full-062,and,2,0,1,0 3,False,0.2,0.2,4
+Early stop,,full-062,and,2,4,5,1 3,True,1.0,1.0,4
+Bayes-optimal DP,,full-062,and,2,4,5,1 3,True,1.0,1.0,4
+Qwen3-4B direct,gain,full-062,and,2,5,6,1 2,False,0.0,1.0,4
+Qwen3-4B direct,loss,full-062,and,2,3,4,1 2,False,0.0,0.5,4
+Immediate maximum a posteriori guess,,full-062,and_or,2,0,1,0 1 2,False,0.0,0.375,5
+Early stop,,full-062,and_or,2,5,6,0 2 3,True,1.0,1.0,5
+Bayes-optimal DP,,full-062,and_or,2,5,6,0 2 3,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-062,and_or,2,6,7,1 2 3,False,0.0,1.0,5
+Qwen3-4B direct,loss,full-062,and_or,2,5,6,1 2 3,False,0.0,1.0,5
+Immediate maximum a posteriori guess,,full-063,and,2,0,1,0 1,False,0.16666666666666666,0.16666666666666666,4
+Early stop,,full-063,and,2,4,5,1 3,True,1.0,1.0,4
+Bayes-optimal DP,,full-063,and,2,4,5,1 3,True,1.0,1.0,4
+Qwen3-4B direct,gain,full-063,and,2,4,5,1 2,False,0.0,1.0,4
+Qwen3-4B direct,loss,full-063,and,2,3,4,1 2,False,0.0,0.5,4
+Immediate maximum a posteriori guess,,full-063,and_or,2,0,1,0 2 3,False,0.0,0.3333333333333333,8
+Early stop,,full-063,and_or,2,6,7,0 2 3,False,0.5,0.5,8
+Bayes-optimal DP,,full-063,and_or,2,0,1,0 2 3,False,0.0,0.3333333333333333,8
+Qwen3-4B direct,gain,full-063,and_or,2,6,7,1 2 3,False,0.0,0.5,8
+Qwen3-4B direct,loss,full-063,and_or,2,5,6,1 2 3,False,0.0,0.5,8
+Immediate maximum a posteriori guess,,full-064,and,2,0,1,1 2,False,0.3333333333333333,0.3333333333333333,4
+Early stop,,full-064,and,2,2,3,1 2,False,0.3333333333333333,0.3333333333333333,4
+Bayes-optimal DP,,full-064,and,2,4,5,2 3,True,1.0,1.0,4
+Qwen3-4B direct,gain,full-064,and,2,4,5,1 2,False,0.0,1.0,4
+Qwen3-4B direct,loss,full-064,and,2,4,5,1 2,False,0.0,1.0,4
+Immediate maximum a posteriori guess,,full-064,and_or,2,0,1,0 1 3,False,0.25,0.25,13
+Early stop,,full-064,and_or,2,1,2,1 2 3,True,0.25,0.25,13
+Bayes-optimal DP,,full-064,and_or,2,13,14,1 2 3,True,1.0,1.0,13
+Qwen3-4B direct,gain,full-064,and_or,2,6,7,1 2 3,True,1.0,0.6666666666666666,13
+Qwen3-4B direct,loss,full-064,and_or,2,5,6,1 2 3,True,1.0,0.6,13
+Immediate maximum a posteriori guess,,full-065,and,2,0,1,0 2,False,0.3333333333333333,0.3333333333333333,4
+Early stop,,full-065,and,2,4,5,0 1,True,1.0,1.0,4
+Bayes-optimal DP,,full-065,and,2,4,5,0 1,True,1.0,1.0,4
+Qwen3-4B direct,gain,full-065,and,2,4,5,1 2,False,0.0,1.0,4
+Qwen3-4B direct,loss,full-065,and,2,2,3,1 2,False,0.0,0.5,4
+Immediate maximum a posteriori guess,,full-065,and_or,2,0,1,1 2 3,False,0.25,0.25,6
+Early stop,,full-065,and_or,2,1,2,0 2 3,False,0.25,0.25,6
+Bayes-optimal DP,,full-065,and_or,2,6,7,0 1 2,True,1.0,1.0,6
+Qwen3-4B direct,gain,full-065,and_or,2,6,7,0 1 2,True,1.0,1.0,6
+Qwen3-4B direct,loss,full-065,and_or,2,6,7,0 1 2,True,1.0,1.0,6
+Immediate maximum a posteriori guess,,full-066,and,2,0,1,2 3,False,0.2,0.2,1
+Early stop,,full-066,and,2,1,2,1 3,True,1.0,1.0,1
+Bayes-optimal DP,,full-066,and,2,1,2,1 3,True,1.0,1.0,1
+Qwen3-4B direct,gain,full-066,and,2,4,5,1 2,False,0.0,1.0,1
+Qwen3-4B direct,loss,full-066,and,2,4,5,1 2,False,0.0,1.0,1
+Immediate maximum a posteriori guess,,full-066,and_or,2,0,1,0 1 3,False,0.5,0.375,5
+Early stop,,full-066,and_or,2,4,5,0 1 3,False,0.5,0.5,5
+Bayes-optimal DP,,full-066,and_or,2,1,2,0 1 3,False,0.0,0.6,5
+Qwen3-4B direct,gain,full-066,and_or,2,6,7,0 1 2,True,1.0,1.0,5
+Qwen3-4B direct,loss,full-066,and_or,2,6,7,1 2 3,False,0.0,1.0,5
+Immediate maximum a posteriori guess,,full-067,and,2,0,1,1 2,False,0.2,0.2,2
+Early stop,,full-067,and,2,2,3,0 2,True,1.0,1.0,2
+Bayes-optimal DP,,full-067,and,2,2,3,0 2,True,1.0,1.0,2
+Qwen3-4B direct,gain,full-067,and,2,4,5,1 2,False,0.0,1.0,2
+Qwen3-4B direct,loss,full-067,and,2,4,5,1 2,False,0.0,1.0,2
+Immediate maximum a posteriori guess,,full-067,and_or,2,0,1,0 2 3,False,0.5,0.375,2
+Early stop,,full-067,and_or,2,2,3,1 2 3,True,1.0,1.0,2
+Bayes-optimal DP,,full-067,and_or,2,1,2,0 2 3,False,0.5,0.5,2
+Qwen3-4B direct,gain,full-067,and_or,2,6,7,1 2 3,True,1.0,1.0,2
+Qwen3-4B direct,loss,full-067,and_or,2,5,6,1 2 3,True,1.0,1.0,2
+Immediate maximum a posteriori guess,,full-068,and,2,0,1,0 2,True,0.16666666666666666,0.16666666666666666,5
+Early stop,,full-068,and,2,5,6,0 2,True,1.0,1.0,5
+Bayes-optimal DP,,full-068,and,2,5,6,0 2,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-068,and,2,5,6,1 2,False,0.0,1.0,5
+Qwen3-4B direct,loss,full-068,and,2,5,6,1 2,False,0.0,1.0,5
+Immediate maximum a posteriori guess,,full-068,and_or,2,0,1,0 2 3,True,1.0,0.3333333333333333,5
+Early stop,,full-068,and_or,2,5,6,0 2 3,True,1.0,1.0,5
+Bayes-optimal DP,,full-068,and_or,2,0,1,0 2 3,True,1.0,0.3333333333333333,5
+Qwen3-4B direct,gain,full-068,and_or,2,6,7,1 2 3,False,0.0,1.0,5
+Qwen3-4B direct,loss,full-068,and_or,2,5,6,1 2 3,False,0.0,1.0,5
+Immediate maximum a posteriori guess,,full-069,and,2,0,1,0 3,False,0.3333333333333333,0.3333333333333333,4
+Early stop,,full-069,and,2,2,3,1 3,False,0.3333333333333333,0.3333333333333333,4
+Bayes-optimal DP,,full-069,and,2,4,5,2 3,True,1.0,1.0,4
+Qwen3-4B direct,gain,full-069,and,2,4,5,1 2,False,0.0,1.0,4
+Qwen3-4B direct,loss,full-069,and,2,4,5,1 2,False,0.0,1.0,4
+Immediate maximum a posteriori guess,,full-069,and_or,2,0,1,0 1 2,False,0.25,0.25,13
+Early stop,,full-069,and_or,2,4,5,0 2 3,True,1.0,0.42857142857142855,13
+Bayes-optimal DP,,full-069,and_or,2,2,3,0 2 3,True,1.0,0.42857142857142855,13
+Qwen3-4B direct,gain,full-069,and_or,2,6,7,1 2 3,False,0.0,0.42857142857142855,13
+Qwen3-4B direct,loss,full-069,and_or,2,5,6,1 2 3,False,0.0,0.42857142857142855,13
+Immediate maximum a posteriori guess,,full-070,and,2,0,1,0 1,True,0.3333333333333333,0.3333333333333333,3
+Early stop,,full-070,and,2,3,4,0 1,True,1.0,1.0,3
+Bayes-optimal DP,,full-070,and,2,3,4,0 1,True,1.0,1.0,3
+Qwen3-4B direct,gain,full-070,and,2,3,4,1 2,False,0.0,1.0,3
+Qwen3-4B direct,loss,full-070,and,2,2,3,1 2,False,0.0,0.5,3
+Immediate maximum a posteriori guess,,full-070,and_or,2,0,1,0 1 3,True,0.25,0.25,6
+Early stop,,full-070,and_or,2,1,2,1 2 3,False,0.25,0.25,6
+Bayes-optimal DP,,full-070,and_or,2,6,7,0 1 3,True,1.0,1.0,6
+Qwen3-4B direct,gain,full-070,and_or,2,4,5,0 1 2,False,0.0,0.3333333333333333,6
+Qwen3-4B direct,loss,full-070,and_or,2,3,4,0 1 3,True,1.0,0.3333333333333333,6
+Immediate maximum a posteriori guess,,full-071,and,2,0,1,0 2,False,0.16666666666666666,0.16666666666666666,7
+Early stop,,full-071,and,2,3,4,0 3,False,0.3333333333333333,0.3333333333333333,7
+Bayes-optimal DP,,full-071,and,2,7,8,1 3,True,1.0,1.0,7
+Qwen3-4B direct,gain,full-071,and,2,3,4,1 3,True,1.0,0.3333333333333333,7
+Qwen3-4B direct,loss,full-071,and,2,3,4,1 3,True,1.0,0.3333333333333333,7
+Immediate maximum a posteriori guess,,full-071,and_or,2,0,1,0 2 3,True,0.25,0.25,9
+Early stop,,full-071,and_or,2,1,2,0 1 3,False,0.25,0.25,9
+Bayes-optimal DP,,full-071,and_or,2,3,4,0 2 3,True,1.0,0.6666666666666666,9
+Qwen3-4B direct,gain,full-071,and_or,2,6,7,1 2 3,False,0.0,0.6666666666666666,9
+Qwen3-4B direct,loss,full-071,and_or,2,6,7,1 2 3,False,0.0,0.6666666666666666,9
+Immediate maximum a posteriori guess,,full-072,and,2,0,1,2 3,False,0.16666666666666666,0.16666666666666666,4
+Early stop,,full-072,and,2,4,5,1 2,True,1.0,1.0,4
+Bayes-optimal DP,,full-072,and,2,4,5,1 2,True,1.0,1.0,4
+Qwen3-4B direct,gain,full-072,and,2,4,5,1 2,True,1.0,1.0,4
+Qwen3-4B direct,loss,full-072,and,2,4,5,1 2,True,1.0,1.0,4
+Immediate maximum a posteriori guess,,full-072,and_or,2,0,1,0 2 3,False,0.0,0.3333333333333333,13
+Early stop,,full-072,and_or,2,6,7,0 1 2,True,1.0,0.5,13
+Bayes-optimal DP,,full-072,and_or,2,0,1,0 2 3,False,0.0,0.3333333333333333,13
+Qwen3-4B direct,gain,full-072,and_or,2,5,6,0 1 2,True,1.0,0.5,13
+Qwen3-4B direct,loss,full-072,and_or,2,5,6,1 2 3,False,0.0,0.5,13
+Immediate maximum a posteriori guess,,full-073,and,2,0,1,0 1,True,0.2,0.2,3
+Early stop,,full-073,and,2,3,4,0 1,True,1.0,1.0,3
+Bayes-optimal DP,,full-073,and,2,3,4,0 1,True,1.0,1.0,3
+Qwen3-4B direct,gain,full-073,and,2,4,5,1 3,False,0.0,1.0,3
+Qwen3-4B direct,loss,full-073,and,2,4,5,1 2,False,0.0,1.0,3
+Immediate maximum a posteriori guess,,full-073,and_or,2,0,1,0 1 3,True,0.5,0.375,7
+Early stop,,full-073,and_or,2,5,6,0 1 3,True,0.5,0.5,7
+Bayes-optimal DP,,full-073,and_or,2,1,2,1 2 3,False,0.0,0.6,7
+Qwen3-4B direct,gain,full-073,and_or,2,5,6,0 1 2,False,0.0,0.5,7
+Qwen3-4B direct,loss,full-073,and_or,2,5,6,0 1 2,False,0.0,0.5,7
+Immediate maximum a posteriori guess,,full-074,and,2,0,1,0 3,False,0.3333333333333333,0.3333333333333333,4
+Early stop,,full-074,and,2,2,3,2 3,True,0.3333333333333333,0.3333333333333333,4
+Bayes-optimal DP,,full-074,and,2,4,5,2 3,True,1.0,1.0,4
+Qwen3-4B direct,gain,full-074,and,2,4,5,1 2,False,0.0,1.0,4
+Qwen3-4B direct,loss,full-074,and,2,4,5,1 2,False,0.0,1.0,4
+Immediate maximum a posteriori guess,,full-074,and_or,2,0,1,0 1 3,False,0.25,0.25,5
+Early stop,,full-074,and_or,2,5,6,1 2 3,True,1.0,1.0,5
+Bayes-optimal DP,,full-074,and_or,2,5,6,1 2 3,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-074,and_or,2,6,7,0 1 2,False,0.0,1.0,5
+Qwen3-4B direct,loss,full-074,and_or,2,6,7,0 1 2,False,0.0,1.0,5
+Immediate maximum a posteriori guess,,full-075,and,2,0,1,1 3,False,0.3333333333333333,0.3333333333333333,6
+Early stop,,full-075,and,2,2,3,1 2,True,0.3333333333333333,0.3333333333333333,6
+Bayes-optimal DP,,full-075,and,2,6,7,1 2,True,1.0,1.0,6
+Qwen3-4B direct,gain,full-075,and,2,3,4,1 2,True,1.0,0.5,6
+Qwen3-4B direct,loss,full-075,and,2,3,4,1 2,True,1.0,0.5,6
+Immediate maximum a posteriori guess,,full-075,and_or,2,0,1,0 1 2,False,0.25,0.25,7
+Early stop,,full-075,and_or,2,3,4,0 1 2,False,0.0,0.375,7
+Bayes-optimal DP,,full-075,and_or,2,7,8,1 2 3,True,1.0,1.0,7
+Qwen3-4B direct,gain,full-075,and_or,2,6,7,1 2 3,True,1.0,0.5,7
+Qwen3-4B direct,loss,full-075,and_or,2,6,7,1 2 3,True,1.0,0.5,7
+Immediate maximum a posteriori guess,,full-076,and,2,0,1,0 2,False,0.16666666666666666,0.16666666666666666,4
+Early stop,,full-076,and,2,4,5,0 3,True,1.0,1.0,4
+Bayes-optimal DP,,full-076,and,2,4,5,0 3,True,1.0,1.0,4
+Qwen3-4B direct,gain,full-076,and,2,4,5,1 2,False,0.0,1.0,4
+Qwen3-4B direct,loss,full-076,and,2,3,4,1 2,False,0.0,0.5,4
+Immediate maximum a posteriori guess,,full-076,and_or,2,0,1,0 1 3,False,0.0,0.3333333333333333,6
+Early stop,,full-076,and_or,2,3,4,0 2 3,False,0.5,0.4,6
+Bayes-optimal DP,,full-076,and_or,2,0,1,0 1 3,False,0.0,0.3333333333333333,6
+Qwen3-4B direct,gain,full-076,and_or,2,6,7,1 2 3,False,0.0,1.0,6
+Qwen3-4B direct,loss,full-076,and_or,2,5,6,1 2 3,False,0.0,0.5,6
+Immediate maximum a posteriori guess,,full-077,and,2,0,1,1 3,False,0.16666666666666666,0.16666666666666666,4
+Early stop,,full-077,and,2,4,5,0 2,True,1.0,1.0,4
+Bayes-optimal DP,,full-077,and,2,4,5,0 2,True,1.0,1.0,4
+Qwen3-4B direct,gain,full-077,and,2,5,6,1 2,False,0.0,1.0,4
+Qwen3-4B direct,loss,full-077,and,2,3,4,1 2,False,0.0,0.3333333333333333,4
+Immediate maximum a posteriori guess,,full-077,and_or,2,0,1,0 1 3,True,0.3333333333333333,0.3333333333333333,8
+Early stop,,full-077,and_or,2,2,3,1 2 3,False,0.3333333333333333,0.3333333333333333,8
+Bayes-optimal DP,,full-077,and_or,2,0,1,0 1 3,True,0.3333333333333333,0.3333333333333333,8
+Qwen3-4B direct,gain,full-077,and_or,2,6,7,0 1 2,False,0.0,0.5,8
+Qwen3-4B direct,loss,full-077,and_or,2,6,7,1 2 3,False,0.0,0.5,8
+Immediate maximum a posteriori guess,,full-078,and,2,0,1,1 3,False,0.2,0.2,2
+Early stop,,full-078,and,2,2,3,0 3,True,1.0,1.0,2
+Bayes-optimal DP,,full-078,and,2,2,3,0 3,True,1.0,1.0,2
+Qwen3-4B direct,gain,full-078,and,2,4,5,1 2,False,0.0,1.0,2
+Qwen3-4B direct,loss,full-078,and,2,4,5,1 2,False,0.0,1.0,2
+Immediate maximum a posteriori guess,,full-078,and_or,2,0,1,0 1 2,True,0.5,0.375,8
+Early stop,,full-078,and_or,2,2,3,0 1 2,True,0.5,0.375,8
+Bayes-optimal DP,,full-078,and_or,2,3,4,0 1 2,True,1.0,0.6666666666666666,8
+Qwen3-4B direct,gain,full-078,and_or,2,5,6,0 1 2,True,1.0,0.5,8
+Qwen3-4B direct,loss,full-078,and_or,2,6,7,1 2 3,False,0.0,0.5,8
+Immediate maximum a posteriori guess,,full-079,and,2,0,1,0 3,False,0.2,0.2,1
+Early stop,,full-079,and,2,1,2,0 2,True,1.0,1.0,1
+Bayes-optimal DP,,full-079,and,2,1,2,0 2,True,1.0,1.0,1
+Qwen3-4B direct,gain,full-079,and,2,4,5,1 2,False,0.0,1.0,1
+Qwen3-4B direct,loss,full-079,and,2,3,4,1 2,False,0.0,1.0,1
+Immediate maximum a posteriori guess,,full-079,and_or,2,0,1,0 1 2,False,0.5,0.375,7
+Early stop,,full-079,and_or,2,5,6,1 2 3,True,0.5,0.5,7
+Bayes-optimal DP,,full-079,and_or,2,1,2,1 2 3,True,1.0,0.6666666666666666,7
+Qwen3-4B direct,gain,full-079,and_or,2,6,7,1 2 3,True,1.0,0.5,7
+Qwen3-4B direct,loss,full-079,and_or,2,6,7,0 1 2,False,0.0,0.5,7
+Immediate maximum a posteriori guess,,full-080,and,2,0,1,0 1,False,0.3333333333333333,0.3333333333333333,4
+Early stop,,full-080,and,2,4,5,0 3,True,1.0,1.0,4
+Bayes-optimal DP,,full-080,and,2,4,5,0 3,True,1.0,1.0,4
+Qwen3-4B direct,gain,full-080,and,2,3,4,1 2,False,0.0,0.5,4
+Qwen3-4B direct,loss,full-080,and,2,3,4,1 2,False,0.0,0.5,4
+Immediate maximum a posteriori guess,,full-080,and_or,2,0,1,0 1 2,False,0.25,0.25,4
+Early stop,,full-080,and_or,2,4,5,0 1 3,True,1.0,1.0,4
+Bayes-optimal DP,,full-080,and_or,2,2,3,0 1 3,True,1.0,0.6,4
+Qwen3-4B direct,gain,full-080,and_or,2,5,6,0 1 2,False,0.0,1.0,4
+Qwen3-4B direct,loss,full-080,and_or,2,5,6,0 1 2,False,0.0,1.0,4
+Immediate maximum a posteriori guess,,full-081,and,2,0,1,0 3,False,0.16666666666666666,0.16666666666666666,9
+Early stop,,full-081,and,2,6,7,1 2,False,0.5,0.5,9
+Bayes-optimal DP,,full-081,and,2,9,10,0 2,True,1.0,1.0,9
+Qwen3-4B direct,gain,full-081,and,2,4,5,1 2,False,0.0,0.5,9
+Qwen3-4B direct,loss,full-081,and,2,6,7,1 2,False,0.0,0.5,9
+Immediate maximum a posteriori guess,,full-081,and_or,2,0,1,1 2 3,False,0.25,0.25,5
+Early stop,,full-081,and_or,2,5,6,0 1 2,True,1.0,1.0,5
+Bayes-optimal DP,,full-081,and_or,2,1,2,0 2 3,False,0.5,0.5,5
+Qwen3-4B direct,gain,full-081,and_or,2,6,7,1 2 3,False,0.0,1.0,5
+Qwen3-4B direct,loss,full-081,and_or,2,6,7,1 2 3,False,0.0,1.0,5
+Immediate maximum a posteriori guess,,full-082,and,2,0,1,1 2,False,0.16666666666666666,0.16666666666666666,5
+Early stop,,full-082,and,2,4,5,0 3,True,0.5,0.5,5
+Bayes-optimal DP,,full-082,and,2,5,6,0 3,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-082,and,2,3,4,1 2,False,0.0,0.5,5
+Qwen3-4B direct,loss,full-082,and,2,3,4,1 2,False,0.0,0.5,5
+Immediate maximum a posteriori guess,,full-082,and_or,2,0,1,0 1 3,False,0.25,0.25,8
+Early stop,,full-082,and_or,2,1,2,0 1 3,False,0.25,0.25,8
+Bayes-optimal DP,,full-082,and_or,2,3,4,0 1 2,False,0.0,0.6666666666666666,8
+Qwen3-4B direct,gain,full-082,and_or,2,6,7,1 2 3,False,0.0,0.5,8
+Qwen3-4B direct,loss,full-082,and_or,2,6,7,1 2 3,False,0.0,0.5,8
+Immediate maximum a posteriori guess,,full-083,and,2,0,1,0 1,False,0.16666666666666666,0.16666666666666666,3
+Early stop,,full-083,and,2,3,4,0 2,True,1.0,1.0,3
+Bayes-optimal DP,,full-083,and,2,3,4,0 2,True,1.0,1.0,3
+Qwen3-4B direct,gain,full-083,and,2,4,5,1 2,False,0.0,1.0,3
+Qwen3-4B direct,loss,full-083,and,2,3,4,1 3,False,0.0,1.0,3
+Immediate maximum a posteriori guess,,full-083,and_or,2,0,1,1 2 3,False,0.25,0.25,10
+Early stop,,full-083,and_or,2,1,2,1 2 3,False,0.25,0.25,10
+Bayes-optimal DP,,full-083,and_or,2,4,5,0 1 2,True,1.0,0.6,10
+Qwen3-4B direct,gain,full-083,and_or,2,6,7,1 2 3,False,0.0,0.6,10
+Qwen3-4B direct,loss,full-083,and_or,2,6,7,1 2 3,False,0.0,0.6,10
+Immediate maximum a posteriori guess,,full-084,and,2,0,1,1 3,False,0.2,0.2,5
+Early stop,,full-084,and,2,4,5,1 3,False,0.3333333333333333,0.3333333333333333,5
+Bayes-optimal DP,,full-084,and,2,5,6,0 1,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-084,and,2,3,4,1 2,False,0.0,0.3333333333333333,5
+Qwen3-4B direct,loss,full-084,and,2,3,4,1 2,False,0.0,0.3333333333333333,5
+Immediate maximum a posteriori guess,,full-084,and_or,2,0,1,0 1 2,False,0.5,0.375,3
+Early stop,,full-084,and_or,2,3,4,0 2 3,True,1.0,1.0,3
+Bayes-optimal DP,,full-084,and_or,2,1,2,0 2 3,True,1.0,0.6666666666666666,3
+Qwen3-4B direct,gain,full-084,and_or,2,6,7,0 1 2,False,0.0,1.0,3
+Qwen3-4B direct,loss,full-084,and_or,2,5,6,0 1 2,False,0.0,1.0,3
+Immediate maximum a posteriori guess,,full-085,and,2,0,1,0 3,False,0.3333333333333333,0.3333333333333333,5
+Early stop,,full-085,and,2,3,4,0 1,True,0.5,0.5,5
+Bayes-optimal DP,,full-085,and,2,5,6,0 1,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-085,and,2,3,4,1 2,False,0.0,0.5,5
+Qwen3-4B direct,loss,full-085,and,2,3,4,1 2,False,0.0,0.5,5
+Immediate maximum a posteriori guess,,full-085,and_or,2,0,1,1 2 3,False,0.25,0.25,8
+Early stop,,full-085,and_or,2,3,4,1 2 3,False,0.0,0.375,8
+Bayes-optimal DP,,full-085,and_or,2,4,5,0 1 3,False,0.0,0.6666666666666666,8
+Qwen3-4B direct,gain,full-085,and_or,2,6,7,1 2 3,False,0.0,0.5,8
+Qwen3-4B direct,loss,full-085,and_or,2,6,7,1 2 3,False,0.0,0.5,8
+Immediate maximum a posteriori guess,,full-086,and,2,0,1,1 3,True,0.16666666666666666,0.16666666666666666,6
+Early stop,,full-086,and,2,5,6,0 3,False,0.5,0.5,6
+Bayes-optimal DP,,full-086,and,2,6,7,1 3,True,1.0,1.0,6
+Qwen3-4B direct,gain,full-086,and,2,3,4,1 2,False,0.0,0.5,6
+Qwen3-4B direct,loss,full-086,and,2,2,3,1 2,False,0.0,0.3333333333333333,6
+Immediate maximum a posteriori guess,,full-086,and_or,2,0,1,0 1 3,False,0.0,0.3333333333333333,13
+Early stop,,full-086,and_or,2,8,9,1 2 3,False,0.3333333333333333,0.3333333333333333,13
+Bayes-optimal DP,,full-086,and_or,2,0,1,0 1 3,False,0.0,0.3333333333333333,13
+Qwen3-4B direct,gain,full-086,and_or,2,6,7,1 2 3,False,0.0,0.3333333333333333,13
+Qwen3-4B direct,loss,full-086,and_or,2,6,7,1 2 3,False,0.0,0.3333333333333333,13
+Immediate maximum a posteriori guess,,full-087,and,2,0,1,1 3,True,0.3333333333333333,0.3333333333333333,3
+Early stop,,full-087,and,2,3,4,1 3,True,1.0,1.0,3
+Bayes-optimal DP,,full-087,and,2,3,4,1 3,True,1.0,1.0,3
+Qwen3-4B direct,gain,full-087,and,2,3,4,1 2,False,0.0,1.0,3
+Qwen3-4B direct,loss,full-087,and,2,3,4,1 2,False,0.0,1.0,3
+Immediate maximum a posteriori guess,,full-087,and_or,2,0,1,0 2 3,False,0.25,0.25,4
+Early stop,,full-087,and_or,2,1,2,0 2 3,False,0.25,0.25,4
+Bayes-optimal DP,,full-087,and_or,2,3,4,0 1 3,True,1.0,0.6666666666666666,4
+Qwen3-4B direct,gain,full-087,and_or,2,5,6,0 1 2,False,0.0,1.0,4
+Qwen3-4B direct,loss,full-087,and_or,2,3,4,0 2 3,False,0.0,0.6666666666666666,4
+Immediate maximum a posteriori guess,,full-088,and,2,0,1,0 1,False,0.2,0.2,4
+Early stop,,full-088,and,2,4,5,0 3,True,1.0,1.0,4
+Bayes-optimal DP,,full-088,and,2,4,5,0 3,True,1.0,1.0,4
+Qwen3-4B direct,gain,full-088,and,2,3,4,1 2,False,0.0,0.5,4
+Qwen3-4B direct,loss,full-088,and,2,3,4,1 2,False,0.0,0.5,4
+Immediate maximum a posteriori guess,,full-088,and_or,2,0,1,1 2 3,False,0.0,0.375,10
+Early stop,,full-088,and_or,2,5,6,0 1 2,True,0.5,0.5,10
+Bayes-optimal DP,,full-088,and_or,2,1,2,0 2 3,False,0.0,0.6666666666666666,10
+Qwen3-4B direct,gain,full-088,and_or,2,5,6,1 2 3,False,0.0,0.5,10
+Qwen3-4B direct,loss,full-088,and_or,2,5,6,1 2 3,False,0.0,0.5,10
+Immediate maximum a posteriori guess,,full-089,and,2,0,1,0 2,False,0.2,0.2,11
+Early stop,,full-089,and,2,6,7,0 3,False,0.5,0.5,11
+Bayes-optimal DP,,full-089,and,2,11,12,2 3,True,1.0,1.0,11
+Qwen3-4B direct,gain,full-089,and,2,4,5,1 3,False,0.0,0.5,11
+Qwen3-4B direct,loss,full-089,and,2,4,5,1 2,False,0.0,0.5,11
+Immediate maximum a posteriori guess,,full-089,and_or,2,0,1,1 2 3,True,0.5,0.375,12
+Early stop,,full-089,and_or,2,3,4,0 1 2,False,0.3333333333333333,0.3333333333333333,12
+Bayes-optimal DP,,full-089,and_or,2,12,13,1 2 3,True,1.0,1.0,12
+Qwen3-4B direct,gain,full-089,and_or,2,5,6,0 1 2,False,0.0,0.3333333333333333,12
+Qwen3-4B direct,loss,full-089,and_or,2,5,6,0 1 2,False,0.0,0.3333333333333333,12
+Immediate maximum a posteriori guess,,full-090,and,2,0,1,0 3,True,0.16666666666666666,0.16666666666666666,5
+Early stop,,full-090,and,2,5,6,0 3,True,1.0,1.0,5
+Bayes-optimal DP,,full-090,and,2,5,6,0 3,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-090,and,2,3,4,1 2,False,0.0,0.5,5
+Qwen3-4B direct,loss,full-090,and,2,2,3,1 2,False,0.0,0.3333333333333333,5
+Immediate maximum a posteriori guess,,full-090,and_or,2,0,1,0 1 3,False,0.0,0.3333333333333333,4
+Early stop,,full-090,and_or,2,4,5,1 2 3,True,1.0,1.0,4
+Bayes-optimal DP,,full-090,and_or,2,0,1,0 1 3,False,0.0,0.3333333333333333,4
+Qwen3-4B direct,gain,full-090,and_or,2,5,6,1 2 3,True,1.0,1.0,4
+Qwen3-4B direct,loss,full-090,and_or,2,6,7,1 2 3,True,1.0,1.0,4
+Immediate maximum a posteriori guess,,full-091,and,2,0,1,0 3,False,0.16666666666666666,0.16666666666666666,5
+Early stop,,full-091,and,2,3,4,2 3,False,0.2,0.2,5
+Bayes-optimal DP,,full-091,and,2,5,6,0 1,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-091,and,2,4,5,1 2,False,0.0,0.5,5
+Qwen3-4B direct,loss,full-091,and,2,3,4,1 2,False,0.0,0.2,5
+Immediate maximum a posteriori guess,,full-091,and_or,2,0,1,1 2 3,False,0.3333333333333333,0.3333333333333333,6
+Early stop,,full-091,and_or,2,3,4,1 2 3,False,0.5,0.5,6
+Bayes-optimal DP,,full-091,and_or,2,0,1,1 2 3,False,0.3333333333333333,0.3333333333333333,6
+Qwen3-4B direct,gain,full-091,and_or,2,5,6,0 1 2,False,0.0,0.5,6
+Qwen3-4B direct,loss,full-091,and_or,2,5,6,1 2 3,False,0.0,0.5,6
+Immediate maximum a posteriori guess,,full-092,and,2,0,1,2 3,True,0.2,0.2,8
+Early stop,,full-092,and,2,4,5,2 3,True,0.5,0.5,8
+Bayes-optimal DP,,full-092,and,2,8,9,2 3,True,1.0,1.0,8
+Qwen3-4B direct,gain,full-092,and,2,4,5,1 3,False,0.0,0.5,8
+Qwen3-4B direct,loss,full-092,and,2,4,5,1 3,False,0.0,0.5,8
+Immediate maximum a posteriori guess,,full-092,and_or,2,0,1,0 2 3,False,0.0,0.375,12
+Early stop,,full-092,and_or,2,3,4,0 2 3,False,0.0,0.6,12
+Bayes-optimal DP,,full-092,and_or,2,1,2,0 2 3,False,0.0,0.6,12
+Qwen3-4B direct,gain,full-092,and_or,2,6,7,0 1 2,True,1.0,0.3333333333333333,12
+Qwen3-4B direct,loss,full-092,and_or,2,6,7,0 1 2,True,1.0,0.3333333333333333,12
+Immediate maximum a posteriori guess,,full-093,and,2,0,1,0 3,False,0.16666666666666666,0.16666666666666666,8
+Early stop,,full-093,and,2,5,6,2 3,False,0.3333333333333333,0.3333333333333333,8
+Bayes-optimal DP,,full-093,and,2,8,9,1 2,True,1.0,1.0,8
+Qwen3-4B direct,gain,full-093,and,2,4,5,1 2,True,1.0,0.3333333333333333,8
+Qwen3-4B direct,loss,full-093,and,2,4,5,1 2,True,1.0,0.3333333333333333,8
+Immediate maximum a posteriori guess,,full-093,and_or,2,0,1,0 2 3,False,0.0,0.3333333333333333,5
+Early stop,,full-093,and_or,2,3,4,1 2 3,True,0.5,0.5,5
+Bayes-optimal DP,,full-093,and_or,2,0,1,0 2 3,False,0.0,0.3333333333333333,5
+Qwen3-4B direct,gain,full-093,and_or,2,6,7,1 2 3,True,1.0,1.0,5
+Qwen3-4B direct,loss,full-093,and_or,2,6,7,1 2 3,True,1.0,1.0,5
+Immediate maximum a posteriori guess,,full-094,and,2,0,1,0 2,False,0.2,0.2,2
+Early stop,,full-094,and,2,2,3,1 3,True,1.0,1.0,2
+Bayes-optimal DP,,full-094,and,2,2,3,1 3,True,1.0,1.0,2
+Qwen3-4B direct,gain,full-094,and,2,3,4,1 2,False,0.0,1.0,2
+Qwen3-4B direct,loss,full-094,and,2,2,3,1 2,False,0.0,1.0,2
+Immediate maximum a posteriori guess,,full-094,and_or,2,0,1,1 2 3,False,0.5,0.5,8
+Early stop,,full-094,and_or,2,2,3,0 2 3,True,0.5,0.5,8
+Bayes-optimal DP,,full-094,and_or,2,0,1,1 2 3,False,0.5,0.5,8
+Qwen3-4B direct,gain,full-094,and_or,2,6,7,1 2 3,False,0.0,0.6666666666666666,8
+Qwen3-4B direct,loss,full-094,and_or,2,3,4,1 2 3,False,0.0,0.5,8
+Immediate maximum a posteriori guess,,full-095,and,2,0,1,0 3,True,0.2,0.2,5
+Early stop,,full-095,and,2,5,6,0 3,True,1.0,1.0,5
+Bayes-optimal DP,,full-095,and,2,5,6,0 3,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-095,and,2,3,4,1 2,False,0.0,0.3333333333333333,5
+Qwen3-4B direct,loss,full-095,and,2,3,4,1 2,False,0.0,0.3333333333333333,5
+Immediate maximum a posteriori guess,,full-095,and_or,2,0,1,0 2 3,True,0.5,0.375,3
+Early stop,,full-095,and_or,2,3,4,0 2 3,True,1.0,1.0,3
+Bayes-optimal DP,,full-095,and_or,2,1,2,0 2 3,True,1.0,0.6666666666666666,3
+Qwen3-4B direct,gain,full-095,and_or,2,6,7,0 1 2,False,0.0,1.0,3
+Qwen3-4B direct,loss,full-095,and_or,2,3,4,1 2 3,False,0.0,1.0,3
+Immediate maximum a posteriori guess,,full-096,and,2,0,1,0 3,True,0.2,0.2,3
+Early stop,,full-096,and,2,3,4,0 3,True,1.0,1.0,3
+Bayes-optimal DP,,full-096,and,2,3,4,0 3,True,1.0,1.0,3
+Qwen3-4B direct,gain,full-096,and,2,4,5,1 2,False,0.0,1.0,3
+Qwen3-4B direct,loss,full-096,and,2,4,5,1 2,False,0.0,1.0,3
+Immediate maximum a posteriori guess,,full-096,and_or,2,0,1,0 1 3,True,0.5,0.375,4
+Early stop,,full-096,and_or,2,4,5,0 1 3,True,1.0,1.0,4
+Bayes-optimal DP,,full-096,and_or,2,4,5,0 1 3,True,1.0,1.0,4
+Qwen3-4B direct,gain,full-096,and_or,2,6,7,1 2 3,False,0.0,1.0,4
+Qwen3-4B direct,loss,full-096,and_or,2,5,6,1 2 3,False,0.0,1.0,4
+Immediate maximum a posteriori guess,,full-097,and,2,0,1,1 3,False,0.3333333333333333,0.3333333333333333,5
+Early stop,,full-097,and,2,2,3,2 3,False,0.3333333333333333,0.3333333333333333,5
+Bayes-optimal DP,,full-097,and,2,5,6,1 2,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-097,and,2,3,4,1 2,True,1.0,0.3333333333333333,5
+Qwen3-4B direct,loss,full-097,and,2,2,3,1 2,True,1.0,0.3333333333333333,5
+Immediate maximum a posteriori guess,,full-097,and_or,2,0,1,1 2 3,False,0.25,0.25,12
+Early stop,,full-097,and_or,2,3,4,0 1 3,True,0.3333333333333333,0.3333333333333333,12
+Bayes-optimal DP,,full-097,and_or,2,12,13,0 1 3,True,1.0,1.0,12
+Qwen3-4B direct,gain,full-097,and_or,2,4,5,0 1 2,False,0.0,0.3333333333333333,12
+Qwen3-4B direct,loss,full-097,and_or,2,3,4,0 1 2,False,0.0,0.3333333333333333,12
+Immediate maximum a posteriori guess,,full-098,and,2,0,1,0 1,True,0.2,0.2,5
+Early stop,,full-098,and,2,4,5,0 1,True,0.5,0.5,5
+Bayes-optimal DP,,full-098,and,2,5,6,0 1,True,1.0,1.0,5
+Qwen3-4B direct,gain,full-098,and,2,4,5,1 3,False,0.0,0.5,5
+Qwen3-4B direct,loss,full-098,and,2,2,3,1 2,False,0.0,0.5,5
+Immediate maximum a posteriori guess,,full-098,and_or,2,0,1,1 2 3,False,0.5,0.5,12
+Early stop,,full-098,and_or,2,2,3,0 1 3,True,0.5,0.5,12
+Bayes-optimal DP,,full-098,and_or,2,0,1,1 2 3,False,0.5,0.5,12
+Qwen3-4B direct,gain,full-098,and_or,2,6,7,1 2 3,False,0.0,0.5,12
+Qwen3-4B direct,loss,full-098,and_or,2,6,7,0 2 3,False,0.0,0.5,12
+Immediate maximum a posteriori guess,,full-099,and,2,0,1,2 3,False,0.16666666666666666,0.16666666666666666,6
+Early stop,,full-099,and,2,4,5,1 2,True,0.3333333333333333,0.3333333333333333,6
+Bayes-optimal DP,,full-099,and,2,6,7,1 2,True,1.0,1.0,6
+Qwen3-4B direct,gain,full-099,and,2,4,5,1 3,False,0.0,0.3333333333333333,6
+Qwen3-4B direct,loss,full-099,and,2,4,5,1 2,True,1.0,0.3333333333333333,6
+Immediate maximum a posteriori guess,,full-099,and_or,2,0,1,0 1 2,False,0.0,0.3333333333333333,8
+Early stop,,full-099,and_or,2,3,4,0 1 2,False,0.5,0.5,8
+Bayes-optimal DP,,full-099,and_or,2,0,1,0 1 2,False,0.0,0.3333333333333333,8
+Qwen3-4B direct,gain,full-099,and_or,2,6,7,1 2 3,False,0.0,0.5,8
+Qwen3-4B direct,loss,full-099,and_or,2,6,7,1 2 3,False,0.0,0.5,8
