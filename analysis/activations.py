@@ -1,4 +1,4 @@
-"""Load Boyuan's Qwen3-4B decision activations into one cached array.
+"""Load Boyuan's Qwen3-4B decision activations from the full-run archives.
 
 Each decision has a float16 array of shape (37, 2560): the embedding plus 36
 residual-stream layers at the final prompt token, which predicts the action
@@ -6,7 +6,7 @@ letter. The full-run archives are under results/qwen3-4b/activations/.
 """
 from __future__ import annotations
 
-from pathlib import Path
+from contextlib import ExitStack
 from zipfile import ZipFile
 
 import numpy as np
@@ -18,38 +18,17 @@ RESULTS = ROOT / "results" / "qwen3-4b"
 ZIP_DIR = RESULTS / "activations"
 
 
-def _archive(split: str, line: int) -> str:
-    if split == "pilot":
-        return "pilot.zip"
-    start = (line - 1) // 100 * 100 + 1
-    return f"full-{start:04d}-{start + 99:04d}.zip"
-
-
-def load(split: str = "full") -> tuple[pd.DataFrame, np.ndarray]:
-    """Return decision table and activations (N, 37, 2560) float16, row-aligned."""
-    table = letter_decisions(RESULTS / f"{split}.jsonl", split)
-    cache = ZIP_DIR / f"{split}_states.npy"
-    if cache.exists():
-        states = np.load(cache, mmap_mode="r")
-        if len(states) == len(table):
-            return table, states
+def load() -> tuple[pd.DataFrame, np.ndarray]:
+    """Read one (37, 2560) activation array per decision in full.jsonl order."""
+    table = letter_decisions(RESULTS / "full.jsonl", "full")
     states = np.empty((len(table), 37, 2560), dtype=np.float16)
-    handles: dict[str, ZipFile] = {}
-    try:
+    with ExitStack() as stack:
+        archives = {}
         for i, row in enumerate(table.itertuples()):
-            name = _archive(split, row.line)
-            if name not in handles:
-                handles[name] = ZipFile(ZIP_DIR / name)
-            z = handles[name]
-            with z.open(f"{split}/{row.activation_file}") as f:
+            start = (row.line - 1) // 100 * 100 + 1
+            if start not in archives:
+                path = ZIP_DIR / f"full-{start:04d}-{start + 99:04d}.zip"
+                archives[start] = stack.enter_context(ZipFile(path))
+            with archives[start].open(f"full/{row.activation_file}") as f:
                 states[i] = np.load(f, allow_pickle=False)
-    finally:
-        for z in handles.values():
-            z.close()
-    np.save(cache, states)
     return table, states
-
-
-if __name__ == "__main__":
-    t, s = load("full")
-    print(t.shape, s.shape, s.dtype, float(np.abs(s[:, 20]).mean()))

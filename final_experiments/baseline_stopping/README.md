@@ -11,7 +11,7 @@ purchased observations, at a price of 2 points per observation.
 | `plot.py` | Draws `figure.png` from `results.csv` (`python3 plot.py`; needs pandas and matplotlib) |
 | `make_data.py` | Regenerates `results.csv` from the repository (run from the repository root) |
 | `results.csv` | One row per policy, item and game |
-| `settings-qwen3-4b-direct.json` | Model digest, Ollama version, decoding options and source hashes of the Qwen run |
+| [settings.json](../../data/qwen3-4b/full/direct/settings.json) | Model digest, Ollama version, decoding options and source hashes of the Qwen run |
 | `figure.png` | Output of `plot.py` |
 
 ## Items and task
@@ -45,7 +45,7 @@ decision. Each policy is replayed on every item's actual row order
 
 ## Qwen3-4B direct
 
-`qwen3:4b` in Ollama 0.40.23 (digest in `settings-qwen3-4b-direct.json`), thinking off,
+`qwen3:4b` in Ollama 0.40.23 (digest in [settings.json](../../data/qwen3-4b/full/direct/settings.json)), thinking off,
 temperature 0, seed 42, `num_ctx` 4,096, `num_predict` 128, run with
 `vat.run_local` (digit encoding). Each decision is a fresh single-message prompt
 containing only the rule, payoff sentence, counters and revealed rows. The reply is

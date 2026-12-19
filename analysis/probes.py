@@ -165,17 +165,3 @@ def run(df: pd.DataFrame, states: np.ndarray, layers=None, residual=False,
     out = pd.DataFrame(rows)
     return (out.groupby(["target", "family", "kind", "layer", "source"], as_index=False)["score"]
             .mean())
-
-
-def oof_predictions(df, states, layer, col, folds=5):
-    """Out-of-fold probe predictions for one target at one layer (for scatter plots)."""
-    df = df.reset_index(drop=True)
-    keep = df[col].notna().to_numpy()
-    idx = np.flatnonzero(keep)
-    y = df.loc[keep, col].to_numpy(float)
-    X = states[idx, layer].astype(np.float32)
-    pred = np.full(len(df), np.nan)
-    for tr, te in GroupKFold(folds).split(idx, groups=df["experiment_id"].to_numpy()[idx]):
-        a, b = _standardize(X[tr], X[te])
-        pred[idx[te]] = _dual_ridge(a, b, y[tr, None])[:, 0]
-    return pred

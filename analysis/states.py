@@ -123,9 +123,3 @@ def letter_decisions(jsonl: Path, split: str) -> pd.DataFrame:
                 **{k: v for k, v in s.items() if k != "posterior"},
             })
     return pd.DataFrame(out)
-
-
-if __name__ == "__main__":
-    df = letter_decisions(ROOT / "results/qwen3-4b/full.jsonl", "full")
-    print(df.shape)
-    print(df.groupby(["gate", "framing", "cost"])[["buy", "optimal_buy", "confidence", "value_of_buying"]].mean().round(2))

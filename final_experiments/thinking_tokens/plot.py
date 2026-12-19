@@ -19,8 +19,12 @@ CHANCE = {"and": 1 / 6, "and_or": 1 / 4}
 
 plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False, "figure.dpi": 110,
                      "font.size": 10, "axes.titlelocation": "left"})
-thinking = pd.read_csv(HERE / "results.csv")
-direct = pd.read_csv(HERE / "direct.csv")
+data = HERE.parents[1] / "data/qwen3-4b"
+direct = pd.read_csv(data / "full/all16/results.csv")
+thinking = pd.concat(
+    [pd.read_csv(data / "pilot" / run / "results.csv") for run in ("all16-think", "all16-think-v2")],
+    ignore_index=True,
+)
 
 fig, (left, right) = plt.subplots(1, 2, figsize=(12, 4.6), layout="constrained")
 

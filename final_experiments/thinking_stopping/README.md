@@ -10,11 +10,11 @@ revealed evidence was at that point.
 
 | File | Contents |
 |---|---|
-| `make_data.py` | Rebuilds `decisions.csv` and the settings files from the three local archives in `results/qwen35-9b/` (run from the repository root) |
+| `make_data.py` | Rebuilds `decisions.csv` from the three local archives in `results/qwen35-9b/` (run from the repository root) |
 | `decisions.csv` | One row per decision (579: 150 + 200 + 229) |
 | `summarize.py` | Writes `tables.md` from `decisions.csv` (`python3 summarize.py`; needs pandas) |
 | `tables.md` | Accuracy, planner agreement and stopping by price |
-| `settings-T1.0.json`, `settings-A.json`, `settings-B.json` | Settings recorded by each run |
+| `settings.json` in each [run archive](../../results/qwen35-9b/) | Settings recorded by that run |
 
 The prompts, reasoning text and replies stay in the source archives
 (`results/qwen35-9b/qwen35-thinking100*.zip`, files `turns.csv` and `games.csv`).

@@ -9,9 +9,9 @@ and AND_OR gates.
 | File | Contents |
 |---|---|
 | `plot.py` | Draws `figure.png` from `results.csv` (`python3 plot.py`; needs pandas and matplotlib) |
-| `results.csv` | One row per prompt (12,000) |
+| [results.csv](../../data/qwen3-4b/full/framing-probe/results.csv) | The plot selects the five reported wordings (12,000 of 12,800 prompts). |
 | `wordings.json` | The payoff sentences, three paraphrases per wording |
-| `settings.json` | Model digest, Ollama version, GPU, decoding options and source hashes of the run |
+| [settings.json](../../data/qwen3-4b/full/framing-probe/settings.json) | Model digest, Ollama version, GPU, decoding options and source hashes of the run |
 | `figure.png` | Output of `plot.py` |
 
 ## Items
@@ -112,4 +112,4 @@ items. The y-axis spans the observed range of item values.
 
 The data were produced by `python3 -m vat.framing_probe` from the repository root
 (code hash in `settings.json`). That run also measured a sixth wording (Boyuan's
-starting-balance sentence), which is excluded here. The [raw archive](../../data/qwen3-4b/full/framing-probe/) includes 12,800 prompts. Excluding the 800 rows with `cell == "loss_balance"` gives this directory’s 12,000 rows in the same order. The archived settings hash the [original six wordings](../../configs/framing_wordings.json). To run only the five plotted wordings, pass `--wordings final_experiments/gain_loss_framing/wordings.json`.
+starting-balance sentence), which is excluded here. The [raw archive](../../data/qwen3-4b/full/framing-probe/) includes 12,800 prompts. Excluding the 800 rows with `cell == "loss_balance"` leaves the 12,000 rows used in Figure 4. The archived settings hash the [original six wordings](../../configs/framing_wordings.json). To run only the five plotted wordings, pass `--wordings final_experiments/gain_loss_framing/wordings.json`.

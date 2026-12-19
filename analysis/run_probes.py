@@ -14,7 +14,7 @@ if __name__ == "__main__":
             "The paper replay was verified with scikit-learn 1.9.0. Other versions "
             "can assign tied group sizes to different folds. See README.md."
         )
-    table, states = load("full")
+    table, states = load()
     result = probes.run(table, states, residual=True, n_shuffle=2, strict=True)
     out = ROOT / "analysis" / "out"
     out.mkdir(exist_ok=True)

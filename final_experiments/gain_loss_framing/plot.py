@@ -20,7 +20,7 @@ PAIRS = (("gain_plain", "loss_plain"), ("gain_total", "loss_total"))
 plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False, "figure.dpi": 110,
                      "font.size": 10, "axes.titlelocation": "left"})
 
-raw = pd.read_csv(HERE / "results.csv")
+raw = pd.read_csv(HERE.parents[1] / "data/qwen3-4b/full/framing-probe/results.csv")
 raw = raw[raw.cell.isin(CELLS)]
 # One value per item, gate, price and wording: the mean over paraphrases and letter orders.
 items = raw.groupby(["experiment_id", "gate", "price", "cell"], as_index=False).p_buy.mean()

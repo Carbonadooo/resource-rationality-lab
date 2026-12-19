@@ -1,4 +1,4 @@
-"""Rebuild decisions.csv and settings-*.json from Shaoyu's Qwen3.5-9B thinking archives.
+"""Rebuild decisions.csv from Shaoyu's Qwen3.5-9B thinking archives.
 
 Run from the repository root:
     python3 final_experiments/thinking_stopping/make_data.py
@@ -40,7 +40,6 @@ for run, name in RUNS.items():
     matches = d.action.str[len("guess "):].str.split().map(sorted) == truth
     d["correct"] = pd.Series(matches, dtype="boolean").where(d.is_guess)  # empty for purchases
     frames.append(d[COLUMNS])
-    (HERE / f"settings-{run}.json").write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8", newline="\n")
 out = pd.concat(frames, ignore_index=True)
 out.to_csv(HERE / "decisions.csv", index=False, lineterminator="\n")
 print(out.groupby("run").agg(decisions=("step", "size"), games=("run_id", "nunique")))
